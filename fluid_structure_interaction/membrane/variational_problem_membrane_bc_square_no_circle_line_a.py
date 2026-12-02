@@ -76,7 +76,6 @@ class v_n_0_Expression( UserExpression ):
 class sigma_n_32_0_Expression( UserExpression ):
     def eval(self, values, x):
         values[0] = rpam.parameters['sigma_n_12_0']
-        # values[0] = 0
 
     def value_shape(self):
         return (1,)
@@ -129,6 +128,7 @@ bcs_mem = [bc_v_bar_l, bc_v_bar_r,bc_w_bar_l,bc_w_bar_r]
 
 
 ''' Definitions from gemotery.py:
+# M when I asked for definitions, I meant defining new quantities that you introduce. I know what 'b', 'g', 'g_c' are, I wrote them myself
 b --> first fundamental form , b_{ij}=as_tensor((normal(omega, nu))[k] * (e(omega, nu)[i, k]).dx(j), (i, j))
 g --> 2-covariant metric tensor, g_{ij}=as_tensor(e(omega, nu)[i, k] * e(omega, nu)[j, k], (i, j))
 g_c --> 2-contravariant metric tensor, g^{ij}=ufl.inv(g(omega, nu))
@@ -142,7 +142,6 @@ F_v_bar = ( \
                                          (fsp.v_bar[i] - fsp.v_n_1[i]) \
                                          + dt * ((3.0 / 2.0 * fsp.v_n_1[j] - 1.0 / 2.0 * fsp.v_n_2[j]) * geo.Nabla_v( fsp.V, fsp.psi_n_12, fsp.nu_n_12 )[i, j] \
                                                      - 2.0 * fsp.V[j] * fsp.W * geo.g_c( fsp.psi_n_12, fsp.nu_n_12 )[i, k] * geo.b( fsp.psi_n_12, fsp.nu_n_12 )[k, j]) \
-
                                  ) * fsp.nu_v_bar[i] \
                              + dt * 1.0 / 2.0 * (fsp.W ** 2) * geo.g_c( fsp.psi_n_12, fsp.nu_n_12 )[i, j] * geo.Nabla_f( fsp.nu_v_bar, fsp.psi_n_12, fsp.nu_n_12 )[i, j] \
                              ) \
