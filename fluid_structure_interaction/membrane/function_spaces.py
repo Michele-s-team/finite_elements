@@ -215,7 +215,7 @@ var_tensor_sigma_fl= Function(Q_var_tensor_sigma_fl)
 var_tensor_sigma_fl_not_ALE=Function(Q_var_tensor_sigma_fl)
 
 # fields to store the BCs
-v_fl_bar_b = Function(Q_v_fl_bar)
+v_fl_bar_t = Function(Q_v_fl_bar)
 
 
 

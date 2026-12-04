@@ -8,7 +8,6 @@ run with:
 Examples:
     MESH_PATH="/home/fenics/shared/generate_mesh/2d/square_no_circle/line/solution"; SOLUTION_PATH="/home/fenics/shared/fluid_structure_interaction/membrane/solution"; rm -rf $SOLUTION_PATH; python3 solve.py square_no_circle_line_a $MESH_PATH $SOLUTION_PATH
 """
-# M your commit 262028f8d6bc4945f3577e7633f3966492ffd3bb includes several conflicts, see '<<<<<<< HEAD ...' so the code does not run
 import dolfin
 from fenics import *
 import importlib
@@ -152,12 +151,11 @@ for n in range(rpam.parameters['N']):
     # --- fluid solve ---
     vp_fluid = importlib.reload(vp_fluid)
     var_pr.solve_vp(vp_fluid.F_v_fl_bar, fsp.v_fl_bar, vp_fluid.bc_v_fl_bar, fsp.J_v_fl_bar, parameters=params)
-    var_pr.solve_vp(vp_fluid.F_phi_fl, fsp.phi_fl, vp_fluid.bc_sigma_fl, fsp.J_phi_fl, parameters=params)
-    var_pr.solve_vp(vp_fluid.F_v_fl_n, fsp.v_fl_n, vp_fluid.bc_v_fl_n, fsp.J_v_fl_n, parameters=params)
+    var_pr.solve_vp(vp_fluid.F_phi_fl, fsp.phi_fl, [], fsp.J_phi_fl, parameters=params)
+    var_pr.solve_vp(vp_fluid.F_v_fl_n, fsp.v_fl_n, [], fsp.J_v_fl_n, parameters=params)
     fsp.sigma_fl_n_12.assign(fsp.sigma_fl_n_32 - fsp.phi_fl)
 
     fsp.var_tensor_sigma_fl.assign(project(flu.sigma_ale(fsp.v_fl_n, fsp.sigma_fl_n_32, fsp.u_n_1, rpam.parameters['eta_fluid']),fsp.Q_var_tensor_sigma_fl))
-    # M this will have to be taken care of when we let the membrane move
     # fu.transfer_mesh_to_sub_mesh(fsp.var_tensor_sigma_fl, fsp.var_tensor_sigma_fl_on_mem, rmsh.parameters['h'])
     print("Fluid solve:done")
 

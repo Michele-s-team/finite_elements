@@ -28,17 +28,12 @@ dt = rpam.parameters['T'] / rpam.parameters['N']
 class X_ref_Expression(UserExpression):
     def eval(self, values, x):
         values[0] = x[0]
-<<<<<<< HEAD
         # values[1] =  rmsh.parameters['h'] 
         A = rmsh.parameters['A']
         n = rmsh.parameters['n']
         h = rmsh.parameters['h']
 
-=======
-        A = rmsh.parameters['A']
-        n = rmsh.parameters['n']
-        h = rmsh.parameters['h']
->>>>>>> f7ce8d1c (Corrections)
+
         values[1] = h+A*np.cos(n*np.pi*values[0])
 
     def value_shape(self):
@@ -117,22 +112,9 @@ bc_w_bar_l = DirichletBC(fsp.Q_mem.sub(1), Constant(0), rmsh.lmsh.mf_sub_meshes[
 bc_w_bar_r = DirichletBC(fsp.Q_mem.sub(1), Constant(0), rmsh.lmsh.mf_sub_meshes[1], rmsh.parameters['vertex_sub_mesh_1_r_id'])
 
 
-# bc_psi_l = DirichletBC(fsp.Q_mem.sub(7), Constant(0), rmsh.lmsh.mf_sub_meshes[1], rmsh.parameters['vertex_sub_mesh_1_l_id'])
-# bc_psi_r = DirichletBC(fsp.Q_mem.sub(7), Constant(0), rmsh.lmsh.mf_sub_meshes[1], rmsh.parameters['vertex_sub_mesh_1_r_id'])
-
-
 
 #BCs
 bcs_mem = [bc_v_bar_l, bc_v_bar_r,bc_w_bar_l,bc_w_bar_r]
-
-
-
-''' Definitions from gemotery.py:
-# M when I asked for definitions, I meant defining new quantities that you introduce. I know what 'b', 'g', 'g_c' are, I wrote them myself
-b --> first fundamental form , b_{ij}=as_tensor((normal(omega, nu))[k] * (e(omega, nu)[i, k]).dx(j), (i, j))
-g --> 2-covariant metric tensor, g_{ij}=as_tensor(e(omega, nu)[i, k] * e(omega, nu)[j, k], (i, j))
-g_c --> 2-contravariant metric tensor, g^{ij}=ufl.inv(g(omega, nu))
-'''
 
 
 # Define variational problem : F_vbar, F_wbar .... F_mu_n_12 are related to the PDEs for v_bar, ..., mu^{n-1/2} respectively .
@@ -171,52 +153,6 @@ F_v_bar = ( \
 
 
 
-<<<<<<< HEAD
-
-#old weak formulation, will go back to it when the membrane becomes compressible 
-
-# F_w_bar = ( \
-#                       rpam.parameters['rho'] * ((fsp.w_bar - fsp.w_n_1) + dt * fsp.V[i] * fsp.V[k] * geo.b( fsp.psi_n_12, fsp.nu_n_12 )[k, i]) * fsp.nu_w_bar \
-#                       - dt * rpam.parameters['rho'] * fsp.W * geo.Nabla_v( geo.vector_times_scalar( 3.0 / 2.0 * fsp.v_n_1 - 1.0 / 2.0 * fsp.v_n_2, fsp.nu_w_bar ), fsp.psi_n_12, fsp.nu_n_12 )[i, i] \
-#                       + dt * 2.0 * rpam.parameters['kappa'] * ( \
-#                                   - geo.g_c( fsp.psi_n_12, fsp.nu_n_12 )[i, j] * ((fsp.mu_n_12).dx( j )) * (fsp.nu_w_bar.dx( i )) \
-#                                   + 2.0 * fsp.mu_n_12 * (((fsp.mu_n_12) ** 2) - geo.K( fsp.psi_n_12, fsp.nu_n_12 )) * fsp.nu_w_bar \
-#                           ) \
-#                       - dt * ( \
-#                                   2.0 * fsp.sigma_n_32 * fsp.mu_n_12 \
-#                                   + 2.0 * rpam.parameters['eta'] * (geo.g_c( fsp.psi_n_12, fsp.nu_n_12 )[i, k] * geo.Nabla_v( fsp.V, fsp.psi_n_12, fsp.nu_n_12 )[j, k] *
-#                                                  (geo.b( fsp.psi_n_12, fsp.nu_n_12 ))[i, j] - 2.0 * fsp.W * (
-#                                                          2.0 * ((fsp.mu_n_12) ** 2) - geo.K( fsp.psi_n_12, fsp.nu_n_12 )))\
-#                                     #   force exerted by the fluid on the membrane
-#                                 #   + geo.from_3D_to_normal(fsp.psi_n_12, 
-#                                 #                           flu.dFdl(
-#                                 #                                  fsp.var_tensor_sigma_fl_on_mem, 
-#                                 #                                  geo_al.normal(fsp.psi_n_12, fsp.nu_n_12)
-#                                 #                                  ), 
-#                                 #                           fsp.nu_n_12)
-                                                             
-#                       ) * fsp.nu_w_bar
-#           ) * geo.sqrt_detg( fsp.psi_n_12, fsp.nu_n_12 ) * rmsh.dx_sub_mesh[1] \
-#           + dt * rpam.parameters['rho'] * ( \
-#                       (fsp.W * fsp.nu_w_bar * (bgeo.n_lr( fsp.psi_n_12, fsp.nu_n_12,  lmsh.sub_meshes[1]))[j] \
-#                        * geo.g( fsp.psi_n_12, fsp.nu_n_12 )[j, i] * (3.0 / 2.0 * fsp.v_n_1[i] - 1.0 / 2.0 * fsp.v_n_2[i])) \
-#                        * bgeo.sqrt_deth_lr( fsp.psi_n_12 ) * rmsh.ds_sub_mesh[1]['ds'] \
-
-#           ) \
-#           + dt * 2.0 * rpam.parameters['kappa'] * ( \
-#                       (fsp.nu_w_bar * (bgeo.n_lr( fsp.psi_n_12, fsp.nu_n_12,  lmsh.sub_meshes[1]))[i] \
-#                        * ((fsp.mu_n_12).dx( i ))) * bgeo.sqrt_deth_lr( fsp.psi_n_12 ) * rmsh.ds_sub_mesh[1]['ds'] \
-#           )
-
-
-
-
-
-
-#RHS of the normal momentum is put to zero.The membrane is static here and does not move.          
-=======
-#RHS of the normal momentum is modified to be zero; the membrane is static!          
->>>>>>> f7ce8d1c (Corrections)
 F_w_bar = ( \
                       rpam.parameters['rho'] * ((fsp.w_bar - fsp.w_n_1) + dt * fsp.V[i] * fsp.V[k] * geo.b( fsp.psi_n_12, fsp.nu_n_12 )[k, i]) * fsp.nu_w_bar \
                       - dt * rpam.parameters['rho'] * fsp.W * geo.Nabla_v( geo.vector_times_scalar( 3.0 / 2.0 * fsp.v_n_1 - 1.0 / 2.0 * fsp.v_n_2, fsp.nu_w_bar ), fsp.psi_n_12, fsp.nu_n_12 )[i, i] \
@@ -280,27 +216,14 @@ F_N =  rpam.parameters["alpha"] / rmsh.r_mesh[1] * (
         ) * bgeo.sqrt_deth_lr(fsp.psi_n_12) * rmsh.ds_sub_mesh[1]['ds_l']\
         #  second derivative with respect to X^1 of psi =0
          + fsp.psi_n_12.dx(0).dx(0)* fsp.nu_psi_n_12*bgeo.sqrt_deth_lr(fsp.psi_n_12)* (rmsh.ds_sub_mesh[1]['ds'])
-<<<<<<< HEAD
-        #added, derivative with respect to x(0) of the tension=0 on left and right (moving membrane)
-        # +(fsp.phi.dx(0)) * (fsp.nu_phi.dx(0)) * bgeo.sqrt_deth_lr(fsp.psi_n_12) * rmsh.ds_sub_mesh[1]['ds']
-=======
-
->>>>>>> f7ce8d1c (Corrections)
         )
 
 
 # total functional for the mixed problem
 # F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_nu_psi + F_mu_n_12) + F_N
-
-#F_nu_psi commented out since the membrane now is curved and nu is defined according to the shape.
 F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_mu_n_12 ) +F_N
 
 
-
-
-
-#F_nu_psi commented out since the membrane now is curved and nu is defined according to the shape.
-# F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_mu_n_12 ) +F_N
 
 
 
