@@ -4339,11 +4339,15 @@ def generate_square_no_circle_curve_mesh(shape_coordinates, mesh_parameters_dire
 '''
 generate a 3d mesh given by a box with a surface inside
 Input values: 
-    - `surface_file`: the `.stl` file containing the surface
-    - `mesh_parameters_directory`: the path of `mesh_parameters.csv`
-    - `output_directory`: the path where the mesh will be stored
+    * Mandatory: 
+        - `surface_file`: the `.stl` file containing the surface
+        - `mesh_parameters_directory`: the path of `mesh_parameters.csv`
+        - `output_directory`: the path where the mesh will be stored
+    * Optional:
+        - 'additional_metadata' (None): some additional data that will be written appended to mesh_metadata.csv. It is None by default. 
 '''
-def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_directory):
+def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_directory,
+                              additional_metadata=None):
 
     geometry = pygmsh.occ.Geometry()
     geometry.__enter__()
@@ -4365,6 +4369,11 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
     #write metadata for ensemble mesh
     mesh_metadata = parameters.copy()
 
+    if additional_metadata is not None:
+        
+        mesh_metadata.update(additional_metadata)
+
+     
     # 1. generate the surface
 
     #1.1 insert the surface in `surface_file` intp the mesh

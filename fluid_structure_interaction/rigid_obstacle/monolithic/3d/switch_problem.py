@@ -5,14 +5,14 @@ import runtime_arguments as rarg
 
 if rarg.args.problem == 'box_surface':
 
-    fi = 'files_square_shape_line'
-    fsp = 'function_spaces_square_shape_line'
-    rmsh = 'mesh.read.square_shape_line'
-    vp = 'variational_problem_bc_square_shape_line'
-    prout_bc = 'print_out_bc_square_shape_line'
-    prout_ic = 'print_out_ic_square_shape_line'
-    prout_da = 'print_out_data_square_shape_line'
-    prout_sol = 'print_out_solution_square_shape_line'
+    fi = 'files_box_surface'
+    fsp = 'function_spaces_box_surface'
+    rmsh = 'mesh.read.box_surface'
+    vp = 'variational_problem_bc_box_surface'
+    prout_bc = 'print_out_bc_box_surface'
+    prout_ic = 'print_out_ic_box_surface'
+    prout_da = 'print_out_data_box_surface'
+    prout_sol = 'print_out_solution_box_surface'
 
 
 

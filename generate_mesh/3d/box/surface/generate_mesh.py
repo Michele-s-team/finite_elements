@@ -79,8 +79,8 @@ m = trimesh.Trimesh(vertices=current_mesh.vertex_matrix(), faces=current_mesh.fa
 # coordinates of the center of mass of the bounding box of `m`
 c = [(m.bounds[1][i]+m.bounds[0][i])/2 for i in range(len(m.bounds[0]))]
 
-# rotate the shape about `c`, about axis surface_rotation_axis, with angle `theta_0`
-R = tr.rotation_matrix(rpam.parameters['theta_0'], rpam.parameters['surface_rotation_axis'],
+# rotate the shape about `c`, about axis surface_rotation_axis, with angle `surface_rotation_angle`
+R = tr.rotation_matrix(rpam.parameters['surface_rotation_angle'], rpam.parameters['surface_rotation_axis'],
                        point=c)
 
 m.apply_transform(R)

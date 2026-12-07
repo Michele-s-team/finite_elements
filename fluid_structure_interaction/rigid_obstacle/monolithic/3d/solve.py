@@ -153,8 +153,7 @@ PETScOptions.set('snes_max_funcs', 1000000)
 
 '''
 
-# sign
-sys.exit(1)
+
 
 
 print(f'Generating initial mesh ...')
@@ -164,36 +163,18 @@ print(f'Generating initial mesh ...')
 msh.generate_box_surface_mesh(surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
                               additional_metadata={'phi': rpam.parameters["theta_0"]})
 
-
 print(f'... done.')
 
-'''
-# generate initial mesh when reading initial profiles from file
 
-print(f'Generating initial mesh ...')
-
-mesh_ic_parameters = io.read_parameters_from_csv_file(os.path.join(rpam.parameters['mesh_ic_path'], 'mesh_metadata.csv')) 
-
-theta_ref = mesh_ic_parameters['phi']
-
-# compute the  `shape_coordinates` in the new reference configuration by rotating them with `theta_ref`
-shape_coordinates = []
-for coordinate in shape_coordinates_0:
-    shape_coordinates.append(np.add(mesh_parameters['c'], cal.R(theta_ref).dot(np.subtract(coordinate, mesh_parameters['c']))).tolist())
-
-
-#4.2.1 generate the mesh with the new shape_coordinates
-
-msh.generate_square_shape_line_mesh(shape_coordinates, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory, additional_metadata={'phi': theta_ref})
-
-print(f'... done.')
-'''
 
 
 # first load of modules
 import differential_geometry.manifold.geometry as geo
 import differential_geometry.boundary.geometry as bgeo
 fsp = importlib.import_module(swi.fsp)
+# sign
+sys.exit(1)
+
 pr_bc = importlib.import_module(swi.prout_bc)
 pr_ic = importlib.import_module(swi.prout_ic)
 pr_da = importlib.import_module(swi.prout_da)
