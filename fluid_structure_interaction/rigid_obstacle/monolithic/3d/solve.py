@@ -48,55 +48,60 @@ fi = importlib.import_module(swi.fi)
 mesh_parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_directory, '../', 'mesh_parameters.csv')) 
 
 
-
+# 1. generate the initial mesh
 print(f'Generating initial mesh ...')
 
 surface_file = os.path.join(rarg.args.input_directory, 'mesh.stl')
 
-# generate a mesh from an .job file
 
-# 1.1.d.1 load the file
-# here `m` is the surface mesh
-m = trimesh.load(os.path.join(rarg.args.input_directory, '../', 'mesh.obj'), force='mesh')
+# 1.1 load the file: here `surface_0` is the surface mesh
 
-#1.1.d.2 isotropic remeshing: replaces the surface triangulation with near-equilateral triangles of uniform size
-mesh_set = pymeshlab.MeshSet()
-mesh_set.add_mesh(pymeshlab.Mesh(vertex_matrix=m.vertices, face_matrix=m.faces))
+surface_0 = trimesh.load(os.path.join(rarg.args.input_directory, '../', 'mesh.obj'), force='mesh')
+
+# 1.2 isotropic remeshing: replaces the surface triangulation with near-equilateral triangles of uniform size
+
+mesh_0_set = pymeshlab.MeshSet()
+mesh_0_set.add_mesh(pymeshlab.Mesh(vertex_matrix=surface_0.vertices, face_matrix=surface_0.faces))
+
 # here `mesh_set` is remeshed by building triangles of relative size `triangle_relative_target_length` with respect to the size of the box enclosing `mesh_set`
-mesh_set.remeshing_isotropic_explicit_remeshing(
+mesh_0_set.remeshing_isotropic_explicit_remeshing(
     targetlen=pymeshlab.Percentage(100.0 * mesh_parameters['triangle_relative_target_length']),
 )
-current_mesh = mesh_set.current_mesh()
-m = trimesh.Trimesh(vertices=current_mesh.vertex_matrix(), faces=current_mesh.face_matrix())
 
+current_mesh_0 = mesh_0_set.current_mesh()
+surface_0 = trimesh.Trimesh(vertices=current_mesh_0.vertex_matrix(), faces=current_mesh_0.face_matrix())
 
-# 1.2 rotate and translate the shape
+# 1.3 obtain the coordinates of the center of mass of the bounding box of `mesh_0`
 
-#1.2.1 rotate
+c_surface_0 = [(surface_0.bounds[1][i]+surface_0.bounds[0][i])/2 for i in range(len(surface_0.bounds[0]))]
 
-# coordinates of the center of mass of the bounding box of `m`
-c_surface = [(m.bounds[1][i]+m.bounds[0][i])/2 for i in range(len(m.bounds[0]))]
+# 1.4 define the translation done according to the translation matrix `T`: translate `mesh_0` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_translation_vector
 
-# rotate the shape about `c`, about axis surface_rotation_axis, with angle `surface_rotation_angle`
-R = tr.rotation_matrix(mesh_parameters['surface_rotation_angle'], mesh_parameters['surface_rotation_axis'],
-                       point=c_surface)
-
-m.apply_transform(R)
-
-# 1.2.2 translate
-
-c_surface = [(m.bounds[1][i]+m.bounds[0][i])/2 for i in range(len(m.bounds[0]))]
-
-#translate according to the translation matrix `T`: translate `m` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_translation_vector
 T = tr.translation_matrix(
-                np.add(np.subtract(np.add(np.multiply(mesh_parameters['L'], 0.5), mesh_parameters['r']), c_surface), mesh_parameters['surface_translation_vector'])
+                np.add(np.subtract(np.add(np.multiply(mesh_parameters['L'], 0.5), mesh_parameters['r']), c_surface_0), mesh_parameters['surface_translation_vector'])
         )
-m.apply_transform(T)
+
+
+
+
+#1.5 rotate and translate `surface_ref` and write the result in `surface_file`
+
+# 1.5.1 create an independent copy of `surface_0` into `surface_ref`
+surface_ref = surface_0.copy()
+
+
+# 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `surface_rotation_angle`
+R = tr.rotation_matrix(mesh_parameters['surface_rotation_angle'], mesh_parameters['surface_rotation_axis'],
+                       point=c_surface_0)
+surface_ref.apply_transform(R)
+
+# 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
+
+surface_ref.apply_transform(T)
 
 # 1.3 write the surface into the .stl file
-m.export(surface_file)
+surface_ref.export(surface_file)
 
-print(f'surface file = {surface_file}')
 
 
 
@@ -104,22 +109,9 @@ print(f'surface file = {surface_file}')
 msh.generate_box_surface_mesh(surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory)
 
 
-sys.exit(1)
-
-# sign
-
-
-# coordinates of the shape when the shape lies flat (theta_ref = 0)
-shape_parametric_form = io.read_function_expresssion(mesh_parameters['shape_parametric_form'])
-
-shape_coordinates_0 = [shape_parametric_form(i/mesh_parameters['N']) for i in range(mesh_parameters['N'])]
-
-# generate the mesh with the shape given by shape_coordinates and write into its mesh_metadata
-msh.generate_square_shape_line_mesh(shape_coordinates_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory)
-
 print(f'... done.')
 
-
+# sign
 
 # rpam.parameters["theta_0"] is the rotation angle of the shape in the reference configuration 
 
