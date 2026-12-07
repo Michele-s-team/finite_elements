@@ -44,9 +44,9 @@ def print_bcs(step):
             fi.fieldnames_bcs[0]: \
                 int(step),
             fi.fieldnames_bcs[1]: \
-                f"{msh.abs_wrt_measure(geo.ufl_norm(fsp.v_n - fsp.v_le), rmsh.ds_mesh[0]['ds_l']):.{rpam.parameters['print_out_digits']}e}",\
+                f"{msh.abs_wrt_measure(geo.ufl_norm(fsp.v_n - fsp.v_le), rmsh.ds_le):.{rpam.parameters['print_out_digits']}e}",\
             fi.fieldnames_bcs[2]: \
-                f"{msh.abs_wrt_measure(geo.ufl_norm(fsp.v_n - fsp.v_tobofrba), rmsh.ds_mesh[0]['ds_tb']):.{rpam.parameters['print_out_digits']}e}",\
+                f"{msh.abs_wrt_measure(geo.ufl_norm(fsp.v_n - fsp.v_tobofrba), rmsh.ds_tobofrba):.{rpam.parameters['print_out_digits']}e}",\
             fi.fieldnames_bcs[3]: \
                 f"{msh.abs_wrt_measure( sqrt(bc_v_residual(i)*bc_v_residual(i)), rmsh.dS_surface):.{rpam.parameters['print_out_digits']}e}",\
             fi.fieldnames_bcs[4]: \
