@@ -48,7 +48,7 @@ def print_bcs(step):
             fi.fieldnames_bcs[2]: \
                 f"{msh.abs_wrt_measure(geo.ufl_norm(fsp.v_n - fsp.v_tobofrba), rmsh.ds_mesh[0]['ds_tb']):.{rpam.parameters['print_out_digits']}e}",\
             fi.fieldnames_bcs[3]: \
-                f"{msh.abs_wrt_measure( sqrt(bc_v_residual(i)*bc_v_residual(i)), rmsh.ds_mesh[0]['dS_shape']):.{rpam.parameters['print_out_digits']}e}",\
+                f"{msh.abs_wrt_measure( sqrt(bc_v_residual(i)*bc_v_residual(i)), rmsh.dS_surface):.{rpam.parameters['print_out_digits']}e}",\
             fi.fieldnames_bcs[4]: \
                 f"{msh.abs_wrt_measure( fsp.sigma_n, rmsh.ds_mesh[0]['ds_r']):.{rpam.parameters['print_out_digits']}e}",\
             fi.fieldnames_bcs[5]: \
@@ -56,11 +56,11 @@ def print_bcs(step):
             fi.fieldnames_bcs[6]: \
                 f"{msh.abs_wrt_measure(geo.ufl_norm(fsp.u_n), rmsh.ds):.{rpam.parameters['print_out_digits']}e}", \
             fi.fieldnames_bcs[7]: \
-                f"{msh.abs_wrt_measure( sqrt(bc_u_residual(i)*bc_u_residual(i)) , rmsh.ds_mesh[0]['dS_shape']):.{rpam.parameters['print_out_digits']}e}", \
+                f"{msh.abs_wrt_measure( sqrt(bc_u_residual(i)*bc_u_residual(i)) , rmsh.dS_surface):.{rpam.parameters['print_out_digits']}e}", \
             fi.fieldnames_bcs[8]: \
                 f"{msh.abs_wrt_measure(geo.ufl_norm(fsp.u_dot_n), rmsh.ds):.{rpam.parameters['print_out_digits']}e}", \
             fi.fieldnames_bcs[9]: \
-                f"{msh.abs_wrt_measure( sqrt(bc_u_dot_residual(i)*bc_u_dot_residual(i)) , rmsh.ds_mesh[0]['dS_shape']):.{rpam.parameters['print_out_digits']}e}", \
+                f"{msh.abs_wrt_measure( sqrt(bc_u_dot_residual(i)*bc_u_dot_residual(i)) , rmsh.dS_surface):.{rpam.parameters['print_out_digits']}e}", \
             }]
             )
     '''
