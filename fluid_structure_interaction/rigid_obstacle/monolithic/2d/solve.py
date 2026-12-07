@@ -1,5 +1,5 @@
 """
-This code solves for the dynamics of the Navier Stokes equations with a rigid obstacle which is pinned on one point, and can only rotate about it, on a flat manifold with the monolithic scheme, by defining all fields on discontinuous spaces and using the monolithic approach
+This code solves for the dynamics of the Navier Stokes equations in 2d, with a rigid obstacle which is pinned on one point, and can only rotate about it, on a flat manifold with the monolithic scheme, by defining all fields on discontinuous spaces and using the monolithic approach
 
 NOTE: 
     - in the remeshing block, I do not transfer past fields *_n_1 because they are overwritten right after remeshing
