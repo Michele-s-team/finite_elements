@@ -1235,7 +1235,7 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
                                                                      'generate_mesh', 'generate_mesh',   generate_mesh_path, generate_mesh_path, problem_name, problem_name, success)
 
 
-case_name = 'fluid_structure_interaction/rigid_obstacle/monolithic'
+case_name = 'fluid_structure_interaction/rigid_obstacle/monolithic/2d'
 
 problem_name = 'square_shape_line'
 generate_mesh_path = root_path + 'generate_mesh/2d/square/shape_line'
