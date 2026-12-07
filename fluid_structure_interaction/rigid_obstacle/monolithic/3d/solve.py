@@ -21,7 +21,11 @@ import gc
 import importlib
 import numpy as np
 import os
+import pymeshlab
 import sys
+import trimesh
+from trimesh import transformations as tr
+
 
 # add the path where to find the shared modules
 module_path = '/home/fenics/shared/modules'
@@ -48,6 +52,57 @@ mesh_parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_
 print(f'Generating initial mesh ...')
 
 surface_file = os.path.join(rarg.args.input_directory, 'mesh.stl')
+
+# generate a mesh from an .job file
+
+# 1.1.d.1 load the file
+# here `m` is the surface mesh
+m = trimesh.load(os.path.join(rarg.args.input_directory, '../', 'mesh.obj'), force='mesh')
+
+#1.1.d.2 isotropic remeshing: replaces the surface triangulation with near-equilateral triangles of uniform size
+mesh_set = pymeshlab.MeshSet()
+mesh_set.add_mesh(pymeshlab.Mesh(vertex_matrix=m.vertices, face_matrix=m.faces))
+# here `mesh_set` is remeshed by building triangles of relative size `triangle_relative_target_length` with respect to the size of the box enclosing `mesh_set`
+mesh_set.remeshing_isotropic_explicit_remeshing(
+    targetlen=pymeshlab.Percentage(100.0 * mesh_parameters['triangle_relative_target_length']),
+)
+current_mesh = mesh_set.current_mesh()
+m = trimesh.Trimesh(vertices=current_mesh.vertex_matrix(), faces=current_mesh.face_matrix())
+
+
+# 1.2 rotate and translate the shape
+
+#1.2.1 rotate
+
+# coordinates of the center of mass of the bounding box of `m`
+c_surface = [(m.bounds[1][i]+m.bounds[0][i])/2 for i in range(len(m.bounds[0]))]
+
+# rotate the shape about `c`, about axis surface_rotation_axis, with angle `surface_rotation_angle`
+R = tr.rotation_matrix(mesh_parameters['surface_rotation_angle'], mesh_parameters['surface_rotation_axis'],
+                       point=c_surface)
+
+m.apply_transform(R)
+
+# 1.2.2 translate
+
+c_surface = [(m.bounds[1][i]+m.bounds[0][i])/2 for i in range(len(m.bounds[0]))]
+
+#translate according to the translation matrix `T`: translate `m` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_translation_vector
+T = tr.translation_matrix(
+                np.add(np.subtract(np.add(np.multiply(mesh_parameters['L'], 0.5), mesh_parameters['r']), c_surface), mesh_parameters['surface_translation_vector'])
+        )
+m.apply_transform(T)
+
+# 1.3 write the surface into the .stl file
+m.export(surface_file)
+
+print(f'surface file = {surface_file}')
+
+
+
+#2. incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
+msh.generate_box_surface_mesh(surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory)
+
 
 sys.exit(1)
 
