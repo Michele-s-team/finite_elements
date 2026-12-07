@@ -36,6 +36,7 @@ import mesh_quality as msh_qu
 import parameters.read.solution as rpam
 import runtime_arguments as rarg
 import switch_problem as swi
+import sys
 import variational_problem.utils as var_pr
 
 fi = importlib.import_module(swi.fi)
@@ -43,7 +44,15 @@ fi = importlib.import_module(swi.fi)
 mesh_parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_directory, '../', 'mesh_parameters.csv')) 
 
 
+
 print(f'Generating initial mesh ...')
+
+surface_file = os.path.join(rarg.args.input_directory, 'mesh.stl')
+
+sys.exit(1)
+
+# sign
+
 
 # coordinates of the shape when the shape lies flat (theta_ref = 0)
 shape_parametric_form = io.read_function_expresssion(mesh_parameters['shape_parametric_form'])

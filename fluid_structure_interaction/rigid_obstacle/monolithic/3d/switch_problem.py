@@ -3,7 +3,7 @@ import colorama as col
 import runtime_arguments as rarg
 
 
-if rarg.args.problem == 'square_shape_line':
+if rarg.args.problem == 'box_surface':
 
     fi = 'files_square_shape_line'
     fsp = 'function_spaces_square_shape_line'
