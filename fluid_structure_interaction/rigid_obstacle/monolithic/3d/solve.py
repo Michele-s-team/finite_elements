@@ -93,7 +93,7 @@ surface_ref = surface_0.copy()
 
 # 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `theta_0`
 
-R = tr.rotation_matrix(mesh_parameters['theta_0'], mesh_parameters['surface_rotation_axis'],
+R = tr.rotation_matrix(rpam.parameters['theta_0'], mesh_parameters['surface_rotation_axis'],
                        point=mesh_parameters['c'])
 surface_ref.apply_transform(R)
 
