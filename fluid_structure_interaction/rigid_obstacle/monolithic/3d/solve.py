@@ -399,8 +399,8 @@ for n in range(rpam.parameters['num_steps']):
 
         # 4.4.2: fluid
 
-        msh.transfer_dg(v_n_old, fsp.v_0, u_n_old, cf_old, rmsh.sf[0])
-        msh.transfer_dg(sigma_n_old, fsp.sigma_0, u_n_old, cf_old, rmsh.sf[0])
+        msh.transfer_dg(v_n_old, fsp.v_0, u_n_old, cf_old, rmsh.cf)
+        msh.transfer_dg(sigma_n_old, fsp.sigma_0, u_n_old, cf_old, rmsh.cf)
 
 
         # 4.4.3: domain
