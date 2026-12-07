@@ -75,6 +75,7 @@ surface_0 = trimesh.Trimesh(vertices=current_mesh_0.vertex_matrix(), faces=curre
 
 c_surface_0 = [(surface_0.bounds[1][i]+surface_0.bounds[0][i])/2 for i in range(len(surface_0.bounds[0]))]
 
+
 # 1.4 define the translation done according to the translation matrix `T`: translate `mesh_0` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_translation_vector
 
 T = tr.translation_matrix(
@@ -92,7 +93,7 @@ surface_ref = surface_0.copy()
 
 # 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `surface_rotation_angle`
 R = tr.rotation_matrix(mesh_parameters['surface_rotation_angle'], mesh_parameters['surface_rotation_axis'],
-                       point=c_surface_0)
+                       point=mesh_parameters['c'])
 surface_ref.apply_transform(R)
 
 # 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
@@ -111,14 +112,6 @@ msh.generate_box_surface_mesh(surface_file, os.path.join(rarg.args.input_directo
 
 print(f'... done.')
 
-# sign
-
-# rpam.parameters["theta_0"] is the rotation angle of the shape in the reference configuration 
-
-# trace the coordinates of flat shape vertices by rotating by rpam.parameters["theta_0"] shape_coordinates_0 
-shape_coordinates = []
-for coordinate in shape_coordinates_0:
-    shape_coordinates.append((np.add(mesh_parameters['c'], cal.R(rpam.parameters["theta_0"]).dot(np.subtract(coordinate, mesh_parameters['c'])))).tolist())
 
 
 
@@ -161,6 +154,9 @@ PETScOptions.set('snes_monitor')
 PETScOptions.set('snes_max_funcs', 1000000)         
 
 '''
+
+# sign
+sys.exit(1)
 
 
 print(f'Generating initial mesh ...')
