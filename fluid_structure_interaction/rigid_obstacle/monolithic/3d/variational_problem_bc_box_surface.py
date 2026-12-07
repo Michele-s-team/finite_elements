@@ -114,8 +114,6 @@ bcs = []
 
 # 2.1.1 v_n
 
-# sign
-sys.exit(1)
     
 
 # natural BC imposed here
@@ -145,13 +143,17 @@ F_v_n = msh.ufl_conditional_form(
             + (fsp.v_n[i] - fsp.v_le[i]) * fsp.nu_v_n[i] * rmsh.ds_mesh[0]['ds_l'] \
             + (fsp.v_n[i] - fsp.v_tobofrba[i]) * fsp.nu_v_n[i] * rmsh.ds_mesh[0]['ds_tb'] \
         ) \
-        + rpam.parameters['alpha_shape']/rmsh.r_mesh[0] * (\
+        + rpam.parameters['alpha_surface']/rmsh.r_mesh[0] * (\
              (
                 msh.side(fsp.v_n, rmsh.I_sub_mesh_0_1)[i] \
                 - ( msh.average(fsp.omega_n) * dRdtheta(msh.average(fsp.theta_n - Constant(rmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) )
             ) * msh.side(fsp.nu_v_n, rmsh.I_sub_mesh_0_1)[i] * rmsh.dS_surface
          )
 
+
+
+# sign
+sys.exit(1)
 
 F_sigma_n = msh.ufl_conditional_form(
                                         rmsh.lmsh.mesh,
@@ -188,7 +190,7 @@ F_u_n = msh.ufl_conditional_form(
             msh.jump(fsp.u_n[i], bgeo.facet_normal)[j] * msh.jump(fsp.nu_u_n[i], bgeo.facet_normal)[j] * rmsh.dS_I_box \
             + fsp.u_n[i] * fsp.nu_u_n[i] * rmsh.ds \
         ) \
-        + rpam.parameters['alpha_shape']/rmsh.r_mesh[0] * (\
+        + rpam.parameters['alpha_surface']/rmsh.r_mesh[0] * (\
             ( 
                 ( msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1)[i] - ( c()[i] - msh.average(fsp.y)[i] + R(msh.average(fsp.theta_n - Constant(rmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) ) ) * msh.side(fsp.nu_u_n, rmsh.I_sub_mesh_0_1)[i]
             ) * rmsh.dS_surface \
@@ -219,7 +221,7 @@ F_u_dot_n = msh.ufl_conditional_form(
                 msh.jump(fsp.u_dot_n[i], bgeo.facet_normal)[j] * msh.jump(fsp.nu_u_dot_n[i], bgeo.facet_normal)[j] * rmsh.dS_I_box \
                 + ( fsp.u_dot_n[i] * fsp.nu_u_dot_n[i] ) * rmsh.ds \
             ) \
-            + rpam.parameters['alpha_shape']/rmsh.r_mesh[0] * (\
+            + rpam.parameters['alpha_surface']/rmsh.r_mesh[0] * (\
                 ( 
                     ( msh.side(fsp.u_dot_n, rmsh.I_sub_mesh_0_1)[i] - ( msh.average(fsp.omega_n) * dRdtheta(msh.average(fsp.theta_n - Constant(rmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) ) ) * msh.side(fsp.nu_u_dot_n, rmsh.I_sub_mesh_0_1)[i]
                 ) * rmsh.dS_surface \
