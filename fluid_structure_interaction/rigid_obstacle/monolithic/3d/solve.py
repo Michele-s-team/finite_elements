@@ -88,10 +88,11 @@ T = tr.translation_matrix(
 #1.5 rotate and translate `surface_ref` and write the result in `surface_file`
 
 # 1.5.1 create an independent copy of `surface_0` into `surface_ref`
+
 surface_ref = surface_0.copy()
 
-
 # 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `surface_rotation_angle`
+
 R = tr.rotation_matrix(mesh_parameters['surface_rotation_angle'], mesh_parameters['surface_rotation_axis'],
                        point=mesh_parameters['c'])
 surface_ref.apply_transform(R)
@@ -101,6 +102,7 @@ surface_ref.apply_transform(R)
 surface_ref.apply_transform(T)
 
 # 1.3 write the surface into the .stl file
+
 surface_ref.export(surface_file)
 
 
