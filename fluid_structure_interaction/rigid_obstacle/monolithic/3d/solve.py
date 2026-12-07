@@ -105,12 +105,8 @@ surface_ref.apply_transform(T)
 
 surface_ref.export(surface_file)
 
-
-
-
-#2. incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
+# 1.4 incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
 msh.generate_box_surface_mesh(surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory)
-
 
 print(f'... done.')
 
