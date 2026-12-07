@@ -177,11 +177,10 @@ pr_ic = importlib.import_module(swi.prout_ic)
 pr_da = importlib.import_module(swi.prout_da)
 pr_sol = importlib.import_module(swi.prout_sol)
 rmsh = importlib.import_module(swi.rmsh)
-# sign
 vp = importlib.import_module(swi.vp)
 
 
-dolfin.parameters["form_compiler"]["quadrature_degree"] = 10
+dolfin.parameters["form_compiler"]["quadrature_degree"] = rpam.parameters['quadrature_degree']
 
 # 1. store metadata
 
@@ -196,6 +195,7 @@ io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, 'soluti
 
 #2. set the initial profiles
 
+
 #2.1 set from expressions
 
 class v_0_expression(UserExpression):
@@ -203,9 +203,10 @@ class v_0_expression(UserExpression):
 
         values[0] = 0
         values[1] = 0
+        values[2] = 0
 
     def value_shape(self):
-        return (2,)
+        return (3,)
 
 
 class sigma_0_expression(UserExpression):
@@ -234,39 +235,6 @@ msh.interpolate_dg(fsp.sigma_0, sigma_0_expression())
 
 # 2.1.3 u_n, u_dot_n
 
-
-'''
-
-# 2.2 set from files
-
-# 2.1.1 theta_n, omega_n
-
-data = pd.read_csv(os.path.join(rpam.parameters['solution_ic_path'], 'data.csv'))
-
-theta_n = data.loc[data["step"] == rpam.parameters["ic_n"], "theta_n"].item()
-omega_n = data.loc[data["step"] == rpam.parameters["ic_n"], "omega_n"].item()
-
-fsp.theta_0.assign(Constant(theta_n))
-fsp.omega_0.assign(Constant(omega_n))
-
-
-# 2.1.2 v_n, sigma_n
-
-io.read_dg_field_from_csv_file(os.path.join(rpam.parameters['solution_ic_path'], 'snapshots/csv', f'v_n_{rpam.parameters["ic_n"]}.csv'), fsp.v_0)
-io.read_dg_field_from_csv_file(os.path.join(rpam.parameters['solution_ic_path'], 'snapshots/csv', f'sigma_n_{rpam.parameters["ic_n"]}.csv'), fsp.sigma_0)
-
-# 2.1.3 u_n, u_dot_n
-
-io.read_dg_field_from_csv_file(os.path.join(rpam.parameters['solution_ic_path'], 'snapshots/csv', f'u_n_{rpam.parameters["ic_n"]}.csv'), fsp.u_0)
-io.read_dg_field_from_csv_file(os.path.join(rpam.parameters['solution_ic_path'], 'snapshots/csv', f'u_dot_n_{rpam.parameters["ic_n"]}.csv'), fsp.u_dot_0)
-
-# 2.2.1 set v_n_1, u_n_1 and u_dot_n_1 according to the initial condition: in this way, the dynamics will start from where it left off
-fsp.theta_n_1.assign(fsp.theta_0)
-fsp.omega_n_1.assign(fsp.omega_0)
-fsp.v_n_1.assign(fsp.v_0)
-fsp.u_n_1.assign(fsp.u_0)
-fsp.u_dot_n_1.assign(fsp.u_dot_0)
-'''
 
 # assign _0 fields to `psi` so as to make it start from a good initial guess
 fsp.assigner.assign(fsp.psi, [fsp.theta_0, fsp.omega_0, fsp.v_0, fsp.sigma_0, fsp.u_0, fsp.u_dot_0])
@@ -315,7 +283,7 @@ for n in range(rpam.parameters['num_steps']):
 
     #3.3.1 compute mesh quality
     _, _, _, _, u_n_dummy_mesh_quality, _ = fsp.psi.split( deepcopy=True )
-    msh_qu.quality = msh.custom_mesh_quality(msh.deform_mesh(rmsh.lmsh.mesh[0], u_n_dummy_mesh_quality))
+    msh_qu.quality = msh.custom_mesh_quality(msh.deform_mesh(rmsh.lmsh.mesh, u_n_dummy_mesh_quality))
 
 
     #3.3.3 compure BCs, ICs and data
@@ -373,24 +341,40 @@ for n in range(rpam.parameters['num_steps']):
 
 
         #4.1.1.2.4 store the measure and marker function of the old mesh (the reference keeps the old MeshFunction and its mesh alive through the module reloads)
-        dx_old = rmsh.dx_mesh[0]['dx']
-        sf_old = rmsh.sf[0]
+        dx_old = rmsh.dx
+        cf_old = rmsh.cf
 
          
         #4.2 set the new rotation angle of the polygon for the reference configuration 
 
         # obtain the angle of the body in the new reference configuration, `theta_ref`, by averaging `theta_n` over the whole mesh (`theta_n` is constant over the mesh)
-        theta_ref = msh.average_wrt_measure(fsp.theta_n, rmsh.dx_mesh[0]['dx'])
+        theta_ref = msh.average_wrt_measure(fsp.theta_n, rmsh.dx)
 
-        # compute the  `shape_coordinates` in the new reference configuration by rotating them with `theta_ref`
-        shape_coordinates = []
-        for coordinate in shape_coordinates_0:
-            shape_coordinates.append(np.add(mesh_parameters['c'], cal.R(theta_ref).dot(np.subtract(coordinate, mesh_parameters['c']))))
+        # 1.5.1 create an independent copy of `surface_0` into `surface_ref`
+
+        surface_ref = surface_0.copy()
+
+        # 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `theta_0`
+
+        R = tr.rotation_matrix(theta_ref, mesh_parameters['surface_rotation_axis'],
+                            point=mesh_parameters['c'])
+        surface_ref.apply_transform(R)
+
+        # 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
+
+        surface_ref.apply_transform(T)
+
+        # 1.3 write the surface into the .stl file
+
+        surface_ref.export(surface_file)
+
+        # 1.4 incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
+        msh.generate_box_surface_mesh(
+            surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
+            additional_metadata={'phi': theta_ref}
+            )
 
 
-        #4.2.1 generate the mesh with the new shape_coordinates
-
-        msh.generate_square_shape_line_mesh(shape_coordinates, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory, additional_metadata={'phi': theta_ref})
 
         #4.3 reload modules so everything is updated according to the mesh change
 
@@ -415,14 +399,14 @@ for n in range(rpam.parameters['num_steps']):
 
         # 4.4.2: fluid
 
-        msh.transfer_dg(v_n_old, fsp.v_0, u_n_old, sf_old, rmsh.sf[0])
-        msh.transfer_dg(sigma_n_old, fsp.sigma_0, u_n_old, sf_old, rmsh.sf[0])
+        msh.transfer_dg(v_n_old, fsp.v_0, u_n_old, cf_old, rmsh.sf[0])
+        msh.transfer_dg(sigma_n_old, fsp.sigma_0, u_n_old, cf_old, rmsh.sf[0])
 
 
         # 4.4.3: domain
 
-        fsp.u_0.assign(Constant((0, 0)))
-        msh.transfer_dg(u_dot_n_old, fsp.u_dot_0, u_n_old, sf_old, rmsh.sf[0])
+        fsp.u_0.assign(Constant((0, 0, 0)))
+        msh.transfer_dg(u_dot_n_old, fsp.u_dot_0, u_n_old, cf_old, rmsh.cf)
 
         fsp.assigner.assign(fsp.psi, [fsp.theta_0, fsp.omega_0, fsp.v_0, fsp.sigma_0, fsp.u_0, fsp.u_dot_0])
 
@@ -473,3 +457,5 @@ print("... done.", flush=True)
 fi.csvfile_bcs.close()
 fi.csvfile_data.close()
 fi.csvfile_ics.close()
+
+# sign

@@ -12,6 +12,7 @@ import continuation as cont
 import differential_geometry.manifold.geometry as geo
 import differential_geometry.boundary.geometry as bgeo
 import function as fu
+import geometry.utils as geo_u
 import mesh.utils as msh
 import physics.fluid_mechanics as flu
 import physics.elasticity as ela
@@ -61,11 +62,18 @@ def dRdtheta(theta):
     return as_tensor([[0, 0, 0], [0, -sin(theta), -cos(theta)], [0, cos(theta), -sin(theta)]])
 
 
-
-
-
 def c():
     return as_vector(mesh_parameters['c'])
+
+
+#  vector  `surface_rotation_axis` normalized to unity
+def omega_hat():
+
+    omega = as_vector(mesh_parameters['surface_rotation_axis'])
+
+    return omega / sqrt(dot(omega, omega))
+
+
 
 
 dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
@@ -236,21 +244,14 @@ F_theta_n = ( ( fsp.theta_n - ( fsp.theta_n_1 + fsp.omega_n * dt ) ) * fsp.nu_om
 
 # 2.3.2 omega_n
 
-S_surface = assemble( Constant(1) * rmsh.dS_surface )
-
-
-# sign
-sys.exit(1)
-
-
 # unlike Eq. (124) in 'Channel flow with moving obstacle', this variational functional is multiplied by rmsh.dS_surface, while in Eq. (124) it is multiplied by rmsh.dx. Given that theta_n and omega_n have only one DOF, constant across the whole cell, this is the same as Eq. (124)
 # There are two equivalent versions for 'F_omega_n'
 
 # 2.3.2.1 version using facet_normal
-F_omega_n = ( ( msh.average(fsp.omega_n)/S_shape - ( msh.average(fsp.omega_n_1)/S_shape + dt/rpam.parameters['I'] * 
+F_omega_n = ( ( msh.average(fsp.omega_n)/rmsh.S_surface - ( msh.average(fsp.omega_n_1)/rmsh.S_surface + dt/rpam.parameters['I'] * 
                     ( \
-                        - ela.detF(msh.side(fsp.u_n, rmsh.I_box)) * ela.G(msh.side(fsp.u_n, rmsh.I_box))[l, k] * msh.side(bgeo.facet_normal, rmsh.I_box)[k] *  geo.epsilon3d[0, i, j] * orth( msh.average(fsp.y + fsp.u_n) - c() )[i] * flu.sigma_ale(msh.side(fsp.v_n, rmsh.I_box), cont.pressure_scale * msh.side(fsp.sigma_n, rmsh.I_box), msh.side(fsp.u_n, rmsh.I_box), rpam.parameters['mu'])[j, k] \
-                        + rpam.parameters['M']/S_shape
+                        - ela.detF(msh.side(fsp.u_n, rmsh.I_box)) * ela.G(msh.side(fsp.u_n, rmsh.I_box))[l, k] * msh.side(bgeo.facet_normal, rmsh.I_box)[l] *  geo.epsilon_3d[0, i, j] * geo_u.orthogonal(msh.average(fsp.y + fsp.u_n) - c(), omega_hat() )[i] * flu.sigma_ale(msh.side(fsp.v_n, rmsh.I_box), cont.pressure_scale * msh.side(fsp.sigma_n, rmsh.I_box), msh.side(fsp.u_n, rmsh.I_box), rpam.parameters['mu'])[j, k] \
+                        + rpam.parameters['M']/rmsh.S_surface
                     )  \
                 )
             ) * msh.average(fsp.nu_theta_n) ) * rmsh.dS_surface
@@ -258,4 +259,5 @@ F_omega_n = ( ( msh.average(fsp.omega_n)/S_shape - ( msh.average(fsp.omega_n_1)/
 
 
 F = F_v_n + F_sigma_n + F_u_n + F_u_dot_n + F_theta_n + F_omega_n
+
 

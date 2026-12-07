@@ -76,7 +76,10 @@ I_surface = msh.region_indicator(lmsh.mesh, cf, lmsh.parameters['surface_volume_
 # 4.2 I_box is a DG0 scalar that equals `1` on DOFs belonging to the volume between the surface and the box, and `0` to DOFs belonging to the surface volume 
 I_box = msh.region_indicator(lmsh.mesh, cf, lmsh.parameters['box_volume_id'])
 
+# 5. total area of the surface
+S_surface = assemble( Constant(1) * dS_surface )
 
-# 5 check mesh tags
+
+# 6. check mesh tags
 check_mesh_module = importlib.import_module('mesh.check_tags.box_surface')
 print(f'Module {__file__} called {check_mesh_module.__file__}', flush=True)
