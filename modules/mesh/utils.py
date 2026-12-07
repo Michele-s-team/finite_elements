@@ -4491,7 +4491,8 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
     # se resolution equal to parameters["resolution"] at a distance 0 from `surface_loop`, and  at distance max(parameters["L"]) from `surface_loop`
     distance = gmsh.model.mesh.field.add("Distance")
 
-    gmsh.model.mesh.field.setNumbers(distance, "FacesList", [surface_loop])
+    # give to the `Distance` field `surface_surface_ids`, so the distance from the surfaces can be measured
+    gmsh.model.mesh.field.setNumbers(distance, "FacesList", surface_surface_ids) 
 
     threshold = gmsh.model.mesh.field.add("Threshold")
     gmsh.model.mesh.field.setNumber(threshold, "IField", distance)
@@ -4503,6 +4504,9 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
     minimum = gmsh.model.mesh.field.add("Min")
     gmsh.model.mesh.field.setNumbers(minimum, "FieldsList", [threshold])
     gmsh.model.mesh.field.setAsBackgroundMesh(minimum)
+
+    # prevent gmsh from looking at the mesh already on the shape and from  spreading those element sizes into the bulk
+    gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0) 
 
     gmsh.model.geo.synchronize()
 
