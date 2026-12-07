@@ -1,2 +1,2 @@
 rho,mu,M,v_le,T,num_steps,exponent,I,theta_0,omega_0,remesh_stride,print_out_stride,u_function_space_degree,u_dot_function_space_degree,alpha,alpha_surface,quadrature_degree,print_out_digits,n_hold,n_ramp
-1e3,1e-3,1e2,0,5e-4,10,3,3e-1,1,0,5,1,1,1,2e3,2e2,3,3,0,0
+1e3,1e-3,1e2,0,5e-4,10,3,3e-1,0,0,5,1,1,1,2e3,2e2,3,3,0,0
