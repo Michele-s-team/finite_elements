@@ -1,5 +1,5 @@
 '''
-this module solves for the fields theta_n, omega_n, v_n, sigma_n, u_n, u_dot_n which define the state of the whole system, for a rigid body in a channel in which fluid is injected in the left edge of the channel, with the monolithic approach
+this module solves for the fields theta_n, omega_n, v_n, sigma_n, u_n, u_dot_n which define the state of the whole system, for a rigid body in a channel in which fluid is injected in one side edge of the box, with the monolithic approach
 '''
 
 from fenics import *
@@ -18,13 +18,13 @@ import physics.elasticity as ela
 import parameters.read.solution as rpam
 import runtime_arguments as rarg
 import switch_problem as swi
+import sys
 
 
 fsp = importlib.import_module(swi.fsp)
 rmsh = importlib.import_module(swi.rmsh)
 
 mesh_parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_directory, '../', 'mesh_parameters.csv')) 
-
 
 
 i, j, k, l, m = ufl.indices(5)
@@ -41,7 +41,10 @@ Return values:
 
 def R(theta):
 
-    return as_tensor([[cos(theta), -sin(theta)], [sin(theta), cos(theta)]])
+    return as_tensor([[1, 0, 0], [0, cos(theta), -sin(theta)], [0, sin(theta), cos(theta)]])
+
+
+
 
 '''
 derivative of the rotation matrix as tensor
@@ -54,7 +57,10 @@ Return values:
 
 def dRdtheta(theta):
 
-    return as_tensor([[-sin(theta), -cos(theta)], [cos(theta), -sin(theta)]])
+    return as_tensor([[0, 0, 0], [0, -sin(theta), -cos(theta)], [0, cos(theta), -sin(theta)]])
+
+
+
 
 
 def c():
@@ -65,34 +71,38 @@ dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
 
 
 # 1.  expressions for BCs
-# `v_l` and `v_tb` correspond to `g` in `Channel flow with moving obstacle`
+# `v_le` and `v_tobofrba` correspond to `g` in `Channel flow with moving obstacle`
 
-class v_l_expression(UserExpression):
+
+class v_le_expression(UserExpression):
     def eval(self, values, x):
 
-        if x[1] < rmsh.parameters['h']/2:
-            values[0] = rpam.parameters['v_l'] * 4.0 * 1.5 * x[1] * (rmsh.parameters['h']/2 - x[1]) / ((rmsh.parameters['h']/2)**2)
-        else:
-            values[0] = - rpam.parameters['v_l'] * 4.0 * 1.5 * (x[1] - rmsh.parameters['h']/2) * (rmsh.parameters['h'] - x[1]) / ((rmsh.parameters['h']/2)**2)
-
+        values[0] = rpam.parameters['v_le'] * 4.0 * 1.5 \
+                * (x[1] - mesh_parameters['r'][1]) * (rmsh.parameters['L'][1] - (x[1] - mesh_parameters['r'][1])) / (rmsh.parameters['L'][1]**2) \
+                * (x[2] - mesh_parameters['r'][2]) * (rmsh.parameters['L'][2] - (x[2] - mesh_parameters['r'][2])) / (rmsh.parameters['L'][2]**2)
         values[1] = 0.0
+        values[2] = 0.0
 
     def value_shape(self):
-        return (2,)
-    
-class v_tb_expression(UserExpression):
+        return (3,)
+
+
+class v_tobofrba_expression(UserExpression):
     def eval(self, values, x):
 
         values[0] = 0
         values[1] = 0
+        values[2] = 0
 
     def value_shape(self):
-        return (2,)
+        return (3,)
 
+# sign
+sys.exit(1)
+    
 
-        
-msh.interpolate_dg(fsp.v_l, v_l_expression())
-msh.interpolate_dg(fsp.v_tb, v_tb_expression())
+msh.interpolate_dg(fsp.v_le, v_le_expression())
+msh.interpolate_dg(fsp.v_tobofrba, v_tobofrba_expression())
 msh.interpolate_dg(fsp.y, fu.identity_expression())
 
 
@@ -129,8 +139,8 @@ F_v_n = msh.ufl_conditional_form(
            ) \
         + rpam.parameters['alpha']/rmsh.r_mesh[0] * ( \
             msh.jump(fsp.v_n[i], bgeo.facet_normal[0])[j] * msh.jump(fsp.nu_v_n[i], bgeo.facet_normal[0])[j] * rmsh.ds_mesh[0]['dS_I_square'] \
-            + (fsp.v_n[i] - fsp.v_l[i]) * fsp.nu_v_n[i] * rmsh.ds_mesh[0]['ds_l'] \
-            + (fsp.v_n[i] - fsp.v_tb[i]) * fsp.nu_v_n[i] * rmsh.ds_mesh[0]['ds_tb'] \
+            + (fsp.v_n[i] - fsp.v_le[i]) * fsp.nu_v_n[i] * rmsh.ds_mesh[0]['ds_l'] \
+            + (fsp.v_n[i] - fsp.v_tobofrba[i]) * fsp.nu_v_n[i] * rmsh.ds_mesh[0]['ds_tb'] \
         ) \
         + rpam.parameters['alpha_shape']/rmsh.r_mesh[0] * (\
              (

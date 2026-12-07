@@ -22,7 +22,7 @@ i, j, k = ufl.indices(3)
 def print_data(step):
 
     theta_n_dummy, omega_n_dummy, _, _, _, _ = fsp.psi.split( deepcopy=True )
-
+    '''
     fi.writer_data.writerows([{
         fi.fieldnames_data[0]: \
             step,
@@ -35,5 +35,5 @@ def print_data(step):
         fi.fieldnames_data[4]: \
             f"{msh_qu.quality:.{rpam.parameters['print_out_digits']}e}"
         }])
-
+    '''
     fi.csvfile_data.flush()

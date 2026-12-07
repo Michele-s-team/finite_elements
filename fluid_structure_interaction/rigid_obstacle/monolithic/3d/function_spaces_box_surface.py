@@ -106,8 +106,8 @@ sigma_0 = Function (Q_sigma_n)
 
 # velocity profiles for the BCs
 
-v_l = Function(Q_v_n)
-v_tb = Function(Q_v_n)
+v_le = Function(Q_v_n)
+v_tobofrba = Function(Q_v_n)
 
 
 # 3.2.3 domain

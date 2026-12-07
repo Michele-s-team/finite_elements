@@ -21,8 +21,8 @@ csvfile_bcs = open(filepath_bcs, 'a', newline='')
 fieldnames_bcs = [ \
     'step',
     # These two equations are Eq. (59) in 'Channel flow with moving obstacle'
-    '<<|\\textrm{v}^n - v_l|^2>>_{partial Omega l}', \
-    '<<|\\textrm{v}^n - v_tb|^2>>_{partial Omega tb}',\
+    '<<|\\textrm{v}^n - v_le|^2>>_{partial Omega l}', \
+    '<<|\\textrm{v}^n - v_tobofrba|^2>>_{partial Omega tb}',\
     # Eq. (60) in 'Channel flow with moving obstacle'
     '<<|\\textrm{v}^n - omega^n \\partial_\\theta R (y -c)|^2>>_{partial Omega shape}',\
     # Eq. (105) in 'Channel flow with moving obstacle'

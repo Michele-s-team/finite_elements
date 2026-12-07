@@ -22,6 +22,7 @@ def print_solution(t, step):
 
     theta_n_dummy, omega_n_dummy, v_n_dummy, sigma_n_dummy, u_n_dummy, u_dot_n_dummy = fsp.psi.split( deepcopy=True )
 
+    '''
     #2 write to xdmf files
 
     fi.xdmffile_v_n.write(v_n_dummy, t)
@@ -93,3 +94,5 @@ def print_solution(t, step):
     input_path = os.path.join(rarg.args.input_directory, f"mesh_0/boundary_points_id_{rmsh.parameters['shape_id']}.csv")
     output_path = os.path.join(rarg.args.output_directory, f"snapshots/csv/boundary_points_id_{rmsh.parameters['shape_id']}_n_{step}.csv")
     os.system(f'cp {input_path} {output_path}')
+
+    '''
