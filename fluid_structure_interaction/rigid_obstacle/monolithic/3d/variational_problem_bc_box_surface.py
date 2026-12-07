@@ -249,7 +249,7 @@ sys.exit(1)
 # 2.3.2.1 version using facet_normal
 F_omega_n = ( ( msh.average(fsp.omega_n)/S_shape - ( msh.average(fsp.omega_n_1)/S_shape + dt/rpam.parameters['I'] * 
                     ( \
-                        - ela.detF(msh.side(fsp.u_n, rmsh.I_box)) * ela.G(msh.side(fsp.u_n, rmsh.I_box))[m, l] * msh.side(bgeo.facet_normal, rmsh.I_box)[m] *  geo.epsilon[j, k] * ( msh.average(fsp.y[j] + fsp.u_n[j]) - c()[j] ) * flu.sigma_ale(msh.side(fsp.v_n, rmsh.I_box), cont.pressure_scale * msh.side(fsp.sigma_n, rmsh.I_box), msh.side(fsp.u_n, rmsh.I_box), rpam.parameters['mu'])[k, l] \
+                        - ela.detF(msh.side(fsp.u_n, rmsh.I_box)) * ela.G(msh.side(fsp.u_n, rmsh.I_box))[m, l] * msh.side(bgeo.facet_normal, rmsh.I_box)[m] *  geo.epsilon3d[0, j, k] * orth( msh.average(fsp.y + fsp.u_n) - c() )[j] * flu.sigma_ale(msh.side(fsp.v_n, rmsh.I_box), cont.pressure_scale * msh.side(fsp.sigma_n, rmsh.I_box), msh.side(fsp.u_n, rmsh.I_box), rpam.parameters['mu'])[k, l] \
                         + rpam.parameters['M']/S_shape
                     )  \
                 )
