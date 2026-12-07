@@ -27,9 +27,10 @@ rmsh = importlib.import_module(swi.rmsh)
 
 mesh_parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_directory, '../', 'mesh_parameters.csv')) 
 
-
-
 i, j, k, l, m = ufl.indices(5)
+
+dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
+
 
 
 '''
@@ -76,7 +77,6 @@ def omega_hat():
 
 
 
-dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
 
 
 # 1.  expressions for BCs
