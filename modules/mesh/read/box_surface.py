@@ -57,6 +57,8 @@ ds_leri = ds_le + ds_ri
 ds_tobo = ds_to + ds_bo
 ds_frba = ds_fr + ds_ba
 
+ds_tobofrba = ds_tobo + ds_frba
+
 ds = ds_leri + ds_tobo + ds_frba
 
 # 3.2.2 internal surface measures
