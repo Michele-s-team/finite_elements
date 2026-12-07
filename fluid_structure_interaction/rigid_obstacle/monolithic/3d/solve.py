@@ -91,15 +91,17 @@ T = tr.translation_matrix(
 
 surface_ref = surface_0.copy()
 
+# 1.5.2 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
+
+surface_ref.apply_transform(T)
+
 # 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `theta_0`
 
 R = tr.rotation_matrix(rpam.parameters['theta_0'], mesh_parameters['surface_rotation_axis'],
                        point=mesh_parameters['c'])
 surface_ref.apply_transform(R)
 
-# 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
 
-surface_ref.apply_transform(T)
 
 # 1.3 write the surface into the .stl file
 
@@ -354,15 +356,17 @@ for n in range(rpam.parameters['num_steps']):
 
         surface_ref = surface_0.copy()
 
+            # 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
+
+        surface_ref.apply_transform(T)
+
         # 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `theta_0`
 
         R = tr.rotation_matrix(theta_ref, mesh_parameters['surface_rotation_axis'],
                             point=mesh_parameters['c'])
         surface_ref.apply_transform(R)
 
-        # 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
 
-        surface_ref.apply_transform(T)
 
         # 1.3 write the surface into the .stl file
 
