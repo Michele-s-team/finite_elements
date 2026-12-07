@@ -160,8 +160,9 @@ sys.exit(1)
 print(f'Generating initial mesh ...')
 
 # generate the mesh with the shape and write theta_ref = rpam.parameters["theta_0"] into its mesh_metadata
-msh.generate_square_shape_line_mesh(shape_coordinates, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
-additional_metadata={'phi': rpam.parameters["theta_0"]})
+
+msh.generate_box_surface_mesh(surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
+                              additional_metadata={'phi': rpam.parameters["theta_0"]})
 
 
 print(f'... done.')
