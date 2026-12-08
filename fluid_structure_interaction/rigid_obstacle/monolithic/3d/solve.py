@@ -122,9 +122,9 @@ dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
 params = {'nonlinear_solver': 'newton',
           'newton_solver':
               {
-                  'linear_solver': 'superlu',
-                  'absolute_tolerance': 1e-6,
-                  'relative_tolerance': 1e-6,
+                  'linear_solver': 'mumps',
+                #   'absolute_tolerance': 1e-6,
+                #   'relative_tolerance': 1e-6,
                 #   'maximum_iterations': 1000000,
                 #   'relaxation_parameter': 0.95,
               }
