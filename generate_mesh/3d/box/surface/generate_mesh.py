@@ -61,6 +61,12 @@ m = trimesh.creation.icosphere(
 # here `m` is the surface mesh
 m = trimesh.load('mesh.obj', force='mesh')
 
+print(f'Surface features:')
+print('\ttriangles      :', len(m.faces))
+print('\twatertight     :', m.is_watertight)          
+print('\tvolume         :', m.volume)                 # should be positive
+print('\tmax radius     :', (m.vertices[:, 0]**2 + m.vertices[:, 1]**2 + m.vertices[:, 2]**2).max()**0.5)
+
 #1.1.d.2 isotropic remeshing: replaces the surface triangulation with near-equilateral triangles of uniform size
 mesh_set = pymeshlab.MeshSet()
 mesh_set.add_mesh(pymeshlab.Mesh(vertex_matrix=m.vertices, face_matrix=m.faces))
