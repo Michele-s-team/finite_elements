@@ -107,7 +107,6 @@ dolfin.parameters["form_compiler"]["quadrature_degree"] = rpam.parameters['quadr
 print("Input directory", rarg.args.input_directory)
 print("Output directory", rarg.args.output_directory)
 
-# fsp.sigma_n_32.interpolate( vp_membrane.sigma_n_32_0_Expression( element=fsp.Q_psi_n_12.ufl_element() ))
 
 
 #Option 1: set initial profiles
