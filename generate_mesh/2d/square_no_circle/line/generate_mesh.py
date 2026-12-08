@@ -54,7 +54,7 @@ n    = rpam.parameters["n"]
 
 # cosine shape function
 def cosine_y(x):
-    return h + 2*A * np.cos(n*np.pi* x )
+    return h + A * np.cos(n*np.pi* x )
 
 
 nPoints = 3000  # number of discretisation point
