@@ -61,8 +61,8 @@ bc_v_fl_bar_0_r = DirichletBC(fsp.Q_v_fl_bar.sub(0), Constant(0), rmsh.lmsh.mf_s
 bc_v_fl_bar = [bc_v_fl_bar_0_l, bc_v_fl_bar_0_r, bc_v_fl_bar_t]
 
 # 2) for step 2
-# bc_sigma_fl_t = DirichletBC(fsp.Q_phi_fl, fsp.sigma_fl_n_12, rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["sub_mesh_1_id"])
-bc_sigma_fl = []
+bc_sigma_fl_b = DirichletBC(fsp.Q_phi_fl, Constant(0), rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["line_sub_mesh_0_b_id"])
+bc_sigma_fl = [bc_sigma_fl_b]
 
 # step 1 for v_fl_bar
 F_v_fl_bar = ( \
