@@ -131,10 +131,6 @@ fsp.assigner_mem.assign(fsp.psi_mem, [fsp.v_bar_0, fsp.w_bar_0, fsp.phi_0, fsp.v
 
 
 
-# xdmffile_sigma_fl_tensor = XDMFFile(rarg.args.output_directory + "/sigma_fl_tensor.xdmf")
-# xdmffile_sigma_fl_tensor.parameters["flush_output"] = True
-# xdmffile_sigma_fl_tensor.parameters["functions_share_mesh"] = True
-# xdmffile_sigma_fl_tensor.parameters["rewrite_function_mesh"] = False
 
 
 t = 0
