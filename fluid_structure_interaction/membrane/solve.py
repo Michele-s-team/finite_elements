@@ -130,8 +130,6 @@ fsp.assigner_mem.assign(fsp.psi_mem, [fsp.v_bar_0, fsp.w_bar_0, fsp.phi_0, fsp.v
 
 
 
-
-
 t = 0
 step = 0
 
