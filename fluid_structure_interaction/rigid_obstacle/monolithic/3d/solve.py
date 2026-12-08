@@ -71,12 +71,12 @@ mesh_0_set.remeshing_isotropic_explicit_remeshing(
 current_mesh_0 = mesh_0_set.current_mesh()
 surface_0 = trimesh.Trimesh(vertices=current_mesh_0.vertex_matrix(), faces=current_mesh_0.face_matrix())
 
+
 # 1.3 obtain the coordinates of the center of mass of the bounding box of `mesh_0`
 
-c_surface_0 = [(surface_0.bounds[1][i]+surface_0.bounds[0][i])/2 for i in range(len(surface_0.bounds[0]))]
+c_surface_0 = surface_0.vertices.mean(axis=0)
 
-
-# 1.4 define the translation done according to the translation matrix `T`: translate `mesh_0` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_translation_vector
+# 1.4 define the translation done according to the translation matrix `T`: translate `mesh_0` in such a way that it has center of mass equal to [center of the box] +  surface_translation_vector
 
 T = tr.translation_matrix(
                 np.add(np.subtract(np.add(np.multiply(mesh_parameters['L'], 0.5), mesh_parameters['r']), c_surface_0), mesh_parameters['surface_translation_vector'])
