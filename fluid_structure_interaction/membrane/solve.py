@@ -120,7 +120,7 @@ fsp.U_n_12_0.interpolate( vp_membrane.U_n_12_0_Expression( element=fsp.Q_U_n_12.
 # 3) for the fluid
 # fsp.v_n_1.interpolate(vp_fl.v_expression(element=fsp.Q_v.ufl_element()))
 # fsp.v_n_2.assign(fsp.v_n_1)
-fsp.sigma_fl_n_32.assign(Constant(1))
+fsp.sigma_fl_n_32.assign(Constant(2))
 # fsp.sigma_fl_n_32.assign(fsp.sigma_fl_n_12)
 
 
