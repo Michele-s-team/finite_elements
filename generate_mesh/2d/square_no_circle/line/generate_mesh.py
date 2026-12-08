@@ -204,6 +204,7 @@ bottom_edge_vertices = []
 
 for vertex in vertices(mesh_temp):
     point = vertex.point()
+
     y_bottom = A*np.cos(n*np.pi*point.x()/lmda)
 
     if math.isclose(point.y(), y_bottom, rel_tol=1e-4, abs_tol=1e-4):
