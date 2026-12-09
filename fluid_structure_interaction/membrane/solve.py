@@ -148,7 +148,7 @@ for n in range(rpam.parameters['N']):
     # --- fluid solve ---
     vp_fluid = importlib.reload(vp_fluid)
     var_pr.solve_vp(vp_fluid.F_v_fl_bar, fsp.v_fl_bar, vp_fluid.bc_v_fl_bar, fsp.J_v_fl_bar, parameters=params)
-    var_pr.solve_vp(vp_fluid.F_phi_fl, fsp.phi_fl, vp_fluid.bc_sigma_fl, fsp.J_phi_fl, parameters=params)
+    var_pr.solve_vp(vp_fluid.F_phi_fl, fsp.phi_fl, vp_fluid.bc_phi_fl, fsp.J_phi_fl, parameters=params)
     var_pr.solve_vp(vp_fluid.F_v_fl_n, fsp.v_fl_n, vp_fluid.bc_v_fl_n, fsp.J_v_fl_n, parameters=params)
     fsp.sigma_fl_n_12.assign(fsp.sigma_fl_n_32 - fsp.phi_fl)
 
