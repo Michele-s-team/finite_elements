@@ -1249,6 +1249,18 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
                                                                      os.path.join(generate_mesh_path, 'rigid_obstacle_monolithic_square_shape_line_parameters'), 
                                                                      problem_name, problem_name, success)
 
+case_name = 'fluid_structure_interaction/rigid_obstacle/monolithic/3d'
+
+problem_name = 'box_surface'
+generate_mesh_path = root_path + 'generate_mesh/3d/box/surface'
+checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(commit_a, commit_b,
+                                                                     root_path,
+                                                                     generate_mesh_path, root_path + case_name,
+                                                                     generate_mesh_path, root_path + case_name,
+                                                                     mesh_solution_path_a, problem_solution_path_a, mesh_solution_path_b, problem_solution_path_b,
+                                                                     'generate_mesh', 'generate_mesh', generate_mesh_path, generate_mesh_path, 
+                                                                     problem_name, problem_name, success)
+
 
 
 case_name = 'fluid_structure_interaction/elastic_obstacle'

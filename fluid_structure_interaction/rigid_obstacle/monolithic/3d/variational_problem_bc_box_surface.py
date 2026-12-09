@@ -19,7 +19,6 @@ import physics.elasticity as ela
 import parameters.read.solution as rpam
 import runtime_arguments as rarg
 import switch_problem as swi
-import sys
 
 
 fsp = importlib.import_module(swi.fsp)
