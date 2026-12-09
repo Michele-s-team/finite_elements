@@ -69,7 +69,8 @@ fieldnames_data = [ \
     'theta_n',
     'omega_n',
     'pressure_scale',
-    'mesh_quality'
+    'mesh_quality',
+    'memory (MB)'
     ]
 writer_data = csv.DictWriter(csvfile_data, fieldnames=fieldnames_data)
 writer_data.writeheader()

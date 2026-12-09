@@ -22,7 +22,6 @@ import importlib
 import numpy as np
 import os
 import pymeshlab
-import resource
 import sys
 import trimesh
 from trimesh import transformations as tr
@@ -254,8 +253,6 @@ step = 0
 do_remesh = False
 
 for n in range(rpam.parameters['num_steps']):
-
-    print('max memory (MB):', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, flush=True)
 
     #3.1 Update current time
 
