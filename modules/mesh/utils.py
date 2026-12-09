@@ -4358,7 +4358,9 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
 
     gmsh.option.setNumber("Mesh.Algorithm3D", 1)
     gmsh.option.setNumber("Mesh.Optimize", 1)
-    gmsh.option.setNumber("Mesh.OptimizeNetgen", 1)   
+    gmsh.option.setNumber("Mesh.OptimizeNetgen", 1)          # prevent gmsh from looking at the mesh already on the shape and from  spreading those element sizes into the bulk
+    gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0) 
+ 
 
     parameters_file_path = os.path.join(mesh_parameters_directory, 'mesh_parameters.csv')
     parameters = io.read_parameters_from_csv_file(parameters_file_path)
@@ -4507,8 +4509,6 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
     gmsh.model.mesh.field.setNumbers(minimum, "FieldsList", [threshold])
     gmsh.model.mesh.field.setAsBackgroundMesh(minimum)
 
-    # prevent gmsh from looking at the mesh already on the shape and from  spreading those element sizes into the bulk
-    gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 0) 
 
     gmsh.model.geo.synchronize()
 
