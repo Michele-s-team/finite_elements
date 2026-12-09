@@ -274,6 +274,7 @@ for n in range(rpam.parameters['num_steps']):
     else:
         cont.pressure_scale = Constant(1.0)
         
+    vp = importlib.reload(importlib.import_module(swi.vp))  
 
     var_pr.solve_vp(vp.F, fsp.psi, vp.bcs, fsp.J_psi, parameters=params)
 
@@ -391,7 +392,6 @@ for n in range(rpam.parameters['num_steps']):
         pr_ic = importlib.reload(pr_ic)
         pr_da = importlib.reload(pr_da)
         pr_sol = importlib.reload(pr_sol)
-        vp = importlib.reload(importlib.import_module(swi.vp))  
 
         #4.4 transfer the values stored in the _old fields to the fields defined on the new mesh
 

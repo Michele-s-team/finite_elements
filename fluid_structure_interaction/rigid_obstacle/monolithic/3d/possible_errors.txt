@@ -1,1 +1,2 @@
 - quadrature degree is too small -> it imples effectively a function space degree != (2,1)
+- mesh quality too small
