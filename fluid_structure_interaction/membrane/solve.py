@@ -8,6 +8,7 @@ run with:
 Examples:
     MESH_PATH="/home/fenics/shared/generate_mesh/2d/square_no_circle/line/solution"; SOLUTION_PATH="/home/fenics/shared/fluid_structure_interaction/membrane/solution"; rm -rf $SOLUTION_PATH; python3 solve.py square_no_circle_line_a $MESH_PATH $SOLUTION_PATH
 """
+import colorama as col
 import dolfin
 from fenics import *
 import importlib
@@ -141,6 +142,9 @@ for n in range(rpam.parameters['N']):
     step += 1
 
 
+    print(f'{col.Fore.LIGHTRED_EX}Solving fluid problem ... {col.Style.RESET_ALL}')
+
+
     # --- fluid solve ---
     vp_fluid = importlib.reload(vp_fluid)
     var_pr.solve_vp(vp_fluid.F_v_fl_bar, fsp.v_fl_bar, vp_fluid.bc_v_fl_bar, fsp.J_v_fl_bar, parameters=params)
@@ -150,22 +154,31 @@ for n in range(rpam.parameters['N']):
 
     fsp.var_tensor_sigma_fl.assign(project(flu.sigma_ale(fsp.v_fl_n, fsp.sigma_fl_n_32, fsp.u_n_1, rpam.parameters['eta_fluid']),fsp.Q_var_tensor_sigma_fl))
     # fu.transfer_mesh_to_sub_mesh(fsp.var_tensor_sigma_fl, fsp.var_tensor_sigma_fl_on_mem, rmsh.parameters['h'])
-    print("Fluid solve:done")
+
+    print(f'{col.Fore.LIGHTRED_EX}... done.{col.Style.RESET_ALL}')
 
 
 
     # --- membrane solve ---
+
+    print(f'{col.Fore.GREEN}Solving membrane problem ... {col.Style.RESET_ALL}')
+
     
     vp_membrane = importlib.reload(vp_membrane)
     var_pr.solve_vp(vp_membrane.F_mem, fsp.psi_mem, vp_membrane.bcs_mem, fsp.J_psi_mem, parameters=params)
 
     v_bar_output, w_bar_output, phi_output, v_n_output, w_n_output, U_n_12_output, nu_n_12_output, psi_n_12_output, mu_n_12_output = fsp.psi_mem.split(deepcopy=True)
-    print("Membrane solve:done")
+
+
+    print(f'{col.Fore.GREEN}... done.{col.Style.RESET_ALL}')
 
 
 
 
     # --- mesh solve ---
+
+    print(f'{col.Fore.MAGENTA}Solving mesh problem ... {col.Style.RESET_ALL}')
+
 
     fu.transfer_sub_mesh_to_mesh(U_n_12_output, fsp.U_n_12_on_mesh)
     fsp.U_dot_n_12.assign(project(phys.U_dot(fsp.w_n_output, geo_al.normal(fsp.psi_n_12, fsp.nu_n_12)),fsp.Q_U_dot_n_12))
@@ -175,7 +188,9 @@ for n in range(rpam.parameters['N']):
 
     var_pr.solve_vp(vp_mesh.F_msh, fsp.u_n, vp_mesh.bcs_msh, fsp.J_u, parameters=params)
     var_pr.solve_vp(vp_mesh.F_msh_dot, fsp.u_dot_n, vp_mesh.bcs_msh_dot, fsp.J_u_dot, parameters=params)
-    print("Mesh solve:done")
+
+
+    print(f'{col.Fore.MAGENTA}... done. {col.Style.RESET_ALL}')
 
 
 
