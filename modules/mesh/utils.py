@@ -4372,6 +4372,9 @@ def generate_box_surface_mesh(surface_0, mesh_parameters_directory, output_direc
     mesh_file = os.path.join(output_directory, 'mesh.msh')
     surface_file = os.path.join(output_directory, 'mesh.stl')
 
+    # try to remove the surface file, if it already exists
+    io.try_remove(surface_file)
+
 
     if surface_0.is_watertight == False:
         # `surface_0` is not watertigth -> throw an error
