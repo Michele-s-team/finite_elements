@@ -4337,7 +4337,7 @@ def generate_square_no_circle_curve_mesh(shape_coordinates, mesh_parameters_dire
 
 
 '''
-generate a 3d mesh given by a box with a surface inside
+generate a 3d mesh given by a box with a surface inside, by translating and rotating the surface
 Input values: 
     * Mandatory: 
         - `surface_file`: the `.stl` file containing the surface
@@ -4345,6 +4345,9 @@ Input values:
         - `output_directory`: the path where the mesh will be stored
     * Optional:
         - 'additional_metadata' (None): some additional data that will be written appended to mesh_metadata.csv. It is None by default. 
+        - 'T' [<class 'numpy.ndarray'>]: translation to be applied to `surface_0`, if `T=None`, no translation is applied
+        - 'R' [<class 'numpy.ndarray'>]: rotation to be applied to `surface_0`, if `R=None`, no translation is applied
+
 '''
 def generate_box_surface_mesh(surface_0, mesh_parameters_directory, output_directory,
                               T=None,
