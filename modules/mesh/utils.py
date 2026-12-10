@@ -4346,7 +4346,9 @@ Input values:
     * Optional:
         - 'additional_metadata' (None): some additional data that will be written appended to mesh_metadata.csv. It is None by default. 
 '''
-def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_directory,
+def generate_box_surface_mesh(surface_0, mesh_parameters_directory, output_directory,
+                              T=None,
+                              R=None,
                               additional_metadata=None):
 
     geometry = pygmsh.occ.Geometry()
@@ -4364,8 +4366,18 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
 
     parameters_file_path = os.path.join(mesh_parameters_directory, 'mesh_parameters.csv')
     parameters = io.read_parameters_from_csv_file(parameters_file_path)
-
     mesh_file = os.path.join(output_directory, 'mesh.msh')
+    surface_file = os.path.join(output_directory, 'mesh.stl')
+
+
+    if T is not None:
+        surface_0.apply_transform(T)
+
+    if R is not None:
+        surface_0.apply_transform(R)
+
+    surface_0.export(surface_file)
+
 
     r = parameters['r']
     L = parameters['L']
