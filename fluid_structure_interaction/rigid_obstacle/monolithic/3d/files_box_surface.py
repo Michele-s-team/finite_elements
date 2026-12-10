@@ -21,22 +21,22 @@ csvfile_bcs = open(filepath_bcs, 'a', newline='')
 fieldnames_bcs = [ \
     'step',
     # These two equations are Eq. (59) in 'Channel flow with moving obstacle'
-    '<<|\\textrm{v}^n - v_le|^2>>_{partial Omega l}', \
-    '<<|\\textrm{v}^n - v_tobofrba|^2>>_{partial Omega tb}',\
+    '<<|\\textrm{v}^n - v_le|^2>>_{partial Omega le}', \
+    '<<|\\textrm{v}^n - v_tobofrba|^2>>_{partial Omega tobofrba}',\
     # Eq. (60) in 'Channel flow with moving obstacle'
-    '<<|\\textrm{v}^n - omega^n \\partial_\\theta R (y -c)|^2>>_{partial Omega shape}',\
+    '<<|\\textrm{v}^n - omega^n \\partial_\\theta R (y -c)|^2>>_{partial Omega surface}',\
     # Eq. (105) in 'Channel flow with moving obstacle'
-    '<<\\varsigma_n^2>>_{partial Omega r}',\
+    '<<\\varsigma_n^2>>_{partial Omega ri}',\
     # Eq. (106) in 'Channel flow with moving obstacle'
     '<<\\varsigma_{i 1} \\varsigma_{i 1}>>_{partial Omega r}',\
     # Eq. (99) in 'Channel flow with moving obstacle'
     '<<|u^n|^2>>_{partial Omega square}',\
     # Eq. (100) in 'Channel flow with moving obstacle'
-    '<<|u^n - ((c - y) + R(\\theta_n - \\theta_ref).(y-c))|^2>>_{partial Omega shape}',\
+    '<<|u^n - ((c - y) + R(\\theta_n - \\theta_ref).(y-c))|^2>>_{partial Omega surface}',\
     # Eq. (101) in 'Channel flow with moving obstacle'
     '<<|u_dot^n|^2>>_{partial Omega square}',\
     # Eq. (102) in 'Channel flow with moving obstacle'
-    '<<|u_dot^n - (omega_n dR/dtheta(\\theta_n - \\theta_ref).(y-c))|^2>>_{partial Omega shape}',\
+    '<<|u_dot^n - (omega_n dR/dtheta(\\theta_n - \\theta_ref).(y-c))|^2>>_{partial Omega surface}',\
     ]
 writer_bcs = csv.DictWriter(csvfile_bcs, fieldnames=fieldnames_bcs)
 writer_bcs.writeheader()
