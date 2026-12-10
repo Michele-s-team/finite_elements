@@ -4373,14 +4373,27 @@ def generate_box_surface_mesh(surface_0, mesh_parameters_directory, output_direc
     surface_file = os.path.join(output_directory, 'mesh.stl')
 
 
+    if surface_0.is_watertight == False:
+        # `surface_0` is not watertigth -> throw an error
+
+        print(f'{col.Fore.RED}Error! `surface_0` is not watertight. {col.Style.RESET_ALL}')
+
+        sys.exit(1)
+
+
+
     if T is not None:
+        # apply the translation to `surface_0`
+
         surface_0.apply_transform(T)
 
     if R is not None:
+        # apply the rotation to `surface_0`
+
         surface_0.apply_transform(R)
 
+    # write `surface_0` to `surface_file`
     surface_0.export(surface_file)
-
 
     r = parameters['r']
     L = parameters['L']
