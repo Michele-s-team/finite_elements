@@ -5,7 +5,6 @@ this module prints some useful data (mean displacement of the elastic body, pres
 import importlib
 from fenics import *
 import resource
-import ufl as ufl
 
 import continuation as cont
 import mesh_quality as msh_qu
@@ -17,7 +16,6 @@ fi = importlib.import_module(swi.fi)
 fsp = importlib.import_module(swi.fsp)
 rmsh = importlib.import_module(swi.rmsh)
 
-i, j, k = ufl.indices(3)
 
 
 def print_data(step):

@@ -58,7 +58,7 @@ def print_solution(t, step):
     io.full_print(u_dot_n_dummy, 'u_dot_n_' + str(step), \
                 solpath.snapshots_path, solpath.snapshots_h5_path, solpath.snapshots_csv_path, solpath.snapshots_csv_nodal_values_path, rmsh.cf)
 
-    '''
+    
     # 3.2 current configuration
 
     # 3.2.1 deformed
@@ -76,19 +76,19 @@ def print_solution(t, step):
                 solpath.snapshots_path, solpath.snapshots_h5_path, solpath.snapshots_csv_path, solpath.snapshots_csv_nodal_values_path, rmsh.cf)
     
 
-
+    
     #4. Write the deformed mesh to file
 
     # 4.1 write the mesh deformed with u_n
-    deformed_mesh = msh.deform_mesh(rmsh.lmsh.mesh[0], u_n_dummy)
+    deformed_mesh = msh.deform_mesh(rmsh.lmsh.mesh, u_n_dummy)
 
-    with XDMFFile(solpath.snapshots_path + 'mesh_n_' + str(step) + '.xdmf') as xdmf:
+    with XDMFFile(os.path.join(solpath.snapshots_path, f'mesh_n_{step}.xdmf')) as xdmf:
         xdmf.write(deformed_mesh)
 
     io.print_mesh_vertices_to_csv(deformed_mesh, os.path.join(solpath.snapshots_csv_path, f'vertex_mesh_n_{step}.csv'))
     io.print_mesh_lines_to_csv(deformed_mesh, os.path.join(solpath.snapshots_csv_path, f'line_mesh_n_{step}.csv'))
 
-
+    '''
     # 5 write shape vertices 
 
     input_path = os.path.join(rarg.args.input_directory, f"mesh_0/boundary_points_id_{rmsh.lmsh.parameters['shape_id']}.csv")
