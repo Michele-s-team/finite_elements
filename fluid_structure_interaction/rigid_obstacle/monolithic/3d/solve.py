@@ -87,6 +87,7 @@ R = tr.rotation_matrix(rpam.parameters['theta_0'], mesh_parameters['surface_rota
 
 # 1.6 translate and rotate the surface, incorporate it into a box, mesh the volumes, and write this into a 3d mesh
 msh.generate_box_surface_mesh(surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory, 
+                              additional_metadata={'phi': rpam.parameters["theta_0"]},
                               T=T,
                               R=R)
 
