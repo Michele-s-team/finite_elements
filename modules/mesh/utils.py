@@ -4337,20 +4337,26 @@ def generate_square_no_circle_curve_mesh(shape_coordinates, mesh_parameters_dire
 
 
 '''
-generate a 3d mesh given by a box with a surface inside
+generate a 3d mesh given by a box with a surface inside, by translating and rotating the surface. If the surface is not watertight, an error is thrown. 
 Input values: 
     * Mandatory: 
-        - `surface_file`: the `.stl` file containing the surface
+        - `input_surface` <class 'trimesh.base.Trimesh'>: a trimesh object containing te surface mesh
         - `mesh_parameters_directory`: the path of `mesh_parameters.csv`
         - `output_directory`: the path where the mesh will be stored
     * Optional:
         - 'additional_metadata' (None): some additional data that will be written appended to mesh_metadata.csv. It is None by default. 
+        - 'T' <class 'numpy.ndarray'>: translation to be applied to `surface_0`, if `T=None`, no translation is applied
+        - 'R' <class 'numpy.ndarray'>: rotation to be applied to `surface_0`, if `R=None`, no translation is applied
+
 '''
-def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_directory,
+def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_directory,
+                              T=None,
+                              R=None,
                               additional_metadata=None):
 
     geometry = pygmsh.occ.Geometry()
     geometry.__enter__()
+
 
     # reset gmsh state from any previous call, AFTER pygmsh has initialized it
     gmsh.clear()
@@ -4364,8 +4370,37 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
 
     parameters_file_path = os.path.join(mesh_parameters_directory, 'mesh_parameters.csv')
     parameters = io.read_parameters_from_csv_file(parameters_file_path)
-
     mesh_file = os.path.join(output_directory, 'mesh.msh')
+    surface_file = os.path.join(output_directory, 'mesh.stl')
+
+    # try to remove the surface file, if it already exists
+    io.try_remove(surface_file)
+
+    # make an independent copy of `input_surface`, so `input_surface` will not be altered when this method is called
+    input_surface_copy = input_surface.copy()
+
+
+
+    if input_surface_copy.is_watertight == False:
+        # `surface_0` is not watertigth -> throw an error
+
+        print(f'{col.Fore.RED}Error! `surface_0` is not watertight. {col.Style.RESET_ALL}')
+
+        sys.exit(1)
+
+
+    if T is not None:
+        # apply the translation to `surface_0`
+
+        input_surface_copy.apply_transform(T)
+
+    if R is not None:
+        # apply the rotation to `surface_0`
+
+        input_surface_copy.apply_transform(R)
+
+    # write `surface_0` to `surface_file`
+    input_surface_copy.export(surface_file)
 
     r = parameters['r']
     L = parameters['L']

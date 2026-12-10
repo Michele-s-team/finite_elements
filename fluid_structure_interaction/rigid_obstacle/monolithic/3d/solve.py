@@ -51,8 +51,6 @@ mesh_parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_
 # 1. generate the initial mesh
 print(f'Generating initial mesh ...')
 
-surface_file = os.path.join(rarg.args.input_directory, 'mesh.stl')
-
 
 # 1.1 load the file: here `surface_0` is the surface mesh
 
@@ -89,26 +87,28 @@ T = tr.translation_matrix(
 
 # 1.5.1 create an independent copy of `surface_0` into `surface_ref`
 
-surface_ref = surface_0.copy()
+# surface_ref = surface_0.copy()
 
 # 1.5.2 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_com_offset`
 
-surface_ref.apply_transform(T)
+# surface_ref.apply_transform(T)
 
 # 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `theta_0`
 
 R = tr.rotation_matrix(rpam.parameters['theta_0'], mesh_parameters['surface_rotation_axis'],
                        point=mesh_parameters['c'])
-surface_ref.apply_transform(R)
+# surface_ref.apply_transform(R)
 
 
 
 # 1.3 write the surface into the .stl file
 
-surface_ref.export(surface_file)
+# surface_ref.export(surface_file)
 
 # 1.4 incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
-msh.generate_box_surface_mesh(surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory)
+msh.generate_box_surface_mesh(surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory, 
+                              T=T,
+                              R=R)
 
 print(f'... done.')
 
@@ -162,11 +162,12 @@ print(f'Generating initial mesh ...')
 
 # generate the mesh with the shape and write theta_ref = rpam.parameters["theta_0"] into its mesh_metadata
 
-msh.generate_box_surface_mesh(surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
-                              additional_metadata={'phi': rpam.parameters["theta_0"]})
+msh.generate_box_surface_mesh(surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
+                              additional_metadata={'phi': rpam.parameters["theta_0"]},
+                              T=T,
+                              R=R)
 
 print(f'... done.')
-
 
 
 
@@ -347,35 +348,21 @@ for n in range(rpam.parameters['num_steps']):
         cf_old = rmsh.cf
 
          
-        #4.2 set the new rotation angle of the polygon for the reference configuration 
-
-        # obtain the angle of the body in the new reference configuration, `theta_ref`, by averaging `theta_n` over the whole mesh (`theta_n` is constant over the mesh)
+        #4.2 rotate the polygon for the reference configuration
+        
+        # 4.2.1 obtain the angle of the body in the new reference configuration, `theta_ref`, by averaging `theta_n` over the whole mesh (`theta_n` is constant over the mesh)
         theta_ref = msh.average_wrt_measure(fsp.theta_n, rmsh.dx)
 
-        # 1.5.1 create an independent copy of `surface_0` into `surface_ref`
-
-        surface_ref = surface_0.copy()
-
-            # 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_com_offset`
-
-        surface_ref.apply_transform(T)
-
-        # 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `theta_0`
-
+        # 4.2.2 build the rotation matrix corresponding to a rotation by `theta_ref` about `mesh_parameters['c']` with rotation axis mesh_parameters['surface_rotation_axis]``
         R = tr.rotation_matrix(theta_ref, mesh_parameters['surface_rotation_axis'],
                             point=mesh_parameters['c'])
-        surface_ref.apply_transform(R)
-
-
-
-        # 1.3 write the surface into the .stl file
-
-        surface_ref.export(surface_file)
-
-        # 1.4 incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
+    
+        # 4.2.3 translate the surface with `T`, rotate it with `R` incorporate it in the box, mesh the volumes, and write this into a 3d mesh
         msh.generate_box_surface_mesh(
-            surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
-            additional_metadata={'phi': theta_ref}
+            surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
+            additional_metadata={'phi': theta_ref},
+            T=T,
+            R=R
             )
 
 
