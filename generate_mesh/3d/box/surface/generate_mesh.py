@@ -67,41 +67,39 @@ print('\twatertight     :', surface_0.is_watertight)
 print('\tvolume         :', surface_0.volume)                 # should be positive
 print('\tmax radius     :', (surface_0.vertices[:, 0]**2 + surface_0.vertices[:, 1]**2 + surface_0.vertices[:, 2]**2).max()**0.5)
 
-#1.1.d.2 isotropic remeshing: replaces the surface triangulation with near-equilateral triangles of uniform size
+# 1.1.d.2 isotropic remeshing: replaces the surface triangulation with near-equilateral triangles of uniform size
 mesh_0_set = pymeshlab.MeshSet()
 mesh_0_set.add_mesh(pymeshlab.Mesh(vertex_matrix=surface_0.vertices, face_matrix=surface_0.faces))
-# here `mesh_set` is remeshed by building triangles of relative size `triangle_relative_target_length` with respect to the size of the box enclosing `mesh_set`
+
+# `mesh_set` is remeshed by building triangles of relative size `triangle_relative_target_length` with respect to the size of the box enclosing `mesh_set`
+
 mesh_0_set.remeshing_isotropic_explicit_remeshing(
     targetlen=pymeshlab.Percentage(100.0 * rpam.parameters['triangle_relative_target_length']),
 )
+
 current_mesh_0 = mesh_0_set.current_mesh()
 surface_0 = trimesh.Trimesh(vertices=current_mesh_0.vertex_matrix(), faces=current_mesh_0.face_matrix())
 
 
-# 1.2 rotate and translate the shape
 
-#1.2.1 rotate
+# 1.2.1 translate according to the translation matrix `T`: translate `m` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_com_offset
 
-# coordinates of the center of mass of the bounding box of `m`
-c = [(surface_0.bounds[1][i]+surface_0.bounds[0][i])/2 for i in range(len(surface_0.bounds[0]))]
+# obtain the coordinates of the center of mass of the bounding box of `mesh_0`
 
-# rotate the shape about `c`, about axis surface_rotation_axis, with angle `surface_rotation_angle`
-R = tr.rotation_matrix(rpam.parameters['surface_rotation_angle'], rpam.parameters['surface_rotation_axis'],
-                       point=c)
+c_surface_0 = surface_0.vertices.mean(axis=0)
 
-surface_0.apply_transform(R)
-
-# 1.2.2 translate
-
-c = [(surface_0.bounds[1][i]+surface_0.bounds[0][i])/2 for i in range(len(surface_0.bounds[0]))]
-
-#translate according to the translation matrix `T`: translate `m` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_com_offset
 T = tr.translation_matrix(
-                np.add(np.subtract(np.add(np.multiply(rpam.parameters['L'], 0.5), rpam.parameters['r']), c), rpam.parameters['surface_com_offset'])
+                np.add(np.subtract(np.add(np.multiply(rpam.parameters['L'], 0.5), rpam.parameters['r']), c_surface_0), rpam.parameters['surface_com_offset'])
         )
-surface_0.apply_transform(T)
 
-# 1.3 write the surface into the .stl file
+
+# 1.2.2 rotate the shape about `c`, about axis surface_rotation_axis, with angle `surface_rotation_angle`
+
+R = tr.rotation_matrix(rpam.parameters['surface_rotation_angle'], rpam.parameters['surface_rotation_axis'], point=rpam.parameters['c'])
+
+
+surface_0.apply_transform(T)
+surface_0.apply_transform(R)
 surface_0.export(surface_file)
 
 #2. incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
