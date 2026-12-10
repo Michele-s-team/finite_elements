@@ -136,19 +136,6 @@ PETScOptions.set('snes_max_funcs', 1000000)
 
 
 
-print(f'Generating initial mesh ...')
-
-# generate the mesh with the shape and write theta_ref = rpam.parameters["theta_0"] into its mesh_metadata
-
-msh.generate_box_surface_mesh(surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
-                              additional_metadata={'phi': rpam.parameters["theta_0"]},
-                              T=T,
-                              R=R)
-
-print(f'... done.')
-
-
-
 # first load of modules
 import differential_geometry.manifold.geometry as geo
 import differential_geometry.boundary.geometry as bgeo
