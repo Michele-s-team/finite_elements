@@ -11,31 +11,31 @@ import switch_problem as swi
 fi = importlib.import_module(swi.fi)
 fsp = importlib.import_module(swi.fsp)
 rmsh = importlib.import_module(swi.rmsh)
-# vp = importlib.import_module(swi.vp)
+vp = importlib.import_module(swi.vp)
 
 i, j, k, l, m, n = ufl.indices(6)
 
-'''
-# residual of BC (60) in 'Channel flow with moving obstacle'
+
+# residual of the three-dimensional equivalent of BC (60) in 'Channel flow with moving obstacle'
 def bc_v_residual(i):
 
     return ( msh.side(fsp.v_n, rmsh.I_box)[i]  - ( msh.average(fsp.omega_n) * vp.dRdtheta(msh.average(fsp.theta_n - Constant(rmsh.lmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - vp.c()[j] ) ) )
 
 
-
-# residual of BC (100) in 'Channel flow with moving obstacle'
+# residual of the three-dimensional equivalent of BC (100) in 'Channel flow with moving obstacle'
 def bc_u_residual(i):
 
     return ( ( msh.side(fsp.u_n, rmsh.I_box)[i] - ( (vp.c())[i] - msh.average(fsp.y)[i] + vp.R(msh.average(fsp.theta_n - Constant(rmsh.lmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - (vp.c())[j] ) ) ) )
 
 
 
-# residual of BC (102) in 'Channel flow with moving obstacle'
+# residual of the three-dimensional equivalent of  BC (102) in 'Channel flow with moving obstacle'
 def bc_u_dot_residual(i):
 
     return ( ( msh.side(fsp.u_dot_n, rmsh.I_box)[i] - ( msh.average(fsp.omega_n) * vp.dRdtheta(msh.average(fsp.theta_n - Constant(rmsh.lmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - (vp.c())[j] ) ) ) )
 
-'''
+# sign
+
 # this function prints out the residuals of BCs
 def print_bcs(step):
 

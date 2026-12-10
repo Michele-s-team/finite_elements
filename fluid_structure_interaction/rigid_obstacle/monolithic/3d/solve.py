@@ -268,17 +268,17 @@ for n in range(rpam.parameters['num_steps']):
 
         #5.1.1 Define _old fields that store the last configurations from the last iteration with the previous mesh
 
-        # 4.1.1.1 body
+        # 5.1.1.1 body
         
         theta_n_old = Function(fsp.Q_theta_n)
         omega_n_old = Function(fsp.Q_omega_n)
 
-        # 4.1.1.2 fluid
+        # 5.1.1.2 fluid
 
         v_n_old = Function(fsp.Q_v_n)
         sigma_n_old = Function(fsp.Q_sigma_n)
 
-        # 4.1.1.3 domain
+        # 5.1.1.3 domain
 
         u_n_old = Function(fsp.Q_u_n)
         u_dot_n_old = Function(fsp.Q_u_dot_n)
@@ -289,19 +289,19 @@ for n in range(rpam.parameters['num_steps']):
         #5.1.2.1 unpack the mixed field 
         theta_n_dummy, omega_n_dummy, v_n_dummy, sigma_n_dummy, u_n_dummy, u_dot_n_dummy = fsp.psi.split( deepcopy=True )
 
-        # 4.1.2.2 write
+        # 5.1.2.2 write
 
-        # 4.1.2.1 body
+        # 5.1.2.1 body
 
         theta_n_old.assign(theta_n_dummy)
         omega_n_old.assign(omega_n_dummy)
 
-        # 4.1.2.2 body
+        # 5.1.2.2 body
 
         v_n_old.assign(v_n_dummy)
         sigma_n_old.assign(sigma_n_dummy)
 
-        # 4.1.2.3 domain
+        # 5.1.2.3 domain
 
         u_n_old.assign(u_n_dummy)
         u_dot_n_old.assign(u_dot_n_dummy)
@@ -314,14 +314,14 @@ for n in range(rpam.parameters['num_steps']):
          
         #5.2 rotate the polygon for the reference configuration
         
-        # 4.2.1 obtain the angle of the body in the new reference configuration, `theta_ref`, by averaging `theta_n` over the whole mesh (`theta_n` is constant over the mesh)
+        # 5.2.1 obtain the angle of the body in the new reference configuration, `theta_ref`, by averaging `theta_n` over the whole mesh (`theta_n` is constant over the mesh)
         theta_ref = msh.average_wrt_measure(fsp.theta_n, rmsh.dx)
 
-        # 4.2.2 build the rotation matrix corresponding to a rotation by `theta_ref` about `mesh_parameters['c']` with rotation axis mesh_parameters['surface_rotation_axis]``
+        # 5.2.2 build the rotation matrix corresponding to a rotation by `theta_ref` about `mesh_parameters['c']` with rotation axis mesh_parameters['surface_rotation_axis]``
         R = tr.rotation_matrix(theta_ref, mesh_parameters['surface_rotation_axis'],
                             point=mesh_parameters['c'])
     
-        # 4.2.3 translate the surface with `T`, rotate it with `R` incorporate it in the box, mesh the volumes, and write this into a 3d mesh
+        # 5.2.3 translate the surface with `T`, rotate it with `R` incorporate it in the box, mesh the volumes, and write this into a 3d mesh
         msh.generate_box_surface_mesh(
             surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
             additional_metadata={'phi': theta_ref},
@@ -347,18 +347,18 @@ for n in range(rpam.parameters['num_steps']):
         #5.4 transfer the values stored in the _old fields to the fields defined on the new mesh
 
 
-        # 4.4.1 body: there the fields `theta` and `omega` are constant across the mesh, so I simply transfer them with 
+        # 5.4.1 body: there the fields `theta` and `omega` are constant across the mesh, so I simply transfer them with 
 
         fsp.theta_0.assign(Constant(msh.average_wrt_measure(theta_n_old, dx_old)))
         fsp.omega_0.assign(Constant(msh.average_wrt_measure(omega_n_old, dx_old)))
 
-        # 4.4.2: fluid
+        # 5.4.2: fluid
 
         msh.transfer_dg(v_n_old, fsp.v_0, u_n_old, cf_old, rmsh.cf)
         msh.transfer_dg(sigma_n_old, fsp.sigma_0, u_n_old, cf_old, rmsh.cf)
 
 
-        # 4.4.3: domain
+        # 5.4.3: domain
 
         fsp.u_0.assign(Constant((0, 0, 0)))
         msh.transfer_dg(u_dot_n_old, fsp.u_dot_0, u_n_old, cf_old, rmsh.cf)
