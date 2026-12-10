@@ -80,39 +80,17 @@ T = tr.translation_matrix(
                 np.add(np.subtract(np.add(np.multiply(mesh_parameters['L'], 0.5), mesh_parameters['r']), c_surface_0), mesh_parameters['surface_com_offset'])
         )
 
-
-
-
-#1.5 rotate and translate `surface_ref` and write the result in `surface_file`
-
-# 1.5.1 create an independent copy of `surface_0` into `surface_ref`
-
-# surface_ref = surface_0.copy()
-
-# 1.5.2 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_com_offset`
-
-# surface_ref.apply_transform(T)
-
-# 1.5.2 rotate the shape about `c_surface_0`, about axis `surface_rotation_axis`, with angle `theta_0`
-
+# 1.5 define the rotation 
 R = tr.rotation_matrix(rpam.parameters['theta_0'], mesh_parameters['surface_rotation_axis'],
                        point=mesh_parameters['c'])
-# surface_ref.apply_transform(R)
 
 
-
-# 1.3 write the surface into the .stl file
-
-# surface_ref.export(surface_file)
-
-# 1.4 incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
+# 1.6 translate and rotate the surface, incorporate it into a box, mesh the volumes, and write this into a 3d mesh
 msh.generate_box_surface_mesh(surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory, 
                               T=T,
                               R=R)
 
 print(f'... done.')
-
-
 
 
 dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
