@@ -150,21 +150,20 @@ vp = importlib.import_module(swi.vp)
 
 dolfin.parameters["form_compiler"]["quadrature_degree"] = rpam.parameters['quadrature_degree']
 
-# 1. store metadata
+# 2. store metadata
 
-# 1.1 store mesh metadata
+# 2.1 store mesh metadata
 mesh_metadata = rmsh.lmsh.parameters.copy()
 io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, 'mesh_metadata.csv'), mesh_metadata)
 
-# 1.2 store solution metadata
+# 2.2 store solution metadata
 solution_metadata = rpam.parameters.copy()
 io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, 'solution_metadata.csv'), solution_metadata)
 
 
-#2. set the initial profiles
+#3. set the initial profiles
 
-
-#2.1 set from expressions
+#3.1 set from expressions
 
 class v_0_expression(UserExpression):
     def eval(self, values, x):
@@ -185,7 +184,7 @@ class sigma_0_expression(UserExpression):
     def value_shape(self):
         return (1,)
 
-# 2.1.1 theta_n, omega_n
+# 3.1.1 theta_n, omega_n
 
 fsp.theta_0.assign(Constant(rpam.parameters['theta_0']))
 fsp.theta_n_1.assign(Constant(rpam.parameters['theta_0']))
@@ -194,14 +193,14 @@ fsp.omega_0.assign(Constant(rpam.parameters['omega_0']))
 fsp.omega_n_1.assign(Constant(rpam.parameters['omega_0']))
 
 
-# 2.1.2 v_n, sigma_n
+# 3.1.2 v_n, sigma_n
 
 msh.interpolate_dg(fsp.v_0, v_0_expression())
 msh.interpolate_dg(fsp.v_n_1, v_0_expression())
 
 msh.interpolate_dg(fsp.sigma_0, sigma_0_expression())
 
-# 2.1.3 u_n, u_dot_n
+# 3.1.3 u_n, u_dot_n
 
 
 # assign _0 fields to `psi` so as to make it start from a good initial guess
@@ -210,7 +209,7 @@ fsp.assigner.assign(fsp.psi, [fsp.theta_0, fsp.omega_0, fsp.v_0, fsp.sigma_0, fs
 
 
 
-#3. Time-stepping
+#4. Time-stepping
 
 print("Starting time iteration ...", flush=True)
 
@@ -220,12 +219,12 @@ do_remesh = False
 
 for n in range(rpam.parameters['num_steps']):
 
-    #3.1 Update current time
+    #4.1 Update current time
 
     t += dt
     step += 1
 
-    #3.2 solve variational problem
+    #4.2 solve variational problem
 
     print('Solving monolithic problem ... ')
 
@@ -247,27 +246,26 @@ for n in range(rpam.parameters['num_steps']):
     print('... done.', flush=True)
 
  
-    #3.3 print BCs, ICs, data such as mesh quality, and decompose the deformation field. Note: print_bcs and print_ics must be before the fields update to print the correct residuals of BCs
+    #4.3 print BCs, ICs, data such as mesh quality, and decompose the deformation field. Note: print_bcs and print_ics must be before the fields update to print the correct residuals of BCs
 
-    #3.3.1 compute mesh quality
+    #4.3.1 compute mesh quality
     _, _, _, _, u_n_dummy_mesh_quality, _ = fsp.psi.split( deepcopy=True )
     msh_qu.quality = msh.custom_mesh_quality(msh.deform_mesh(rmsh.lmsh.mesh, u_n_dummy_mesh_quality))
 
-
-    #3.3.3 compure BCs, ICs and data
+    #4.3.2 compure BCs, ICs and data
     pr_bc.print_bcs(step)
     pr_ic.print_ics(step)
     pr_da.print_data(step)
 
     
     if msh.remesh(rpam.parameters, step, msh_qu.quality):
-        #4. remesh    
+        #5. remesh    
 
         print(f'{col.Fore.CYAN}Remeshing ... {col.Style.RESET_ALL}')
 
-        #4.1 transfer fields
+        #5.1 transfer fields
 
-        #4.1.1 Define _old fields that store the last configurations from the last iteration with the previous mesh
+        #5.1.1 Define _old fields that store the last configurations from the last iteration with the previous mesh
 
         # 4.1.1.1 body
         
@@ -285,9 +283,9 @@ for n in range(rpam.parameters['num_steps']):
         u_dot_n_old = Function(fsp.Q_u_dot_n)
 
 
-        #4.1.2 Write in the _old fields the configurations form the last iteration with the previous mesh
+        #5.1.2 Write in the _old fields the configurations form the last iteration with the previous mesh
 
-        #4.1.2.1 unpack the mixed field 
+        #5.1.2.1 unpack the mixed field 
         theta_n_dummy, omega_n_dummy, v_n_dummy, sigma_n_dummy, u_n_dummy, u_dot_n_dummy = fsp.psi.split( deepcopy=True )
 
         # 4.1.2.2 write
@@ -308,12 +306,12 @@ for n in range(rpam.parameters['num_steps']):
         u_dot_n_old.assign(u_dot_n_dummy)
 
 
-        #4.1.1.2.4 store the measure and marker function of the old mesh (the reference keeps the old MeshFunction and its mesh alive through the module reloads)
+        #5.1.1.2.4 store the measure and marker function of the old mesh (the reference keeps the old MeshFunction and its mesh alive through the module reloads)
         dx_old = rmsh.dx
         cf_old = rmsh.cf
 
          
-        #4.2 rotate the polygon for the reference configuration
+        #5.2 rotate the polygon for the reference configuration
         
         # 4.2.1 obtain the angle of the body in the new reference configuration, `theta_ref`, by averaging `theta_n` over the whole mesh (`theta_n` is constant over the mesh)
         theta_ref = msh.average_wrt_measure(fsp.theta_n, rmsh.dx)
@@ -332,7 +330,7 @@ for n in range(rpam.parameters['num_steps']):
 
 
 
-        #4.3 reload modules so everything is updated according to the mesh change
+        #5.3 reload modules so everything is updated according to the mesh change
 
         # ----- WARNING : FROM THIS LINE ON, FIELDS RELATIVE TO THE OLD MESH SET UP WILL BE OVERWRITTEN -----
         importlib.reload(geo)
@@ -345,7 +343,7 @@ for n in range(rpam.parameters['num_steps']):
         pr_da = importlib.reload(pr_da)
         pr_sol = importlib.reload(pr_sol)
 
-        #4.4 transfer the values stored in the _old fields to the fields defined on the new mesh
+        #5.4 transfer the values stored in the _old fields to the fields defined on the new mesh
 
 
         # 4.4.1 body: there the fields `theta` and `omega` are constant across the mesh, so I simply transfer them with 
@@ -368,7 +366,7 @@ for n in range(rpam.parameters['num_steps']):
 
         msh.interpolate_dg(fsp.y, fu.identity_expression_3d())
 
-        #4.4.3 clean up
+        #5.4.3 clean up
 
         del theta_n_old, omega_n_old, v_n_old, sigma_n_old, u_n_old, u_dot_n_old
         gc.collect()
@@ -379,12 +377,12 @@ for n in range(rpam.parameters['num_steps']):
 
            
 
-    #5 Update fields
+    #6. Update fields
 
-    #5.1 unpack the mixed field 
+    #6.1 unpack the mixed field 
     theta_n_dummy, omega_n_dummy, v_n_dummy, sigma_n_dummy, u_n_dummy, u_dot_n_dummy = fsp.psi.split( deepcopy=True )
 
-    #5.2 update fields
+    #6.2 update fields
 
     fsp.theta_n_1.assign(theta_n_dummy)
     fsp.omega_n_1.assign(omega_n_dummy)
@@ -394,12 +392,11 @@ for n in range(rpam.parameters['num_steps']):
     fsp.u_n_1.assign(u_n_dummy)
     fsp.u_dot_n_1.assign(u_dot_n_dummy)
 
-    #5.3 clean up
+    #6.3 clean up
     del theta_n_dummy, omega_n_dummy, v_n_dummy, sigma_n_dummy, u_n_dummy, u_dot_n_dummy, u_n_dummy_mesh_quality
 
-    #6. print the solution
+    # 7 print the solution
     if step % rpam.parameters['print_out_stride'] == 0:
-
         # step is a multiple of rpam.parameters['print_out_stride'] -> print the solution. This is done in order not to produce too many files in the output
         
         pr_sol.print_solution(t, step)
@@ -409,9 +406,7 @@ for n in range(rpam.parameters['num_steps']):
 
 print("... done.", flush=True)
 
-# 7. close files
+# 8. close files
 fi.csvfile_bcs.close()
 fi.csvfile_data.close()
 fi.csvfile_ics.close()
-
-# sign
