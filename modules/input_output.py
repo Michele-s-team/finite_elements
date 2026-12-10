@@ -898,3 +898,19 @@ def read_dg_field_from_csv_file(filepath, f):
     f.vector()[:] = f_values
     f.vector().apply('insert')
 
+
+'''
+try to remove a file, and does not throw an error if the file does not exist
+
+Input values: 
+    - `file_path`: full file path (folder, filename and extension)
+'''
+def try_remove(file_path):
+
+    try:
+
+        os.remove(file_path)
+
+    except FileNotFoundError:
+
+        pass
