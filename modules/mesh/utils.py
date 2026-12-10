@@ -4337,7 +4337,7 @@ def generate_square_no_circle_curve_mesh(shape_coordinates, mesh_parameters_dire
 
 
 '''
-generate a 3d mesh given by a box with a surface inside, by translating and rotating the surface
+generate a 3d mesh given by a box with a surface inside, by translating and rotating the surface. If the surface is not watertight, an error is thrown. 
 Input values: 
     * Mandatory: 
         - `surface_file`: the `.stl` file containing the surface
