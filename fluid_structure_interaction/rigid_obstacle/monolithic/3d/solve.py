@@ -51,8 +51,6 @@ mesh_parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_
 # 1. generate the initial mesh
 print(f'Generating initial mesh ...')
 
-surface_file = os.path.join(rarg.args.input_directory, 'mesh.stl')
-
 
 # 1.1 load the file: here `surface_0` is the surface mesh
 
@@ -361,7 +359,7 @@ for n in range(rpam.parameters['num_steps']):
     
         # 4.2.3 translate the surface with `T`, rotate it with `R` incorporate it in the box, mesh the volumes, and write this into a 3d mesh
         msh.generate_box_surface_mesh(
-            surface_file, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
+            surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
             additional_metadata={'phi': theta_ref},
             T=T,
             R=R
