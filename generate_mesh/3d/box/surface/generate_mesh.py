@@ -97,10 +97,5 @@ T = tr.translation_matrix(
 
 R = tr.rotation_matrix(rpam.parameters['surface_rotation_angle'], rpam.parameters['surface_rotation_axis'], point=rpam.parameters['c'])
 
-
-# surface_0.apply_transform(T)
-# surface_0.apply_transform(R)
-# surface_0.export(surface_file)
-
 #2. incorporate the surface in the stl file into a box, mesh the volumes, and write this into a 3d mesh
 msh.generate_box_surface_mesh(surface_0, rarg.args.parameter_directory, rarg.args.output_directory, T=T, R=R)
