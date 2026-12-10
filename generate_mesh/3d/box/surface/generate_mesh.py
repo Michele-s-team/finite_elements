@@ -95,9 +95,9 @@ m.apply_transform(R)
 
 c = [(m.bounds[1][i]+m.bounds[0][i])/2 for i in range(len(m.bounds[0]))]
 
-#translate according to the translation matrix `T`: translate `m` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_translation_vector
+#translate according to the translation matrix `T`: translate `m` in such a way that its bounding box has center of mass equal to [center of the box] +  surface_com_offset
 T = tr.translation_matrix(
-                np.add(np.subtract(np.add(np.multiply(rpam.parameters['L'], 0.5), rpam.parameters['r']), c), rpam.parameters['surface_translation_vector'])
+                np.add(np.subtract(np.add(np.multiply(rpam.parameters['L'], 0.5), rpam.parameters['r']), c), rpam.parameters['surface_com_offset'])
         )
 m.apply_transform(T)
 

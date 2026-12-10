@@ -76,10 +76,10 @@ surface_0 = trimesh.Trimesh(vertices=current_mesh_0.vertex_matrix(), faces=curre
 
 c_surface_0 = surface_0.vertices.mean(axis=0)
 
-# 1.4 define the translation done according to the translation matrix `T`: translate `mesh_0` in such a way that it has center of mass equal to [center of the box] +  surface_translation_vector
+# 1.4 define the translation done according to the translation matrix `T`: translate `mesh_0` in such a way that it has center of mass equal to [center of the box] +  surface_com_offset
 
 T = tr.translation_matrix(
-                np.add(np.subtract(np.add(np.multiply(mesh_parameters['L'], 0.5), mesh_parameters['r']), c_surface_0), mesh_parameters['surface_translation_vector'])
+                np.add(np.subtract(np.add(np.multiply(mesh_parameters['L'], 0.5), mesh_parameters['r']), c_surface_0), mesh_parameters['surface_com_offset'])
         )
 
 
@@ -91,7 +91,7 @@ T = tr.translation_matrix(
 
 surface_ref = surface_0.copy()
 
-# 1.5.2 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
+# 1.5.2 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_com_offset`
 
 surface_ref.apply_transform(T)
 
@@ -356,7 +356,7 @@ for n in range(rpam.parameters['num_steps']):
 
         surface_ref = surface_0.copy()
 
-            # 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_translation_vector`
+            # 1.5.3 translate the shape in such a way that  its bounding box has center of mass equal to [center of the box] +  `surface_com_offset`
 
         surface_ref.apply_transform(T)
 
