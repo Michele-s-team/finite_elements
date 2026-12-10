@@ -32,9 +32,9 @@ def print_data(step):
         fi.fieldnames_data[3]: \
             f"{float(cont.pressure_scale):.{rpam.parameters['print_out_digits']}e}",
         fi.fieldnames_data[4]: \
-            f"{msh_qu.quality:.{rpam.parameters['print_out_digits']}e}",
-        fi.fieldnames_data[5]: \
-            f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024}"
+            f"{msh_qu.quality:.{rpam.parameters['print_out_digits']}e}"
+        # fi.fieldnames_data[5]: \
+        #     f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024}"
         }])
     
     fi.csvfile_data.flush()
