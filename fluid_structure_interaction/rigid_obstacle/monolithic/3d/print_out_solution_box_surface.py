@@ -22,7 +22,7 @@ def print_solution(t, step):
 
     theta_n_dummy, omega_n_dummy, v_n_dummy, sigma_n_dummy, u_n_dummy, u_dot_n_dummy = fsp.psi.split( deepcopy=True )
 
-    '''
+    
     #2 write to xdmf files
 
     fi.xdmffile_v_n.write(v_n_dummy, t)
@@ -58,7 +58,7 @@ def print_solution(t, step):
     io.full_print(u_dot_n_dummy, 'u_dot_n_' + str(step), \
                 solpath.snapshots_path, solpath.snapshots_h5_path, solpath.snapshots_csv_path, solpath.snapshots_csv_nodal_values_path, rmsh.cf)
 
-
+    '''
     # 3.2 current configuration
 
     # 3.2.1 deformed
