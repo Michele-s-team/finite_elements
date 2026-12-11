@@ -215,12 +215,13 @@ fsp.assigner.assign(fsp.psi, [fsp.theta_0, fsp.omega_0, fsp.v_0, fsp.sigma_0, fs
 
 print("Starting time iteration ...", flush=True)
 
-# create folder to store the full mesh data 
-os.system(f'mkdir -p {solpath.snapshots_mesh_path}')
-
 t = 0
 step = 0
 do_remesh = False
+
+# create folder to store the full mesh data and save mesh data at the initial configuration 
+os.system(f'mkdir -p {solpath.snapshots_mesh_path}')
+os.system(f'cp -r {rarg.args.input_directory} {os.path.join(solpath.snapshots_mesh_path, f"mesh_n_{step}")}')
 
 for n in range(rpam.parameters['num_steps']):
 
