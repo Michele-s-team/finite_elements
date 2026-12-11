@@ -60,17 +60,6 @@ Q_mem = FunctionSpace(lmsh.sub_meshes[1], element_mem)
 
 
 
-''' define finite elements for the free surface '''
-P_u_fs = VectorElement('P', interval, rpam.parameters['function_space_degree_mem'], dim=2)
-P_u_dot_fs = VectorElement('P', interval, rpam.parameters['function_space_degree_mem'], dim=2)
-
-''' define mixed elements '''
-element_fs = MixedElement([P_u_fs, P_u_dot_fs])
-
-'''define function spaces '''
-Q_fs = FunctionSpace(lmsh.sub_meshes[2], element_fs)
-
-
 
 
 

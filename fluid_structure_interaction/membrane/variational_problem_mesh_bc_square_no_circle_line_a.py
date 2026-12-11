@@ -26,7 +26,7 @@ bc_u_0_r = DirichletBC(fsp.Q_u.sub(0), Constant(0), rmsh.lmsh.mf_sub_meshes[0], 
 
 bc_u_t = DirichletBC(fsp.Q_u, Constant((0,0)), rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["sub_mesh_1_id"])
 
-bc_u_b = DirichletBC(fsp.Q_u, project(fsp.u_n_1 + dt * fsp.v_fl_n, fsp.Q_u), rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["sub_mesh_2_id"])
+bc_u_b = DirichletBC(fsp.Q_u, project(fsp.u_n_1 + dt * fsp.v_fl_n, fsp.Q_u), rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["line_sub_mesh_0_b_id"])
 
 
 
@@ -38,7 +38,7 @@ bcs_msh = [ bc_u_0_l, bc_u_0_r, bc_u_t, bc_u_b]
 
 
 # BCs for u_dot
-bc_u_dot_b = DirichletBC(fsp.Q_u_dot, fsp.v_fl_n,  rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["sub_mesh_2_id"])
+bc_u_dot_b = DirichletBC(fsp.Q_u_dot, fsp.v_fl_n,  rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["line_sub_mesh_0_b_id"])
 
 bc_u_dot_0_l = DirichletBC(fsp.Q_u_dot.sub(0), Constant(0),rmsh.lmsh.mf_sub_meshes[0],rmsh.parameters["line_sub_mesh_0_l_id"])
 bc_u_dot_0_r = DirichletBC(fsp.Q_u_dot.sub(0), Constant(0), rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["line_sub_mesh_0_r_id"])

@@ -48,12 +48,15 @@ class v_fl_bar_t_Expression(UserExpression):
         return (2,)
 
 
+#project the outward facet normal on the top boundary (membrane)
+normal_top = bgeo.field_facet_normal_normalized(mesh=rmsh.lmsh.sub_meshes[0], n=bgeo.sub_mesh_facet_normal[0], measure=rmsh.ds_sub_mesh[0]["ds_t"])
+
 fsp.v_fl_bar_t.interpolate(v_fl_bar_t_Expression(element=fsp.Q_v_fl_bar.ufl_element()))
 fsp.sigma_fl_n_12.interpolate(sigma_fl_n_12_Expression(element=fsp.Q_phi_fl.ufl_element()))
 
 
 # BCs
-bc_v_fl_bar_t = DirichletBC(fsp.Q_v_fl_bar, fsp.v_fl_bar_t, rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["sub_mesh_1_id"])
+bc_v_fl_bar_t = DirichletBC(fsp.Q_v_fl_bar,-1*rpam.parameters['v_fl_bar_t_const']*normal_top, rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["sub_mesh_1_id"])
 
 bc_v_fl_bar_0_l = DirichletBC(fsp.Q_v_fl_bar.sub(0), Constant(0), rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["line_sub_mesh_0_l_id"])
 bc_v_fl_bar_0_r = DirichletBC(fsp.Q_v_fl_bar.sub(0), Constant(0), rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["line_sub_mesh_0_r_id"])

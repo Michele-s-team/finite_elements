@@ -1,5 +1,5 @@
 '''
-generate a mesh given by a square whose top line is a one-dimensional submesh
+Generate a fluid mesh with wavy top and bottom, using the flat generator IDs.
 
 Run it with
     python3 generate_mesh.py [path where to read parameters] [output directory]
@@ -34,6 +34,14 @@ mesh_metadata_file_name = output_directory + 'mesh_metadata.csv'
 
 metadata = rpam.parameters.copy()
 metadata['file_format'] = 'xdmf'
+# Match the flat generator: fluid domain + top membrane only.
+metadata['n_sub_meshes'] = 2
+metadata['sub_mesh_0_dim'] = 2
+metadata['sub_mesh_1_dim'] = 1
+for key in list(metadata):
+    if key.startswith('sub_mesh_2_') or key.startswith('vertex_sub_mesh_2_'):
+        del metadata[key]
+os.makedirs(output_directory, exist_ok=True)
 # print("METADATA KEYS BEFORE WRITE:")
 # print(metadata.keys())
 # print("n_sub_meshes =", metadata['n_sub_meshes'])
@@ -73,8 +81,8 @@ spline_top = gmsh.model.geo.addSpline(pointList_top)   # sub_mesh_1
 
 
 bottom_points = []
-for i in range(1, nPoints):
-    x = i*L/(nPoints-1)
+for i in range(nPoints + 1):
+    x = i*L/nPoints
     bottom_points.append(
         gmsh.model.geo.addPoint(
             x, A*np.cos(n*np.pi*x/lmda),0
@@ -87,7 +95,7 @@ for i in range(1, nPoints):
 p_bl = bottom_points[0]  # bottom-left
 p_br = bottom_points[-1]   # bottom-right
 
-line_12 = gmsh.model.geo.addSpline(bottom_points)              # bottom  (sub_mesh_2)
+line_12 = gmsh.model.geo.addSpline(bottom_points)              # bottom (tagged fluid boundary; no separate 1D submesh)
 line_23 = gmsh.model.geo.addLine(p_br, p_top_end)          # right wall
 line_41 = gmsh.model.geo.addLine(p_top_start, p_bl)        # left  wall
 
@@ -101,16 +109,16 @@ gmsh.model.geo.synchronize()
 # -----------------------------------------------------------------------
 print(f"DEBUG: spline_top={spline_top}, line_12={line_12}, line_23={line_23}, line_41={line_41}")
 
-gmsh.model.geo.addPhysicalGroup(1, [line_12],    rpam.parameters["sub_mesh_2_id"])
-gmsh.model.setPhysicalName    (1, rpam.parameters["sub_mesh_2_id"],        "sub_mesh_2")
+gmsh.model.addPhysicalGroup(1, [line_12],    rpam.parameters["line_sub_mesh_0_b_id"])
+gmsh.model.setPhysicalName    (1, rpam.parameters["line_sub_mesh_0_b_id"],        "line_12")
 
-gmsh.model.geo.addPhysicalGroup(1, [line_23],    rpam.parameters["line_sub_mesh_0_r_id"])
+gmsh.model.addPhysicalGroup(1, [line_23],    rpam.parameters["line_sub_mesh_0_r_id"])
 gmsh.model.setPhysicalName    (1, rpam.parameters["line_sub_mesh_0_r_id"], "line_23")
 
-gmsh.model.geo.addPhysicalGroup(1, [spline_top], rpam.parameters["sub_mesh_1_id"])
+gmsh.model.addPhysicalGroup(1, [spline_top], rpam.parameters["sub_mesh_1_id"])
 gmsh.model.setPhysicalName    (1, rpam.parameters["sub_mesh_1_id"],        "sub_mesh_1")
 
-gmsh.model.geo.addPhysicalGroup(1, [line_41],    rpam.parameters["line_sub_mesh_0_l_id"])
+gmsh.model.addPhysicalGroup(1, [line_41],    rpam.parameters["line_sub_mesh_0_l_id"])
 gmsh.model.setPhysicalName    (1, rpam.parameters["line_sub_mesh_0_l_id"], "line_41")
 print("line_12 =", line_12)
 print("line_23 =", line_23)
@@ -118,9 +126,9 @@ print("line_41 =", line_41)
 print("spline_top =", spline_top)
 print("sub_mesh_0_id =", rpam.parameters["sub_mesh_0_id"])
 print("sub_mesh_1_id =", rpam.parameters["sub_mesh_1_id"])
-print("sub_mesh_2_id =", rpam.parameters["sub_mesh_2_id"])
+print("line_sub_mesh_0_b_id =", rpam.parameters["line_sub_mesh_0_b_id"])
 
-gmsh.model.geo.addPhysicalGroup(2, [surface_domain], rpam.parameters["sub_mesh_0_id"])
+gmsh.model.addPhysicalGroup(2, [surface_domain], rpam.parameters["sub_mesh_0_id"])
 gmsh.model.setPhysicalName    (2, rpam.parameters["sub_mesh_0_id"], "sub_mesh_0")
 
 print(f"DEBUG: Physical group IDs:")
@@ -157,9 +165,6 @@ for dim, tag in gmsh.model.getPhysicalGroups():
 gmsh.option.setNumber("Mesh.MshFileVersion", 2.2)
 
 gmsh.write(mesh_file)
-metadata['n_sub_meshes'] = 3
-metadata['sub_mesh_2_dim'] = 1
-metadata['sub_mesh_2_id'] = rpam.parameters['sub_mesh_2_id']
 msh.full_write(mesh_file, ['triangle', 'line'], metadata, output_directory, True)
 
 # print the boundary points of the boundaries given by the top line (sub_mesh 1)
@@ -185,36 +190,30 @@ with XDMFFile(output_directory + "triangle_mesh.xdmf") as infile:
     infile.read(mesh_temp)
 
 
-# collect vertices that lie on the cosine top boundary
-top_edge_vertices = []
-for vertex in vertices(mesh_temp):
-    point = vertex.point()
-    x, y = point.x(), point.y()
-    y_cos = h + A * np.cos(n * np.pi * x / lmda)
-    if math.isclose(y, y_cos, abs_tol= 1e-5):
-        top_edge_vertices.append(x)
-
-top_edge_vertices = sorted(list(set(top_edge_vertices)))
-print("Top EDGE VERTICES:")
-print(top_edge_vertices)
-print("NUMBER OF Top VERTICES =", len(top_edge_vertices))
-
-''' create a list of the vertices in mesh_2d which lies on the bottom edge-analogus to the top membrane '''
-bottom_edge_vertices = []
-
-for vertex in vertices(mesh_temp):
-    point = vertex.point()
-
-    y_bottom = A*np.cos(n*np.pi*point.x()/lmda)
-
-    if math.isclose(point.y(), y_bottom, rel_tol=1e-4, abs_tol=1e-4):
-        bottom_edge_vertices.append(point.x())
-
-bottom_edge_vertices = sorted(list(set(bottom_edge_vertices)))
-print("BOTTOM EDGE VERTICES:")
-print(bottom_edge_vertices)
-print("NUMBER OF BOTTOM VERTICES =", len(bottom_edge_vertices))
-
+# Read the physical tags exported with the mesh. This avoids comparing
+# spline-mesh vertices with an approximate analytical boundary equation.
+facet_markers = msh.read_mesh_components(
+    mesh_temp, 1, os.path.join(output_directory, 'line_mesh.xdmf'))
+top_edge_vertices = set()
+boundary_tags = {
+    'top': rpam.parameters['sub_mesh_1_id'],
+    'bottom': rpam.parameters['line_sub_mesh_0_b_id'],
+    'left': rpam.parameters['line_sub_mesh_0_l_id'],
+    'right': rpam.parameters['line_sub_mesh_0_r_id'],
+}
+facet_counts = {name: 0 for name in boundary_tags}
+for facet in facets(mesh_temp):
+    tag = int(facet_markers[facet])
+    for name, physical_id in boundary_tags.items():
+        if tag == int(physical_id):
+            facet_counts[name] += 1
+    if tag == int(boundary_tags['top']):
+        for vertex in vertices(facet):
+            top_edge_vertices.add(vertex.point().x())
+for name, count in facet_counts.items():
+    print(f'{name}: physical ID {boundary_tags[name]}, {count} facets')
+    if count == 0:
+        raise RuntimeError(f'No facets found for {name} boundary ID {boundary_tags[name]}')
 
 # Sort vertices by x-coordinate and remove duplicates
 top_edge_vertices = sorted(list(set(top_edge_vertices)))
@@ -235,6 +234,7 @@ if len(top_edge_vertices) >= 2:
     sub_mesh_1_metadata['x_r'] = rpam.parameters['L']
     sub_mesh_1_metadata['coordinates'] = top_edge_vertices
     sub_mesh_1_metadata['A'] = A
+    sub_mesh_1_metadata['n'] = n
     sub_mesh_1_metadata['lmda'] = lmda
     sub_mesh_1_metadata['resolution'] = rpam.parameters['resolution']
     sub_mesh_1_metadata['line_id'] = rpam.parameters['sub_mesh_1_id']
@@ -248,38 +248,8 @@ if len(top_edge_vertices) >= 2:
                             output_directory=sub_mesh_1_output_directory, metadata=sub_mesh_1_metadata,
                             coordinates=top_edge_vertices)
 
-    print("===== GENERATING SUBMESH 2 =====")
-    print("Number of bottom vertices =", len(bottom_edge_vertices))
-    print(bottom_edge_vertices[:10])
-
-    
-    sub_mesh_2_output_directory = output_directory + "sub_meshes/2/"
-    os.makedirs(sub_mesh_2_output_directory, exist_ok=True)
-
-    sub_mesh_2_metadata = dict([])
-    sub_mesh_2_metadata['x_l'] = 0.0
-    sub_mesh_2_metadata['x_r'] = rpam.parameters['L']
-    sub_mesh_2_metadata['coordinates'] = bottom_edge_vertices
-    sub_mesh_2_metadata['resolution'] = rpam.parameters['resolution']
-    sub_mesh_2_metadata['line_id'] = rpam.parameters['sub_mesh_2_id']
-    sub_mesh_2_metadata['vertex_l_id'] = rpam.parameters['vertex_sub_mesh_2_l_id']
-    sub_mesh_2_metadata['vertex_r_id'] = rpam.parameters['vertex_sub_mesh_2_r_id']
-    sub_mesh_2_metadata['file_format'] = 'h5'
-
-
-    msh.genereate_line_mesh(0.0,rpam.parameters['L'],
-    len(bottom_edge_vertices)-1,rpam.parameters['sub_mesh_2_id'], rpam.parameters['vertex_sub_mesh_2_l_id'],
-    rpam.parameters['vertex_sub_mesh_2_r_id'],output_directory=sub_mesh_2_output_directory,metadata=sub_mesh_2_metadata,
-    coordinates=bottom_edge_vertices
-)
-
-
-
-
-
-
     print("...done!")
     
 else:
-    print("Error: Not enough vertices found on top edge")
+    raise RuntimeError("Not enough vertices found on top edge")
 
