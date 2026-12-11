@@ -39,6 +39,7 @@ import mesh.utils as msh
 import mesh_quality as msh_qu
 import parameters.read.solution as rpam
 import runtime_arguments as rarg
+import solution_paths as solpath
 import switch_problem as swi
 import sys
 import variational_problem.utils as var_pr
@@ -214,6 +215,9 @@ fsp.assigner.assign(fsp.psi, [fsp.theta_0, fsp.omega_0, fsp.v_0, fsp.sigma_0, fs
 
 print("Starting time iteration ...", flush=True)
 
+# create folder to store the full mesh data 
+os.system(f'mkdir -p {solpath.snapshots_mesh_path}')
+
 t = 0
 step = 0
 do_remesh = False
@@ -329,6 +333,8 @@ for n in range(rpam.parameters['num_steps']):
             R=R
             )
 
+        # 5.2.4 save the full mesh data
+        os.system(f'cp -r {rarg.args.input_directory} {os.path.join(solpath.snapshots_mesh_path, f"mesh_n_{step}")}')
 
 
         #5.3 reload modules so everything is updated according to the mesh change
