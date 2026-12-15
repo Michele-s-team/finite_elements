@@ -45,8 +45,6 @@ def print_data(step):
         fi.fieldnames_data[5]: \
             f"[{','.join(f'{F_i:.{n_digits}e}' for F_i in F)}]"
         }])
-
-    print(f'F = {F}')
     
     fi.csvfile_data.flush()
 

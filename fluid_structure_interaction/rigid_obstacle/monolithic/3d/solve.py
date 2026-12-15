@@ -97,7 +97,7 @@ print(f'... done.')
 
 dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
 
-
+'''
 # set the solver parameters here
 params = {'nonlinear_solver': 'newton',
           'newton_solver':
@@ -109,31 +109,29 @@ params = {'nonlinear_solver': 'newton',
                 #   'relaxation_parameter': 0.95,
               }
           }
-
-
 '''
+
+
 params = {
     'nonlinear_solver': 'snes',
     'snes_solver': {
-        'linear_solver': 'superlu',
-        'line_search': 'bt', 
+        'method': 'newtonls',
+        'linear_solver': 'mumps',
+        'line_search': 'bt',
         'absolute_tolerance': 1e-6,
         'relative_tolerance': 1e-6,
-        'maximum_iterations': 1000000,
+        'maximum_iterations': 50,
         'report': True,
     }
 }
 
 PETScOptions.clear()
-PETScOptions.set('snes_type', 'newtontr')
-PETScOptions.set('snes_atol', 1e-12)     
-PETScOptions.set('snes_rtol', 1e-12)     
-PETScOptions.set('snes_stol', 1e-8)      
-PETScOptions.set('snes_max_it', 100000)
+PETScOptions.set('snes_lag_jacobian', 5)                  # refactorize every 5 Newton iterations...
+PETScOptions.set('snes_lag_jacobian_persists', True)      # ...counted across time steps
+PETScOptions.set('snes_lag_preconditioner', 5)
+PETScOptions.set('snes_lag_preconditioner_persists', True)
 PETScOptions.set('snes_monitor')
-PETScOptions.set('snes_max_funcs', 1000000)         
 
-'''
 
 
 
