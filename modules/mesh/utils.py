@@ -4408,6 +4408,7 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
     #write metadata for ensemble mesh
     mesh_metadata = parameters.copy()
 
+
     if additional_metadata is not None:
         
         mesh_metadata.update(additional_metadata)
@@ -4550,6 +4551,9 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
     # 6. write the mesh in the .msh file
     gmsh.model.mesh.generate(3)
     gmsh.write(mesh_file)
+
+    mesh_metadata['n_tetrahedra'] = len(gmsh.model.mesh.getElementsByType(4)[0])
+
 
     full_write(mesh_file, ['tetra', 'triangle', 'line', 'vertex'], mesh_metadata, output_directory, False)
 
