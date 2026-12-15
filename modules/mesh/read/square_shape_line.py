@@ -94,6 +94,9 @@ ds_mesh[0] = dict([ \
     ('dS_I_square', Measure("dS", domain=lmsh.mesh[0], subdomain_data=mf_I[0], subdomain_id=lmsh.parameters[f"sub_mesh_0_1_id"]))
     ])
 
+# total surface of the shape
+S_shape = assemble( Constant(1) * ds_mesh[0]['dS_shape'] )
+
 ds_mesh[0]['ds_lr'] = ds_mesh[0]['ds_l'] + ds_mesh[0]['ds_r']
 ds_mesh[0]['ds_tb'] = ds_mesh[0]['ds_t'] + ds_mesh[0]['ds_b']
 ds_mesh[0]['ds'] = ds_mesh[0]['ds_lr'] + ds_mesh[0]['ds_tb']
@@ -145,6 +148,7 @@ ds_sub_mesh[0][1]['ds_lrtb'] = ds_sub_mesh[0][1]['ds_lr'] + ds_sub_mesh[0][1]['d
 
 
 ds_sub_mesh[0][1]['ds'] = ds_sub_mesh[0][1]['ds_lrtb'] + ds_sub_mesh[0][1]['ds_shape']
+
 
 
 # 5 indicator functions for shape and square volumes
