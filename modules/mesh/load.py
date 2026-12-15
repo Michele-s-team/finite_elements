@@ -5,7 +5,7 @@ import input_output as io
 import mesh.utils as msh
 import runtime_arguments as rarg
 
-parameters = io.read_parameters_from_csv_file(io.add_trailing_slash(rarg.args.input_directory) + "mesh_metadata.csv")
+parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_directory, 'mesh_metadata.csv'))
 
 
 if "n_meshes" not in parameters: 
