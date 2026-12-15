@@ -82,6 +82,8 @@ integral_exact_ds_leri = integral_exact_ds_le + integral_exact_ds_ri
 integral_exact_ds_tobo = integral_exact_ds_to + integral_exact_ds_bo
 integral_exact_ds_frba = integral_exact_ds_fr + integral_exact_ds_ba
 
+integral_exact_ds_tobofrba = integral_exact_ds_tobo + integral_exact_ds_frba
+
 integral_exact_ds = integral_exact_ds_leri + integral_exact_ds_tobo + integral_exact_ds_frba
 
 
@@ -144,6 +146,8 @@ test_mesh_integral_errors['\int_ba f ds'] = msh.test_mesh_integral(integral_exac
 test_mesh_integral_errors['\int_leri f ds'] = msh.test_mesh_integral(integral_exact_ds_leri, tf.function_test_integrals_fenics, rmsh.ds_leri, '\int_leri f ds')
 test_mesh_integral_errors['\int_tobo f ds'] = msh.test_mesh_integral(integral_exact_ds_tobo, tf.function_test_integrals_fenics, rmsh.ds_tobo, '\int_tobo f ds')
 test_mesh_integral_errors['\int_frba f ds'] = msh.test_mesh_integral(integral_exact_ds_frba, tf.function_test_integrals_fenics, rmsh.ds_frba, '\int_frba f ds')
+
+test_mesh_integral_errors['\int_tobofrba f ds'] = msh.test_mesh_integral(integral_exact_ds_tobofrba, tf.function_test_integrals_fenics, rmsh.ds_tobofrba, '\int_tobofrba f ds')
 
 test_mesh_integral_errors['\int f ds'] = msh.test_mesh_integral(integral_exact_ds, tf.function_test_integrals_fenics, rmsh.ds, '\int f ds')
 

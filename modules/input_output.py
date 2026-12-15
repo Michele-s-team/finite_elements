@@ -395,12 +395,7 @@ Input values:
 - 'outfile': path of the csv file
 '''
 
-
 def print_mesh_lines_to_csv(mesh, outfile):
-    """
-    Export unique edges of a FEniCS mesh to CSV with 3D coordinates (padded using np.pad).
-    Compatible with 1D, 2D, and 3D meshes.
-    """
 
     mesh.init()  # Ensure all connectivities exist
 
@@ -411,18 +406,21 @@ def print_mesh_lines_to_csv(mesh, outfile):
         pass  # Already initialized
 
     coordinates = mesh.coordinates()
-    gdim = mesh.geometry().dim()
 
     edge_set = set()
+
     for edge in edges(mesh):
+
         v = edge.entities(0)
         edge_set.add(tuple(sorted(v)))
 
     with open(outfile, "w", newline="") as csvfile:
+
         writer = csv.writer(csvfile)
         writer.writerow(["start:0", "start:1", "start:2", "end:0", "end:1", "end:2"])
 
         for v_start, v_end in sorted(edge_set):
+
             p_start = coordinates[v_start]
             p_end = coordinates[v_end]
 
@@ -898,3 +896,19 @@ def read_dg_field_from_csv_file(filepath, f):
     f.vector()[:] = f_values
     f.vector().apply('insert')
 
+
+'''
+try to remove a file, and does not throw an error if the file does not exist
+
+Input values: 
+    - `file_path`: full file path (folder, filename and extension)
+'''
+def try_remove(file_path):
+
+    try:
+
+        os.remove(file_path)
+
+    except FileNotFoundError:
+
+        pass

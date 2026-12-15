@@ -1,9 +1,13 @@
 import colorama as col
+from fenics import *
 from matplotlib.path import Path
 import numpy as np
 import sys
+import ufl as ufl
 
 import constants.utils as const
+
+i, j = ufl.indices(2)
 
 '''
 normalize a vector in any dimemnsion according to its Euclidean norm
@@ -113,3 +117,18 @@ def arc_length_tab(coordinates):
         arc_length_tab.append(arc_length)
 
     return arc_length_tab
+
+
+'''
+return the orthogonal component of a vector with respect to a direction
+
+Input values: 
+    - `x`: the vector which will be orthogonalized
+    - `n`: the direction (a vector normalized to unity)
+Return values: 
+    - x - (x.n)*n
+
+'''
+def orthogonal(x, n):
+
+    return as_tensor(x[j] - (x[i]*n[i])*n[j], (j))

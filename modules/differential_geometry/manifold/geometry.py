@@ -55,6 +55,7 @@ def ufl_norm(x):
 
 
 epsilon = ufl.PermutationSymbol(2)
+epsilon_3d = ufl.PermutationSymbol(3)
 
 # definition of scalar, vectorial and tensorial quantities
 # latin indexes run on 2d curvilinear coordinates
