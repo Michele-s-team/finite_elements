@@ -5,23 +5,16 @@ import colorama as col
 # this import is needed, do not remove it 
 import dolfin
 from fenics import *
-import importlib
 import numpy as np
 import math
+import os
 import ufl
-import command as cmd
-
-try:
-    import switch_problem as swi
-    rmsh = importlib.import_module(swi.rmsh)
-except AttributeError:
-    rmsh = None
 
 
+
+import input_output as io
 
 i, j, k, l = ufl.indices(4)
-
-msh = importlib.import_module('mesh.utils')
 
 '''
 set the nodal values of f equal to the values taken by the analytical expression 'expression' on the  points of the mesh of f, where expression should be like this
@@ -221,16 +214,15 @@ given a rectangular mesh and a sub mesh given by its top edge, transfer the valu
 Input values:
     - 'u_sub_mesh': the field defined on the sub mesh (it needs to have the same shape as 'u_mesh')
     - 'u_mesh': the field defined on the mesh
+    - 'mesh_parameters_path': path of `mesh_parameters.csv`
 '''
 
-def transfer_sub_mesh_to_mesh(u_sub_mesh, u_mesh):
+def transfer_sub_mesh_to_mesh(u_sub_mesh, u_mesh, mesh_parameters_path):
 
 
     Q_mesh = u_mesh.function_space()
     
-    # compute the height of the mesh rectangle 
-    h = (msh.compute_size(Q_mesh.mesh()))[1]
-
+    mesh_parameters = io.read_parameters_from_csv_file(os.path.join(mesh_parameters_path, 'mesh_metadata.csv'))
 
     # Get DOF coordinates for the mesh function space
     mesh_coordinates = Q_mesh.tabulate_dof_coordinates()
@@ -263,10 +255,10 @@ def transfer_sub_mesh_to_mesh(u_sub_mesh, u_mesh):
         mesh_coord = mesh_coordinates[i * num_components]
         
         # Check if this point is on the edge y = h
-        A =rmsh.parameters['A']
-        n = rmsh.parameters['n']
+        A = mesh_parameters['A']
+        n = mesh_parameters['n']
         x = mesh_coord[0]
-        y = rmsh.parameters['h']+A*np.cos(n*np.pi*mesh_coord[0])
+        y = mesh_parameters['h']+A*np.cos(n*np.pi*mesh_coord[0])
 
         if math.isclose(mesh_coord[1], y):
             # Evaluate the sub_mesh function at x-coordinate
@@ -324,7 +316,7 @@ def transfer_mesh_to_sub_mesh(f_mesh, f_sub_mesh, h):
     # Evaluate at each unique coordinate
     for i in range(num_unique_points):
         coord = dof_coords_sub_mesh[i * value_size]  # Take first occurrence of each unique point
-        A =rmsh.parameters['A']
+        A = rmsh.parameters['A']
         n = rmsh.parameters['n']
         x = coord[0]
         y = rmsh.parameters['h']+A*np.cos(n*np.pi*coord[0])
