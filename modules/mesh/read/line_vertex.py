@@ -22,7 +22,7 @@ vf = msh.read_mesh_components(lmsh.mesh, lmsh.mesh.topology().dim() - 1, io.add_
 # radius of the smallest cell in the mesh
 r_mesh = lmsh.mesh.hmin()
 
-parameters = io.read_parameters_from_csv_file(rarg.args.input_directory + "/mesh_metadata.csv")
+
 
 dx = Measure("dx", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=parameters['line_id'])
 ds_l = Measure("ds", domain=lmsh.mesh, subdomain_data=vf, subdomain_id=parameters['vertex_l_id'])

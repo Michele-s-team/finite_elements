@@ -17,7 +17,7 @@ sf = msh.read_mesh_components(lmsh.mesh, 2, rarg.args.input_directory + "/triang
 #read the lines
 mf = msh.read_mesh_components(lmsh.mesh, 1, rarg.args.input_directory + "/line_mesh.xdmf")
 
-parameters = io.read_parameters_from_csv_file(rarg.args.input_directory + "/mesh_metadata.csv")
+
 
 # radius of the smallest cell in the mesh
 r_mesh = lmsh.mesh.hmin()

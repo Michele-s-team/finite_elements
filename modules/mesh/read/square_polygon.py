@@ -20,7 +20,7 @@ r_mesh = lmsh.mesh.hmin()
 
 print(f'Mesh quality = {msh.custom_mesh_quality(lmsh.mesh)}')
 
-parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_directory, "mesh_metadata.csv"))
+
 
 
 # test for surface elements

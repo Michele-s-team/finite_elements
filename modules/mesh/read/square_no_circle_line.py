@@ -8,10 +8,6 @@ import os
 import runtime_arguments as rarg
 
 
-# read parameters for the mesh ensemble
-
-parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_directory, "mesh_metadata.csv"))
-
 
 # read quantities for meshes
 

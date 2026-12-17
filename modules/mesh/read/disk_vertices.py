@@ -16,7 +16,7 @@ vf = msh.read_mesh_components(lmsh.mesh, 0, rarg.args.input_directory + "/vertex
 # radius of the smallest cell in the mesh
 r_mesh = lmsh.mesh.hmin()
 
-parameters = io.read_parameters_from_csv_file(rarg.args.input_directory + "/mesh_metadata.csv")
+
 
 
 

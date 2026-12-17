@@ -7,7 +7,6 @@ import mesh.load as lmsh
 import mesh.utils as msh
 import runtime_arguments as rarg
 
-parameters = io.read_parameters_from_csv_file(os.path.join(rarg.args.input_directory, 'mesh_metadata.csv'))
 
 # radius of the smallest cell in the mesh
 r_mesh = lmsh.mesh.hmin()
