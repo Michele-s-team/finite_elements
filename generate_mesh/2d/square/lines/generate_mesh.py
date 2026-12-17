@@ -48,8 +48,7 @@ points_r, segments_edge_r = msh.add_line_p_start_r_end_n(points_b[-1], [rpam.par
 points_t, edge_t = msh.add_line_p_start_r_end(points_r[-1], [0, rpam.parameters["h"], 0], gmsh.model.geo)
 points_l, segments_edge_l = msh.add_line_p_start_p_end_n(points_t[-1], p_O, rpam.parameters["n_lines_lr"], gmsh.model.geo)
 
-msh.print_point_list_info(points_l, 'points_l')
-msh.print_point_list_info(points_r, 'points_r')
+
 
 lines = lis.flatten_list([edge_b, segments_edge_r, edge_t, segments_edge_l])
 print(f'lines = {lines}')
