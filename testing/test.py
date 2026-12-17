@@ -18,7 +18,7 @@ sys.path.append(module_path)
 from input_output import utils as io
 import runtime_arguments as rarg
 from command import utils as cmd
-import unit_test as utest
+from unit_test import utils as utest
 
 commit_a = rarg.args.commit_a
 commit_b = rarg.args.commit_b

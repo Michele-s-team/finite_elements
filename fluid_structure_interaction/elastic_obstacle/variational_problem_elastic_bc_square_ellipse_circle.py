@@ -15,7 +15,6 @@ import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
 import parameters.read.solution as rpam
 import switch_problem as swi
-from calculus import atan_quad
 
 rmsh = importlib.import_module(swi.rmsh)
 
@@ -36,7 +35,7 @@ class rho_el_expression(UserExpression):
 # {y_s}_notes (parameteric curve of the ellipse)
 class ys_ellipse_expression(UserExpression):
     def eval(self, values, x):
-        s = 1 / (2 * np.pi) * atan_quad([rmsh.lmsh.parameters["b"] * (x[0] - rmsh.lmsh.parameters["c"][0]), rmsh.lmsh.parameters["a"] * (x[1] - rmsh.lmsh.parameters["c"][1])])
+        s = 1 / (2 * np.pi) * cal.atan_quad([rmsh.lmsh.parameters["b"] * (x[0] - rmsh.lmsh.parameters["c"][0]), rmsh.lmsh.parameters["a"] * (x[1] - rmsh.lmsh.parameters["c"][1])])
 
         t = cal.ellipse(rmsh.lmsh.parameters["a"], rmsh.lmsh.parameters["b"], rmsh.lmsh.parameters["c"][:2], s)[0]
 
@@ -50,7 +49,7 @@ class ys_ellipse_expression(UserExpression):
 # {d y_s / ds}_notes
 class dyds_ellipse_expression(UserExpression):
     def eval(self, values, x):
-        s = 1 / (2 * np.pi) * atan_quad([rmsh.lmsh.parameters["b"] * (x[0] - rmsh.lmsh.parameters["c"][0]), rmsh.lmsh.parameters["a"] * (x[1] - rmsh.lmsh.parameters["c"][1])])
+        s = 1 / (2 * np.pi) * cal.atan_quad([rmsh.lmsh.parameters["b"] * (x[0] - rmsh.lmsh.parameters["c"][0]), rmsh.lmsh.parameters["a"] * (x[1] - rmsh.lmsh.parameters["c"][1])])
 
         t = cal.ellipse(rmsh.lmsh.parameters["a"], rmsh.lmsh.parameters["b"], rmsh.lmsh.parameters["c"][:2], s)[1]
 

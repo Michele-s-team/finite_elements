@@ -13,7 +13,6 @@ import differential_geometry.manifold.geometry as geo
 import differential_geometry.boundary.geometry as bgeo
 import parameters.read.solution as rpam
 import switch_problem as swi
-from calculus import atan_quad
 
 rmsh = importlib.import_module(swi.rmsh)
 vp_fluid = importlib.import_module(swi.vp_fluid)
