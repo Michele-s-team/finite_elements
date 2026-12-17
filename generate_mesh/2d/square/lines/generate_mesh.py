@@ -20,7 +20,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 from input_output import utils as io
-import list as lis
+from list import utils as lis
 import mesh.utils as msh
 import runtime_arguments_generate_mesh as rarg
 import parameters.read.mesh as rpam
