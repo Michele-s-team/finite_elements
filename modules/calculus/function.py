@@ -9,10 +9,10 @@ import pandas as pd
 from scipy.spatial import cKDTree
 import ufl
 
-import calculus as cal
+from calculus import utils as cal
 import constants.utils as const
 import geometry.utils as geo
-import input_output as io
+from input_output import utils as io
 
 
 i, j, k, l = ufl.indices(4)
@@ -573,3 +573,22 @@ class identity_expression(UserExpression):
         
     def value_shape(self):
         return (2,)
+
+
+'''
+class defining the identity function expression in three dimensions
+Input values:
+    - 'x': [x_0, x_1, x_2] the input coordinates
+Return values: 
+    - 'x'
+'''
+
+class identity_expression_3d(UserExpression):
+    def eval(self, values, x):
+
+        values[0] = x[0] 
+        values[1] = x[1] 
+        values[2] = x[2] 
+        
+    def value_shape(self):
+        return (3,)

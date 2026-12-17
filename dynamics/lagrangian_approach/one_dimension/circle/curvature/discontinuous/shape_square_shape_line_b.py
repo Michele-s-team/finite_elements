@@ -12,7 +12,7 @@ rmsh = importlib.import_module(swi.rmsh)
 
 
 
-shape_coordinates = np.array(rmsh.parameters['shape_coordinates'])
+shape_coordinates = np.array(rmsh.lmsh.parameters['shape_coordinates'])
 N = len(shape_coordinates)
 
 # parameter values: uniform in [0, 1), close the curve

@@ -4,12 +4,12 @@ import numpy as np
 import ufl as ufl
 
 
-import command as cmd
+from command import utils as cmd
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
-import function as fu
+from calculus import function as fu
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import parameters.read.solution as rpam
 import switch_problem as swi
 
@@ -79,16 +79,16 @@ fsp.f.interpolate(f_Expression(element=fsp.Q_f.ufl_element()))
 
 
 # boundary conditions
-bc_v_bar_l = DirichletBC(fsp.Q.sub(0), Constant((rpam.parameters['v_bar_l'])), rmsh.vf, rmsh.parameters['vertex_l_id'])
-bc_v_bar_r = DirichletBC(fsp.Q.sub(0), Constant((rpam.parameters['v_bar_r'])), rmsh.vf, rmsh.parameters['vertex_r_id'])
+bc_v_bar_l = DirichletBC(fsp.Q.sub(0), Constant((rpam.parameters['v_bar_l'])), rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'])
+bc_v_bar_r = DirichletBC(fsp.Q.sub(0), Constant((rpam.parameters['v_bar_r'])), rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'])
 
-bc_w_bar_l = DirichletBC(fsp.Q.sub(1), Constant(rpam.parameters['w_bar_lr']), rmsh.vf, rmsh.parameters['vertex_l_id'])
-bc_w_bar_r = DirichletBC(fsp.Q.sub(1), Constant(rpam.parameters['w_bar_lr']), rmsh.vf, rmsh.parameters['vertex_r_id'])
+bc_w_bar_l = DirichletBC(fsp.Q.sub(1), Constant(rpam.parameters['w_bar_lr']), rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'])
+bc_w_bar_r = DirichletBC(fsp.Q.sub(1), Constant(rpam.parameters['w_bar_lr']), rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'])
 
-bc_phi_r = DirichletBC(fsp.Q.sub(2), Constant(0), rmsh.vf, rmsh.parameters['vertex_r_id'])
+bc_phi_r = DirichletBC(fsp.Q.sub(2), Constant(0), rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'])
 
-bc_u_n_12_l = DirichletBC(fsp.Q.sub(5), Constant((rpam.parameters["u_n_12_l"][0], rpam.parameters["u_n_12_l"][1])), rmsh.vf, rmsh.parameters['vertex_l_id'])
-bc_u_n_12_r = DirichletBC(fsp.Q.sub(5), Constant((rpam.parameters["u_n_12_r"][0], rpam.parameters["u_n_12_r"][1])), rmsh.vf, rmsh.parameters['vertex_r_id'])
+bc_u_n_12_l = DirichletBC(fsp.Q.sub(5), Constant((rpam.parameters["u_n_12_l"][0], rpam.parameters["u_n_12_l"][1])), rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'])
+bc_u_n_12_r = DirichletBC(fsp.Q.sub(5), Constant((rpam.parameters["u_n_12_r"][0], rpam.parameters["u_n_12_r"][1])), rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'])
 
 
 #BCs

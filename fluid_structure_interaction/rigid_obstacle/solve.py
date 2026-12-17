@@ -21,8 +21,8 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import calculus as cal
-import input_output as io
+from calculus import utils as cal
+from input_output import utils as io
 import mesh_quality as msh_qu
 import mesh.utils as msh
 import parameters.read.solution as rpam

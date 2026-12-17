@@ -8,7 +8,7 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import calculus as cal
+from calculus import utils as cal
 import physics.elasticity as ela
 import function_spaces as fsp
 import read_parameters as rpam

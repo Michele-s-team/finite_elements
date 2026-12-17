@@ -2,7 +2,7 @@ from fenics import *
 import importlib
 import ufl as ufl
 
-import command as cmd
+from command import utils as cmd
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
 import function_spaces as fsp
@@ -117,8 +117,8 @@ class omega0_Expression( UserExpression ):
 # profiles for the normal derivative
 class omega_circle_Expression( UserExpression ):
     def eval(self, values, x):
-        values[0] = rpam.parameters['omega_circle_const'] * (x[0] - rmsh.parameters["c_r"][0])/geo.np.linalg.norm(x-rmsh.parameters["c_r"][:2])
-        values[1] = rpam.parameters['omega_circle_const'] * (x[1] - rmsh.parameters["c_r"][0])/geo.np.linalg.norm(x-rmsh.parameters["c_r"][:2])
+        values[0] = rpam.parameters['omega_circle_const'] * (x[0] - rmsh.lmsh.parameters["c_r"][0])/geo.np.linalg.norm(x-rmsh.lmsh.parameters["c_r"][:2])
+        values[1] = rpam.parameters['omega_circle_const'] * (x[1] - rmsh.lmsh.parameters["c_r"][0])/geo.np.linalg.norm(x-rmsh.lmsh.parameters["c_r"][:2])
 
     def value_shape(self):
         return (2,)
@@ -187,12 +187,12 @@ F_v = ( \
       - rpam.parameters['rho'] / 2.0 * ( \
                     ((fsp.w ** 2) * (bgeo.n_lr( fsp.omega ))[i] * fsp.nu_v[i]) * bgeo.sqrt_deth_lr( fsp.omega ) * rmsh.ds_lr \
                     + ((fsp.w ** 2) * (bgeo.n_tb( fsp.omega ))[i] * fsp.nu_v[i]) * bgeo.sqrt_deth_tb( fsp.omega ) * rmsh.ds_tb \
-                    + ((fsp.w ** 2) * (bgeo.n_circle( fsp.omega ))[i] * fsp.nu_v[i]) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.parameters["r"]) * rmsh.ds_circle
+                    + ((fsp.w ** 2) * (bgeo.n_circle( fsp.omega ))[i] * fsp.nu_v[i]) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.lmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.lmsh.parameters["r"]) * rmsh.ds_circle
       ) \
       - ( \
                     (fsp.sigma * (bgeo.n_lr( fsp.omega ))[i] * fsp.nu_v[i]) * bgeo.sqrt_deth_lr( fsp.omega ) * rmsh.ds_lr \
                     + (fsp.sigma * (bgeo.n_tb( fsp.omega ))[i] * fsp.nu_v[i]) * bgeo.sqrt_deth_tb( fsp.omega ) * rmsh.ds_tb \
-                    + (fsp.sigma * (bgeo.n_circle( fsp.omega ))[i] * fsp.nu_v[i]) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.parameters["r"]) * rmsh.ds_circle
+                    + (fsp.sigma * (bgeo.n_circle( fsp.omega ))[i] * fsp.nu_v[i]) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.lmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.lmsh.parameters["r"]) * rmsh.ds_circle
       ) \
       - 2.0 * rpam.parameters['eta'] * ( \
               (geo.d_c( fsp.v, fsp.w, fsp.omega )[i, j] * geo.g( fsp.omega )[i, k] * (bgeo.n_lr( fsp.omega ))[k] * fsp.nu_v[j]) * bgeo.sqrt_deth_lr( fsp.omega ) * rmsh.ds_l \
@@ -201,7 +201,7 @@ F_v = ( \
               # tentative natural BC which imposes zero traction and nonzero tension at outflow
               #   + (-1.0/2.0 * (bgeo.n_lr(fsp.omega))[0] * fsp.nu_v[0]) * bgeo.sqrt_deth_lr( fsp.omega ) * rmsh.ds_r \
               + (geo.d_c( fsp.v, fsp.w, fsp.omega )[i, j] * geo.g( fsp.omega )[i, k] * (bgeo.n_tb( fsp.omega ))[k] * fsp.nu_v[j]) * bgeo.sqrt_deth_tb( fsp.omega ) * rmsh.ds_tb \
-              + (geo.d_c( fsp.v, fsp.w, fsp.omega )[i, j] * geo.g( fsp.omega )[i, k] * (bgeo.n_circle( fsp.omega ))[k] * fsp.nu_v[j]) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.parameters["r"]) * rmsh.ds_circle
+              + (geo.d_c( fsp.v, fsp.w, fsp.omega )[i, j] * geo.g( fsp.omega )[i, k] * (bgeo.n_circle( fsp.omega ))[k] * fsp.nu_v[j]) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.lmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.lmsh.parameters["r"]) * rmsh.ds_circle
       )
 
 
@@ -221,12 +221,12 @@ F_w = ( \
 + rpam.parameters['rho'] * ( \
               (fsp.w * fsp.nu_w * (bgeo.n_lr( fsp.omega ))[j] * geo.g( fsp.omega )[j, i] * fsp.v[i]) * bgeo.sqrt_deth_lr( fsp.omega ) * rmsh.ds_lr \
               + (fsp.w * fsp.nu_w * (bgeo.n_tb( fsp.omega ))[j] * geo.g( fsp.omega )[j, i] * fsp.v[i]) * bgeo.sqrt_deth_tb( fsp.omega ) * rmsh.ds_tb \
-              + (fsp.w * fsp.nu_w * (bgeo.n_circle( fsp.omega ))[j] * geo.g( fsp.omega )[j, i] * fsp.v[i]) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.parameters["r"]) * rmsh.ds_circle
+              + (fsp.w * fsp.nu_w * (bgeo.n_circle( fsp.omega ))[j] * geo.g( fsp.omega )[j, i] * fsp.v[i]) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.lmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.lmsh.parameters["r"]) * rmsh.ds_circle
 ) \
 + 2.0 * rpam.parameters['kappa'] * ( \
               ( (bgeo.n_lr( fsp.omega ))[i] * ((fsp.mu).dx( i )) * fsp.nu_w ) * bgeo.sqrt_deth_lr( fsp.omega ) * rmsh.ds_lr \
               + ( (bgeo.n_tb( fsp.omega ))[i] * ((fsp.mu).dx( i )) * fsp.nu_w ) * bgeo.sqrt_deth_tb( fsp.omega ) * rmsh.ds_tb \
-              + ( (bgeo.n_circle( fsp.omega ))[i] * ((fsp.mu).dx( i )) * fsp.nu_w ) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.parameters["r"]) * rmsh.ds_circle
+              + ( (bgeo.n_circle( fsp.omega ))[i] * ((fsp.mu).dx( i )) * fsp.nu_w ) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.lmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.lmsh.parameters["r"]) * rmsh.ds_circle
 )
 
 
@@ -241,7 +241,7 @@ F_omega = ( fsp.z * geo.Nabla_v( fsp.nu_omega, fsp.omega )[i, i] + fsp.omega[i] 
           - ( \
                         ( (bgeo.n_lr( fsp.omega ))[i] * geo.g( fsp.omega )[i, j] * fsp.z * fsp.nu_omega[j] ) * bgeo.sqrt_deth_lr( fsp.omega ) * rmsh.ds_lr \
                         + ( (bgeo.n_tb( fsp.omega ))[i] * geo.g( fsp.omega )[i, j] * fsp.z * fsp.nu_omega[j] ) * bgeo.sqrt_deth_tb( fsp.omega ) * rmsh.ds_tb \
-                        + ( (bgeo.n_circle( fsp.omega ))[i] * geo.g( fsp.omega )[i, j] * fsp.z * fsp.nu_omega[j] ) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.parameters["r"]) * rmsh.ds_circle \
+                        + ( (bgeo.n_circle( fsp.omega ))[i] * geo.g( fsp.omega )[i, j] * fsp.z * fsp.nu_omega[j] ) * bgeo.sqrt_deth_circle( fsp.omega, rmsh.lmsh.parameters["c_r"][:2] ) * (1.0 / rmsh.lmsh.parameters["r"]) * rmsh.ds_circle \
           )
 
 
@@ -257,7 +257,7 @@ F_N = rpam.parameters['alpha'] / rmsh.r_mesh * ( \
               # these terms constrain mu = H(omega) on the boundary
               + ((geo.H(fsp.omega) - fsp.mu) * fsp.nu_mu) * bgeo.sqrt_deth_lr(fsp.omega) * rmsh.ds_lr \
               + ((geo.H(fsp.omega) - fsp.mu) * fsp.nu_mu) * bgeo.sqrt_deth_tb(fsp.omega) * rmsh.ds_tb \
-              + ((geo.H(fsp.omega) - fsp.mu) * fsp.nu_mu) * bgeo.sqrt_deth_circle(fsp.omega, rmsh.parameters["c_r"][:2]) * (1.0 / rmsh.parameters["r"]) * rmsh.ds_circle \
+              + ((geo.H(fsp.omega) - fsp.mu) * fsp.nu_mu) * bgeo.sqrt_deth_circle(fsp.omega, rmsh.lmsh.parameters["c_r"][:2]) * (1.0 / rmsh.lmsh.parameters["r"]) * rmsh.ds_circle \
     )
 
 

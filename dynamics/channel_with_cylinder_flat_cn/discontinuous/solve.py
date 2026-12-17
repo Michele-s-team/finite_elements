@@ -67,7 +67,7 @@ fsp.v_n_2.assign(fsp.v_n_1)
 msh.interpolate_dg(fsp.sigma_n_32, sigma_0_expression())
 '''
 # print test - start
-import input_output as io
+from input_output import utils as io
 import solution_paths as solpath
 
 io.full_print(fsp.v_n_1, 'v_n_1', \

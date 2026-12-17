@@ -22,11 +22,11 @@ import ufl
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import command as cmd
+from command import utils as cmd
 import differential_geometry.manifold.gauges.arc_length_gauge as geo_al
 import physics.fluid_mechanics as flu
-import function as fu
-import input_output as io
+from calculus import function as fu
+from input_output import utils as io
 import mesh.utils as msh
 import mesh_quality as msh_qu
 import parameters.read.solution as rpam
@@ -42,7 +42,7 @@ alpha = ufl.indices(1)
 
 '''
 # test transfer_1d_to_1d_curve - start
-import function as fu
+from calculus import function as fu
 import solution_paths as solpath
 
 
@@ -116,8 +116,8 @@ io.full_print(u_b, 'u_b_test', solpath.xdmf_file_path, solpath.h5_file_path, sol
 '''
 '''
 # test transfer_2d_to_1d_curve - start 
-import function as fu
-import input_output as io
+from calculus import function as fu
+from input_output import utils as io
 import mesh.load as lmsh
 import runtime_arguments as rarg
 import solution_paths as solpath
@@ -263,7 +263,7 @@ vp_pp = importlib.import_module(swi.vp_pp)
 # 1. store metadata
 
 # 1.1 store mesh metadata
-mesh_metadata = rmsh.parameters.copy()
+mesh_metadata = rmsh.lmsh.parameters.copy()
 io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, 'mesh_metadata.csv'), mesh_metadata)
 
 # 1.2 store solution metadata

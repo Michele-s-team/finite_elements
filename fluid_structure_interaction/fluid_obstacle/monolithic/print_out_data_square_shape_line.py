@@ -11,7 +11,7 @@ import ufl as ufl
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
 import geometry.utils as geo_u
-import input_output as io
+from input_output import utils as io
 import physics.elasticity as ela
 import mesh_quality as msh_qu
 import mesh.utils as msh
@@ -69,7 +69,7 @@ def print_data(step):
         fi.fieldnames_data[8]: \
             f"{geo_u.aspect_ratio(shape_coordinates) - 1:.{rpam.parameters['print_out_digits']}e}",\
         fi.fieldnames_data[9]: \
-            rmsh.parameters['c']
+            rmsh.lmsh.parameters['c']
         }])
 
     fi.csvfile_data.flush()

@@ -43,8 +43,8 @@ print("Output directory", rarg.args.output_directory)
 print(f"Radius of mesh cell = {col.Fore.BLUE}{rmsh.r_mesh}{col.Style.RESET_ALL}")
 
 
-print("L = ", rmsh.parameters["L"])
-print("h = ", rmsh.parameters["h"])
+print("L = ", rmsh.lmsh.parameters["L"])
+print("h = ", rmsh.lmsh.parameters["h"])
 print("mu = ", rpam.parameters['mu'])
 print("T = ", rpam.parameters['T'])
 print("N = ", rpam.parameters['num_steps'])

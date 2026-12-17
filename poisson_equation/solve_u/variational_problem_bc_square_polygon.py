@@ -61,9 +61,9 @@ fsp.f.interpolate(laplacian_u_expression(element=fsp.Q.ufl_element()))
 fsp.hess_u_exact.interpolate(hess_u_exact_expression(element=fsp.T.ufl_element()))
 
 
-bc_u_t = DirichletBC(fsp.Q, fsp.u_exact, rmsh.mf, rmsh.parameters['line_t_id'])
-bc_u_b = DirichletBC(fsp.Q, fsp.u_exact, rmsh.mf, rmsh.parameters['line_b_id'])
-bc_u_polygon = DirichletBC(fsp.Q, fsp.u_exact, rmsh.mf, rmsh.parameters['polygon_id'])
+bc_u_t = DirichletBC(fsp.Q, fsp.u_exact, rmsh.mf, rmsh.lmsh.parameters['line_t_id'])
+bc_u_b = DirichletBC(fsp.Q, fsp.u_exact, rmsh.mf, rmsh.lmsh.parameters['line_b_id'])
+bc_u_polygon = DirichletBC(fsp.Q, fsp.u_exact, rmsh.mf, rmsh.lmsh.parameters['polygon_id'])
 bcs = [bc_u_t, bc_u_b, bc_u_polygon]
 
 # variational functional for the original problem (poisson equation)

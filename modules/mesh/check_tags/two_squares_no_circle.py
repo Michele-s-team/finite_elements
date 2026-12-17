@@ -2,8 +2,8 @@ import colorama as col
 from fenics import *
 import importlib
 
-import calculus as cal
-import input_output as io
+from calculus import utils as cal
+from input_output import utils as io
 import mesh.test_function as tf
 import mesh.utils as msh
 import runtime_arguments as rarg

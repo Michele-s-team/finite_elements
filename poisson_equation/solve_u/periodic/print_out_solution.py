@@ -7,7 +7,7 @@ import switch_problem as swi
 import solution_paths as solpath
 import runtime_arguments as rarg
 import mesh.load as lmsh
-import input_output as sys_io
+from input_output import utils as sys_io
 from fenics import *
 import importlib
 import ufl as ufl

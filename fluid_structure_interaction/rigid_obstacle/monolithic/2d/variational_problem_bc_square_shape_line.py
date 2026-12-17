@@ -4,14 +4,14 @@ this module solves for the fields theta_n, omega_n, v_n, sigma_n, u_n, u_dot_n w
 
 from fenics import *
 import importlib
-import input_output as io
+from input_output import utils as io
 import os
 import ufl as ufl
 
 import continuation as cont
 import differential_geometry.manifold.geometry as geo
 import differential_geometry.boundary.geometry as bgeo
-import function as fu
+from calculus import function as fu
 import mesh.utils as msh
 import physics.fluid_mechanics as flu
 import physics.elasticity as ela
@@ -70,10 +70,10 @@ dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
 class v_l_expression(UserExpression):
     def eval(self, values, x):
 
-        if x[1] < rmsh.parameters['h']/2:
-            values[0] = rpam.parameters['v_l'] * 4.0 * 1.5 * x[1] * (rmsh.parameters['h']/2 - x[1]) / ((rmsh.parameters['h']/2)**2)
+        if x[1] < rmsh.lmsh.parameters['h']/2:
+            values[0] = rpam.parameters['v_l'] * 4.0 * 1.5 * x[1] * (rmsh.lmsh.parameters['h']/2 - x[1]) / ((rmsh.lmsh.parameters['h']/2)**2)
         else:
-            values[0] = - rpam.parameters['v_l'] * 4.0 * 1.5 * (x[1] - rmsh.parameters['h']/2) * (rmsh.parameters['h'] - x[1]) / ((rmsh.parameters['h']/2)**2)
+            values[0] = - rpam.parameters['v_l'] * 4.0 * 1.5 * (x[1] - rmsh.lmsh.parameters['h']/2) * (rmsh.lmsh.parameters['h'] - x[1]) / ((rmsh.lmsh.parameters['h']/2)**2)
 
         values[1] = 0.0
 
@@ -105,7 +105,6 @@ bcs = []
 
 # 2.1.1 v_n
 
-# sign
 
 # natural BC imposed here
 F_v_n = msh.ufl_conditional_form(
@@ -137,7 +136,7 @@ F_v_n = msh.ufl_conditional_form(
         + rpam.parameters['alpha_shape']/rmsh.r_mesh[0] * (\
              (
                 msh.side(fsp.v_n, rmsh.I_sub_mesh_0_1)[i] \
-                - ( msh.average(fsp.omega_n) * dRdtheta(msh.average(fsp.theta_n - Constant(rmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) )
+                - ( msh.average(fsp.omega_n) * dRdtheta(msh.average(fsp.theta_n - Constant(rmsh.lmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) )
             ) * msh.side(fsp.nu_v_n, rmsh.I_sub_mesh_0_1)[i] * rmsh.ds_mesh[0]['dS_shape']
          )
 
@@ -163,7 +162,7 @@ F_sigma_n = msh.ufl_conditional_form(
 F_u_n = msh.ufl_conditional_form(
                                         rmsh.lmsh.mesh[0],
                                         rmsh.sf[0], 
-                                        ( fsp.u_n[i] - ( c()[i] - (fsp.y)[i] + R(fsp.theta_n - Constant(rmsh.parameters['phi']))[i, j] * ( (fsp.y)[j] - c()[j] ) ) ) * fsp.nu_u_n[i], 
+                                        ( fsp.u_n[i] - ( c()[i] - (fsp.y)[i] + R(fsp.theta_n - Constant(rmsh.lmsh.parameters['phi']))[i, j] * ( (fsp.y)[j] - c()[j] ) ) ) * fsp.nu_u_n[i], 
                                         - ela.P(fsp.u_n, ela.K(fsp.u_n, rpam.parameters['exponent']), ela.mu(fsp.u_n, rpam.parameters['exponent']))[k, i] * (fsp.nu_u_n[k].dx(i)), 
                                         rmsh.lmsh.parameters['sub_mesh_0_0_id'],
                                         rmsh.lmsh.parameters['sub_mesh_0_1_id']
@@ -179,7 +178,7 @@ F_u_n = msh.ufl_conditional_form(
         ) \
         + rpam.parameters['alpha_shape']/rmsh.r_mesh[0] * (\
             ( 
-                ( msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1)[i] - ( c()[i] - msh.average(fsp.y)[i] + R(msh.average(fsp.theta_n - Constant(rmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) ) ) * msh.side(fsp.nu_u_n, rmsh.I_sub_mesh_0_1)[i]
+                ( msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1)[i] - ( c()[i] - msh.average(fsp.y)[i] + R(msh.average(fsp.theta_n - Constant(rmsh.lmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) ) ) * msh.side(fsp.nu_u_n, rmsh.I_sub_mesh_0_1)[i]
             ) * rmsh.ds_mesh[0]['dS_shape'] \
         )
 
@@ -196,7 +195,7 @@ ela.Q(msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1),  msh.side(fsp.u_dot_n, rmsh.I_sub_
 F_u_dot_n = msh.ufl_conditional_form(
                                         rmsh.lmsh.mesh[0],
                                         rmsh.sf[0], 
-                                        (fsp.u_dot_n[i] - ( fsp.omega_n * dRdtheta(fsp.theta_n - Constant(rmsh.parameters['phi']))[i, j] * ( (fsp.y)[j] - c()[j] ) ) ) * fsp.nu_u_dot_n[i], 
+                                        (fsp.u_dot_n[i] - ( fsp.omega_n * dRdtheta(fsp.theta_n - Constant(rmsh.lmsh.parameters['phi']))[i, j] * ( (fsp.y)[j] - c()[j] ) ) ) * fsp.nu_u_dot_n[i], 
                                         - ela.Q(fsp.u_n, fsp.u_dot_n, ela.K(fsp.u_n, rpam.parameters['exponent']), ela.mu(fsp.u_n, rpam.parameters['exponent']), ela.K_dot(fsp.u_n, fsp.u_dot_n, rpam.parameters['exponent']), ela.mu_dot(fsp.u_n, fsp.u_dot_n, rpam.parameters['exponent']))[k, i] * (fsp.nu_u_dot_n[k]).dx(i), 
                                         rmsh.lmsh.parameters['sub_mesh_0_0_id'],
                                         rmsh.lmsh.parameters['sub_mesh_0_1_id']
@@ -210,7 +209,7 @@ F_u_dot_n = msh.ufl_conditional_form(
             ) \
             + rpam.parameters['alpha_shape']/rmsh.r_mesh[0] * (\
                 ( 
-                    ( msh.side(fsp.u_dot_n, rmsh.I_sub_mesh_0_1)[i] - ( msh.average(fsp.omega_n) * dRdtheta(msh.average(fsp.theta_n - Constant(rmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) ) ) * msh.side(fsp.nu_u_dot_n, rmsh.I_sub_mesh_0_1)[i]
+                    ( msh.side(fsp.u_dot_n, rmsh.I_sub_mesh_0_1)[i] - ( msh.average(fsp.omega_n) * dRdtheta(msh.average(fsp.theta_n - Constant(rmsh.lmsh.parameters['phi'])))[i, j] * ( msh.average(fsp.y)[j] - c()[j] ) ) ) * msh.side(fsp.nu_u_dot_n, rmsh.I_sub_mesh_0_1)[i]
                 ) * rmsh.ds_mesh[0]['dS_shape'] \
             )
 
@@ -224,17 +223,30 @@ F_theta_n = ( ( fsp.theta_n - ( fsp.theta_n_1 + fsp.omega_n * dt ) ) * fsp.nu_om
 
 # 2.3.2 omega_n
 
-S_shape = assemble( Constant(1) * rmsh.ds_mesh[0]['dS_shape'] )
 
 # unlike Eq. (124) in 'Channel flow with moving obstacle', this variational functional is multiplied by rmsh.ds_mesh[0]['dS_shape'], while in Eq. (124) it is multiplied by rmsh.dx_mesh[0]['dx']. Given that theta_n and omega_n have only one DOF, constant across the whole cell, this is the same as Eq. (124)
-F_omega_n = ( ( msh.average(fsp.omega_n)/S_shape - ( msh.average(fsp.omega_n_1)/S_shape + dt/rpam.parameters['I'] * 
+# There are two equivalent versions for 'F_omega_n'
+
+# 2.3.2.1 version using facet_tangent
+F_omega_n = ( ( msh.average(fsp.omega_n)/rmsh.S_shape - ( msh.average(fsp.omega_n_1)/rmsh.S_shape + dt/rpam.parameters['I'] * 
                     ( \
-                        geo.epsilon[i, j] * ( msh.average(fsp.y[i] + fsp.u_n[i]) - c()[i] ) * flu.sigma_ale(msh.side(fsp.v_n, rmsh.I_sub_mesh_0_1), cont.pressure_scale * msh.side(fsp.sigma_n, rmsh.I_sub_mesh_0_1), msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1), rpam.parameters['mu'])[j, k] * geo.epsilon[k, m] * ela.F(msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1))[m, l] * msh.side(bgeo.facet_tangent[0], rmsh.I_sub_mesh_0_0)[l] 
+                        geo.epsilon[i, j] * ( msh.average(fsp.y[i] + fsp.u_n[i]) - c()[i] ) * flu.sigma_ale(msh.side(fsp.v_n, rmsh.I_sub_mesh_0_1), cont.pressure_scale * msh.side(fsp.sigma_n, rmsh.I_sub_mesh_0_1), msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1), rpam.parameters['mu'])[j, k] * geo.epsilon[k, m] * ela.F(msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1))[m, l] * msh.side(bgeo.facet_tangent[0], rmsh.I_sub_mesh_0_0)[l] \
+                        + rpam.parameters['M']/rmsh.S_shape
                     )  \
                 )
             ) * msh.average(fsp.nu_theta_n) ) * rmsh.ds_mesh[0]['dS_shape']
 
 
+'''
+# 2.3.2.2 version using facet_normal
+F_omega_n = ( ( msh.average(fsp.omega_n)/rmsh.S_shape - ( msh.average(fsp.omega_n_1)/rmsh.S_shape + dt/rpam.parameters['I'] * 
+                    ( \
+                        - ela.detF(msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1)) * ela.G(msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1))[m, l] * msh.side(bgeo.facet_normal[0], rmsh.I_sub_mesh_0_1)[m] *  geo.epsilon[j, k] * ( msh.average(fsp.y[j] + fsp.u_n[j]) - c()[j] ) * flu.sigma_ale(msh.side(fsp.v_n, rmsh.I_sub_mesh_0_1), cont.pressure_scale * msh.side(fsp.sigma_n, rmsh.I_sub_mesh_0_1), msh.side(fsp.u_n, rmsh.I_sub_mesh_0_1), rpam.parameters['mu'])[k, l] \
+                        + rpam.parameters['M']/rmsh.S_shape
+                    )  \
+                )
+            ) * msh.average(fsp.nu_theta_n) ) * rmsh.ds_mesh[0]['dS_shape']
+'''
 
 
 F = F_v_n + F_sigma_n + F_u_n + F_u_dot_n + F_theta_n + F_omega_n

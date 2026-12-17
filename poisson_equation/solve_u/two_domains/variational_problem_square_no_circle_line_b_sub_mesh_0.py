@@ -9,7 +9,7 @@ import numpy as np
 import ufl as ufl
 
 import differential_geometry.boundary.geometry as bgeo
-import function as fu
+from calculus import function as fu
 import runtime_arguments as rarg
 import switch_problem as swi
 
@@ -56,11 +56,11 @@ fsp.f[0].interpolate(laplacian_u_exact_mesh_0_expression(element=fsp.Q[0].ufl_el
 
 
 '''
-BC that pins u[0] to vertex tagged with rmsh.parameters["vertex_lb_id"]
+BC that pins u[0] to vertex tagged with rmsh.lmsh.parameters["vertex_lb_id"]
 this BC sets u[0](vertex_lb) = 0 and it removes the degeneracy in the variational problem 
 '''
 # coordinates of the bottom-left point of the mesh
-x_lb = (rmsh.lmsh.mesh[0].coordinates()[rmsh.vf[0].array() ==  rmsh.parameters["vertex_lb_id"]])[0]
+x_lb = (rmsh.lmsh.mesh[0].coordinates()[rmsh.vf[0].array() ==  rmsh.lmsh.parameters["vertex_lb_id"]])[0]
 vertex_lb = CompiledSubDomain("near(x[0], x_lb_0) && near(x[1], x_lb_1)", x_lb_0=x_lb[0], x_lb_1=x_lb[1])
 bc_vertex_lb = DirichletBC(fsp.Q[0], Constant(1.0), vertex_lb, method="pointwise")
 

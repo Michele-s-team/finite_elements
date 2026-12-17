@@ -3,8 +3,8 @@ from fenics import *
 import importlib
 import numpy as np
 
-import calculus as cal
-import input_output as io
+from calculus import utils as cal
+from input_output import utils as io
 import mesh.test_function as tf
 import mesh.utils as msh
 import runtime_arguments as rarg
@@ -15,15 +15,15 @@ rmsh = importlib.import_module('mesh.read.half_circle_with_line')
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
-integral_exact_dx = cal.surface_integral_disk_slice(tf.function_test_integrals, rmsh.parameters["r"], np.pi, 2 * np.pi, rmsh.c_r)
+integral_exact_dx = cal.surface_integral_disk_slice(tf.function_test_integrals, rmsh.lmsh.parameters["r"], np.pi, 2 * np.pi, rmsh.c_r)
 
 integral_exact_dline_12 = cal.curve_integral_line(tf.function_test_integrals, rmsh.c_1, rmsh.c_2)
-integral_exact_darc_21 = cal.curve_integral_circle_arc(tf.function_test_integrals, rmsh.parameters["r"], np.pi, 2 * np.pi, rmsh.c_r)
+integral_exact_darc_21 = cal.curve_integral_circle_arc(tf.function_test_integrals, rmsh.lmsh.parameters["r"], np.pi, 2 * np.pi, rmsh.c_r)
 
-integral_exact_dline_34 = cal.curve_integral_line(tf.function_test_integrals, rmsh.parameters["c_3"][:2], rmsh.parameters["c_4"][:2])
+integral_exact_dline_34 = cal.curve_integral_line(tf.function_test_integrals, rmsh.lmsh.parameters["c_3"][:2], rmsh.lmsh.parameters["c_4"][:2])
 
-integral_exact_dp_1 = tf.function_test_integrals([rmsh.parameters["r"], 0])
-integral_exact_dp_2 = tf.function_test_integrals([-rmsh.parameters["r"], 0])
+integral_exact_dp_1 = tf.function_test_integrals([rmsh.lmsh.parameters["r"], 0])
+integral_exact_dp_2 = tf.function_test_integrals([-rmsh.lmsh.parameters["r"], 0])
 
 # exact integral over interior boundary lines
 integral_exact_dS = cal.curve_integral_dS(rmsh.lmsh.mesh, tf.function_test_integrals)

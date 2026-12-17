@@ -2,8 +2,8 @@ import colorama as col
 from fenics import *
 import importlib
 
-import calculus as cal
-import input_output as io
+from calculus import utils as cal
+from input_output import utils as io
 import mesh.load as lmsh
 import mesh.test_function as tf
 import mesh.utils as msh
@@ -15,9 +15,9 @@ print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
 # `boundary_coordinates` is a list containing the vertices of the full boudnary of the mesh
-full_boundary_cooordinates = list(rmsh.parameters['shape_coordinates'])
+full_boundary_cooordinates = list(rmsh.lmsh.parameters['shape_coordinates'])
 full_boundary_cooordinates.insert(0, [0, 0])
-full_boundary_cooordinates.append([rmsh.parameters['L'], 0])
+full_boundary_cooordinates.append([rmsh.lmsh.parameters['L'], 0])
 
 integral_exact = [''] * len(lmsh.mesh)
 integral_exact[0] = dict([ \

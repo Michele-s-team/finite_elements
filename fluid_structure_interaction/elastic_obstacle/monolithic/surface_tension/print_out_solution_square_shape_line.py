@@ -2,7 +2,7 @@ from fenics import *
 import importlib
 import os
 
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import physics.elasticity as ela
 import runtime_arguments as rarg
@@ -118,8 +118,8 @@ def print_solution(t, step, dt):
 
     # 5 write shape vertices 
 
-    input_path = os.path.join(rarg.args.input_directory, f"mesh_0/boundary_points_id_{rmsh.parameters['shape_id']}.csv")
-    output_path = os.path.join(rarg.args.output_directory, f"snapshots/csv/boundary_points_id_{rmsh.parameters['shape_id']}_n_{step}.csv")
+    input_path = os.path.join(rarg.args.input_directory, f"mesh_0/boundary_points_id_{rmsh.lmsh.parameters['shape_id']}.csv")
+    output_path = os.path.join(rarg.args.output_directory, f"snapshots/csv/boundary_points_id_{rmsh.lmsh.parameters['shape_id']}_n_{step}.csv")
     os.system(f'cp {input_path} {output_path}')
 
 

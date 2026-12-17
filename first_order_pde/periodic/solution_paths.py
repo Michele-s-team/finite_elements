@@ -4,7 +4,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 import runtime_arguments as rarg
-import input_output as io
+from input_output import utils as io
 
 
 # add the path where to find the shared modules

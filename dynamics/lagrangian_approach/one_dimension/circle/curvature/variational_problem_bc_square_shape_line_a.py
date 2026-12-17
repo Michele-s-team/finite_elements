@@ -13,10 +13,10 @@ import numpy as np
 import os
 import ufl as ufl
 
-import command as cmd
+from command import utils as cmd
 import differential_geometry.manifold.geometry as geo
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import runtime_arguments as rarg
 import switch_problem as swi
 

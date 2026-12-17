@@ -1,7 +1,7 @@
 from fenics import *
 import importlib
 
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import mesh.utils as msh
 import runtime_arguments as rarg
@@ -17,20 +17,20 @@ sf = msh.read_mesh_components(lmsh.mesh, 0, rarg.args.input_directory + "/vertex
 # radius of the smallest cell in the mesh
 r_mesh = lmsh.mesh.hmin()
 
-parameters = io.read_parameters_from_csv_file(rarg.args.input_directory + "/mesh_metadata.csv")
+
 
 c_r = [0, 0]
-c_1 = [parameters["r"], 0]
-c_2 = [-parameters["r"], 0]
+c_1 = [lmsh.parameters["r"], 0]
+c_2 = [-lmsh.parameters["r"], 0]
 
 
-dx = Measure("dx", domain=lmsh.mesh, subdomain_data=vf, subdomain_id=parameters["surface_id"])
-ds_line = Measure("ds", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=parameters["line_12_id"])
-dS_line_in = Measure("dS", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=parameters["line_34_id"])
+dx = Measure("dx", domain=lmsh.mesh, subdomain_data=vf, subdomain_id=lmsh.parameters["surface_id"])
+ds_line = Measure("ds", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=lmsh.parameters["line_12_id"])
+dS_line_in = Measure("dS", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=lmsh.parameters["line_34_id"])
 dS = Measure("dS", domain=lmsh.mesh)
-ds_arc = Measure("ds", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=parameters["arc_21_id"])
-dP_line_in_start = Measure("dP", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=parameters["p_1_id"])
-dP_line_in_end = Measure("dP", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=parameters["p_2_id"])
+ds_arc = Measure("ds", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=lmsh.parameters["arc_21_id"])
+dP_line_in_start = Measure("dP", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=lmsh.parameters["p_1_id"])
+dP_line_in_end = Measure("dP", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=lmsh.parameters["p_2_id"])
 
 ds = ds_line + ds_arc
 

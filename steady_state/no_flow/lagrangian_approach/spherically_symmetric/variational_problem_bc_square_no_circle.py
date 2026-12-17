@@ -3,9 +3,9 @@ import importlib
 import ufl as ufl
 
 import differential_geometry.boundary.geometry as bgeo
-import function as fu
+from calculus import function as fu
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import parameters.read.solution as rpam
 import solution_paths as solpath

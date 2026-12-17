@@ -36,7 +36,7 @@ import variational_problem.utils as var_pr
 # test of interpolate_dg
 
 rmsh = importlib.import_module(swi.rmsh)
-import input_output as io
+from input_output import utils as io
 import parameters.read.solution as rpam
 import numpy as np
 import solution_paths as solpath

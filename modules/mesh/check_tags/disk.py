@@ -2,8 +2,8 @@ import colorama as col
 from fenics import *
 import importlib
 
-import calculus as cal
-import input_output as io
+from calculus import utils as cal
+from input_output import utils as io
 import mesh.test_function as tf
 import mesh.utils as msh
 import runtime_arguments as rarg
@@ -14,9 +14,9 @@ rmsh = importlib.import_module('mesh.read.disk')
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
-integral_exact_dx = cal.surface_integral_disk(tf.function_test_integrals, rmsh.parameters["r"], rmsh.parameters["c_r"][:2])
+integral_exact_dx = cal.surface_integral_disk(tf.function_test_integrals, rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["c_r"][:2])
 
-integral_exact_ds = cal.curve_integral_circle(tf.function_test_integrals, rmsh.parameters["r"], rmsh.parameters["c_r"][:2])
+integral_exact_ds = cal.curve_integral_circle(tf.function_test_integrals, rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["c_r"][:2])
 
 integral_exact_dS = cal.curve_integral_dS(rmsh.lmsh.mesh, tf.function_test_integrals)
 

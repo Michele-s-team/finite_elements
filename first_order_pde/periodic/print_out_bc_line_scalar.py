@@ -1,6 +1,6 @@
 import colorama as col
 from fenics import *
-import input_output as io
+from input_output import utils as io
 import importlib
 import mesh.utils as msh
 import sys
@@ -11,7 +11,7 @@ sys.path.append(module_path)
 
 
 import differential_geometry.boundary.geometry as bgeo
-import input_output as sys_io
+from input_output import utils as sys_io
 import switch_problem as swi
 
 fsp = importlib.import_module(swi.fsp)
@@ -22,7 +22,7 @@ i, j, k, l = ufl.indices(4)
 # check if the boundary conditions (BCs) are satisfied
 print("Check of BCs:")
 print(
-    f"\t\tu_[partial Omega l] - u_[partial Omega r] = {col.Fore.RED}{fsp.u(rmsh.parameters['x_l']) - fsp.u(rmsh.parameters['x_r']):.{sys_io.number_of_decimals}e}{col.Style.RESET_ALL}")
+    f"\t\tu_[partial Omega l] - u_[partial Omega r] = {col.Fore.RED}{fsp.u(rmsh.lmsh.parameters['x_l']) - fsp.u(rmsh.lmsh.parameters['x_r']):.{sys_io.number_of_decimals}e}{col.Style.RESET_ALL}")
 
 
 print("Comparison with exact solution: ")

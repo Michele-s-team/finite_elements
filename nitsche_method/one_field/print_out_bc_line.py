@@ -4,7 +4,7 @@ import importlib
 import ufl as ufl
 
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import parameters.read.solution as rpam
 import switch_problem as swi

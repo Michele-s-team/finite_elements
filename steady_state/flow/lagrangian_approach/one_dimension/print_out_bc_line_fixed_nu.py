@@ -3,7 +3,7 @@ import importlib
 import ufl as ufl
 import colorama as col
 
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import print_out_solution_line_fixed_nu as prout
 import parameters.read.solution as rpam

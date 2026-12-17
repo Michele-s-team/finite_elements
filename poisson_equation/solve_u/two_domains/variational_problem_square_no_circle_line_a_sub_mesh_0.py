@@ -4,7 +4,7 @@ import numpy as np
 import ufl as ufl
 
 import differential_geometry.boundary.geometry as bgeo
-import function as fu
+from calculus import function as fu
 import runtime_arguments as rarg
 import switch_problem as swi
 
@@ -19,7 +19,7 @@ class u_exact_mesh_0_expression(UserExpression):
     def eval(self, values, x):
         
         # test case 1
-        values[0] = (1 + x[0]**2 + 2 * x[1]**2) * np.cos(2 * np.pi * x[1] / rmsh.parameters['shape_coordinates'][0][1])
+        values[0] = (1 + x[0]**2 + 2 * x[1]**2) * np.cos(2 * np.pi * x[1] / rmsh.lmsh.parameters['shape_coordinates'][0][1])
     
     def value_shape(self):
         return (1,)
@@ -29,8 +29,8 @@ class grad_u_exact_mesh_0_expression(UserExpression):
     def eval(self, values, x):
         
         # test case 1
-        values[0] = 2 * x[0] * np.cos((2 * np.pi * x[1]) / rmsh.parameters['shape_coordinates'][0][1])
-        values[1] = 4 * x[1] * np.cos((2 * np.pi * x[1]) / rmsh.parameters['shape_coordinates'][0][1]) - (2 * np.pi * (1 + x[0]**2 + 2 * x[1]**2) * np.sin((2 * np.pi * x[1]) / rmsh.parameters['shape_coordinates'][0][1])) / rmsh.parameters['shape_coordinates'][0][1]
+        values[0] = 2 * x[0] * np.cos((2 * np.pi * x[1]) / rmsh.lmsh.parameters['shape_coordinates'][0][1])
+        values[1] = 4 * x[1] * np.cos((2 * np.pi * x[1]) / rmsh.lmsh.parameters['shape_coordinates'][0][1]) - (2 * np.pi * (1 + x[0]**2 + 2 * x[1]**2) * np.sin((2 * np.pi * x[1]) / rmsh.lmsh.parameters['shape_coordinates'][0][1])) / rmsh.lmsh.parameters['shape_coordinates'][0][1]
 
     def value_shape(self):
         return (2,)
@@ -40,7 +40,7 @@ class laplacian_u_exact_mesh_0_expression(UserExpression):
     def eval(self, values, x):
         
         # test case 1
-        values[0] = -((2 * ((-3 * rmsh.parameters['shape_coordinates'][0][1]**2 + 2 * np.pi**2 * (1 + x[0]**2 + 2 * x[1]**2)) * np.cos((2 * np.pi * x[1]) / rmsh.parameters['shape_coordinates'][0][1]) + 8 * rmsh.parameters['shape_coordinates'][0][1] * np.pi * x[1] * np.sin((2 * np.pi * x[1]) / rmsh.parameters['shape_coordinates'][0][1]))) / rmsh.parameters['shape_coordinates'][0][1]**2)
+        values[0] = -((2 * ((-3 * rmsh.lmsh.parameters['shape_coordinates'][0][1]**2 + 2 * np.pi**2 * (1 + x[0]**2 + 2 * x[1]**2)) * np.cos((2 * np.pi * x[1]) / rmsh.lmsh.parameters['shape_coordinates'][0][1]) + 8 * rmsh.lmsh.parameters['shape_coordinates'][0][1] * np.pi * x[1] * np.sin((2 * np.pi * x[1]) / rmsh.lmsh.parameters['shape_coordinates'][0][1]))) / rmsh.lmsh.parameters['shape_coordinates'][0][1]**2)
 
     def value_shape(self):
         return (1,)
@@ -70,10 +70,10 @@ fsp.v.interpolate(v_Expression(element=fsp.Q[1].ufl_element()))
 fu.transfer_1d_to_2d_curve(fsp.v, fsp.u_1_on_0, rarg.args.input_directory)
 
 bcs = [ \
-    DirichletBC(fsp.Q[0], fsp.u_exact[0], rmsh.mf[0], rmsh.parameters["line_l_id"]), \
-    DirichletBC(fsp.Q[0], fsp.u_exact[0], rmsh.mf[0], rmsh.parameters["line_r_id"]), \
-    DirichletBC(fsp.Q[0], fsp.u_1_on_0, rmsh.mf[0], rmsh.parameters["mesh_1_id"]), \
-    DirichletBC(fsp.Q[0], fsp.u_exact[0], rmsh.mf[0], rmsh.parameters["line_b_id"])
+    DirichletBC(fsp.Q[0], fsp.u_exact[0], rmsh.mf[0], rmsh.lmsh.parameters["line_l_id"]), \
+    DirichletBC(fsp.Q[0], fsp.u_exact[0], rmsh.mf[0], rmsh.lmsh.parameters["line_r_id"]), \
+    DirichletBC(fsp.Q[0], fsp.u_1_on_0, rmsh.mf[0], rmsh.lmsh.parameters["mesh_1_id"]), \
+    DirichletBC(fsp.Q[0], fsp.u_exact[0], rmsh.mf[0], rmsh.lmsh.parameters["line_b_id"])
 ]
 
 F = (fsp.u[0].dx(i) * fsp.nu_u[0].dx(i) + fsp.f[0] * fsp.nu_u[0]) * rmsh.dx_mesh[0] \

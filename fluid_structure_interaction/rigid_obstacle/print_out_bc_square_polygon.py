@@ -7,7 +7,7 @@ import differential_geometry.boundary.geometry as bgeo
 import physics.elasticity as ela
 import function_spaces as fsp
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import parameters.read.solution as rpam
 import physics.fluid_mechanics as flu

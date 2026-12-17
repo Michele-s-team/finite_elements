@@ -3,7 +3,7 @@ import importlib
 import ufl as ufl
 
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import parameters.read.solution as rpam
 import solution_paths as solpath
 import runtime_arguments as rarg
@@ -38,4 +38,4 @@ io.full_print(project(((fsp.X_ref[1] + fsp.u[1]).dx(0) - geo.e(fsp.psi, fsp.nu)[
               solpath.nodal_values_path)
 
 io.write_parameters_to_csv_file(io.add_trailing_slash(rarg.args.output_directory) + "metadata.csv", \
-                                io.merge_dictionaries(rmsh.parameters, rpam.parameters))
+                                io.merge_dictionaries(rmsh.lmsh.parameters, rpam.parameters))

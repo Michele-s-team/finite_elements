@@ -22,5 +22,5 @@ import mesh.load as lmsh
 import mesh.utils as msh
 rmsh = importlib.import_module('mesh.read.square')
 
-msh.check_mesh_symmetry(lmsh.mesh, rmsh.parameters["c_r"])
+msh.check_mesh_symmetry(lmsh.mesh, rmsh.lmsh.parameters["c_r"])
 

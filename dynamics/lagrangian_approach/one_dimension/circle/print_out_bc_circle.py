@@ -1,6 +1,6 @@
 import csv
 from fenics import *
-import input_output as io
+from input_output import utils as io
 import importlib
 import mesh.utils as msh
 import os
@@ -13,7 +13,7 @@ sys.path.append(module_path)
 
 
 import differential_geometry.boundary.geometry as bgeo
-import input_output as sys_io
+from input_output import utils as sys_io
 import switch_problem as swi
 
 fsp = importlib.import_module(swi.fsp)
@@ -36,8 +36,8 @@ def print_bcs():
      # write the residual of natural BCs on step 2 to file
     writer_bcs.writerows( [{ \
         fieldnames_bcs[0]: \
-            f"{abs((fsp.u_n(rmsh.parameters['x_l'])[0] - fsp.u_n(rmsh.parameters['x_r'])[0])):.{io.number_of_decimals}e}",\
+            f"{abs((fsp.u_n(rmsh.lmsh.parameters['x_l'])[0] - fsp.u_n(rmsh.lmsh.parameters['x_r'])[0])):.{io.number_of_decimals}e}",\
         fieldnames_bcs[1]: \
-            f"{abs((fsp.u_n(rmsh.parameters['x_l'])[1] - fsp.u_n(rmsh.parameters['x_r'])[1])):.{io.number_of_decimals}e}"
+            f"{abs((fsp.u_n(rmsh.lmsh.parameters['x_l'])[1] - fsp.u_n(rmsh.lmsh.parameters['x_r'])[1])):.{io.number_of_decimals}e}"
         }] )
     csvfile_bcs.flush()

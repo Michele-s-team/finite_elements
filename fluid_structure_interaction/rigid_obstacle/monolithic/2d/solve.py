@@ -1,5 +1,5 @@
 """
-This code solves for the dynamics of the Navier Stokes equations with a rigid obstacle which is pinned on one point, and can only rotate about it, on a flat manifold with the monolithic scheme, by defining all fields on discontinuous spaces and using the monolithic approach
+This code solves for the dynamics of the Navier Stokes equations in 2d, with a rigid obstacle which is pinned on one point, and can only rotate about it, on a flat manifold with the monolithic scheme, by defining all fields on discontinuous spaces and using the monolithic approach
 
 NOTE: 
     - in the remeshing block, I do not transfer past fields *_n_1 because they are overwritten right after remeshing
@@ -10,7 +10,7 @@ run with:
 
 Examples:
 
-    MESH_PATH="/home/fenics/shared/generate_mesh/2d/square/shape_line/solution"; SOLUTION_PATH="/home/fenics/shared/fluid_structure_interaction/rigid_obstacle/monolithic/solution"; rm -rf $SOLUTION_PATH; python3 solve.py square_shape_line $MESH_PATH $SOLUTION_PATH
+    MESH_PATH="/home/fenics/shared/generate_mesh/2d/square/shape_line/solution"; SOLUTION_PATH="/home/fenics/shared/fluid_structure_interaction/rigid_obstacle/monolithic/2d/solution"; rm -rf $SOLUTION_PATH; python3 solve.py square_shape_line $MESH_PATH $SOLUTION_PATH
 """
 
 
@@ -27,10 +27,10 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import calculus as cal
+from calculus import utils as cal
 import continuation as cont
-import function as fu
-import input_output as io
+from calculus import function as fu
+from input_output import utils as io
 import mesh.utils as msh
 import mesh_quality as msh_qu
 import parameters.read.solution as rpam
@@ -156,7 +156,7 @@ dolfin.parameters["form_compiler"]["quadrature_degree"] = 10
 # 1. store metadata
 
 # 1.1 store mesh metadata
-mesh_metadata = rmsh.parameters.copy()
+mesh_metadata = rmsh.lmsh.parameters.copy()
 io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, 'mesh_metadata.csv'), mesh_metadata)
 
 # 1.2 store solution metadata

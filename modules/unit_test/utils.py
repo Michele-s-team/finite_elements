@@ -1,6 +1,5 @@
-import command as cmd
-import input_output as io
-from command import run_command
+from command import utils as cmd
+from input_output import utils as io
 
 '''
 performs a test for a given variational problem and mesh choice, by comparing the solution of the mesh generation and of the variational problem on the mesh above
@@ -38,12 +37,12 @@ def test_generate_mesh_and_solve(commit_a,
 
         # 1.1 generate the mesh
         # 1.1.1 copy mesh_parameters.csv
-        run_command(f'cp {mesh_parameters_path_a}/mesh_parameters.csv {mesh_solution_path_a}/../', success)
+        cmd.run_command(f'cp {mesh_parameters_path_a}/mesh_parameters.csv {mesh_solution_path_a}/../', success)
         # 1.1.2 run mesh-generation code
-        run_command(f'cd {mesh_path_a}; rm -rf {mesh_solution_path_a}; mkdir -p {mesh_solution_path_a}; python3 {name_of_generate_mesh_a}.py {mesh_parameters_path_a} {mesh_solution_path_a}', success)
+        cmd.run_command(f'cd {mesh_path_a}; rm -rf {mesh_solution_path_a}; mkdir -p {mesh_solution_path_a}; python3 {name_of_generate_mesh_a}.py {mesh_parameters_path_a} {mesh_solution_path_a}', success)
 
         # 1.2 solve the variational problem
-        run_command(f'cd {code_path_a}; rm -rf {problem_solution_path_a}; mkdir -p {problem_solution_path_a}; python3 solve.py {problem_a} {mesh_solution_path_a} {problem_solution_path_a}', success)
+        cmd.run_command(f'cd {code_path_a}; rm -rf {problem_solution_path_a}; mkdir -p {problem_solution_path_a}; python3 solve.py {problem_a} {mesh_solution_path_a} {problem_solution_path_a}', success)
 
 
         # 2 checkout commit_b, generate the mesh and solve the problem
@@ -51,20 +50,20 @@ def test_generate_mesh_and_solve(commit_a,
 
         # 2.1 generate the mesh
         # 2.1.1 copy mesh_parameters.csv
-        run_command(f'cp {mesh_parameters_path_b}/mesh_parameters.csv {mesh_solution_path_b}/../', success)
+        cmd.run_command(f'cp {mesh_parameters_path_b}/mesh_parameters.csv {mesh_solution_path_b}/../', success)
         # 2.1.2 run mesh-generation code
-        run_command(f'cd {mesh_path_b}; rm -rf {mesh_solution_path_b}; mkdir -p {mesh_solution_path_b}; python3 {name_of_generate_mesh_b}.py {mesh_parameters_path_b} {mesh_solution_path_b}', success)
+        cmd.run_command(f'cd {mesh_path_b}; rm -rf {mesh_solution_path_b}; mkdir -p {mesh_solution_path_b}; python3 {name_of_generate_mesh_b}.py {mesh_parameters_path_b} {mesh_solution_path_b}', success)
 
         # 2.2 solve the variational problem
-        run_command(f'cd {code_path_b}; rm -rf {problem_solution_path_b}; mkdir -p {problem_solution_path_b}; python3 solve.py {problem_b} {mesh_solution_path_b} {problem_solution_path_b}', success)
+        cmd.run_command(f'cd {code_path_b}; rm -rf {problem_solution_path_b}; mkdir -p {problem_solution_path_b}; python3 solve.py {problem_b} {mesh_solution_path_b} {problem_solution_path_b}', success)
 
 
         # 3 compare the mesh and problem solution for commit_a and commit_b
-        output_mesh, error_mesh = run_command(f'cd {root_path}; ./compare-csv-files.sh {mesh_solution_path_a} {mesh_solution_path_b}', success)
+        output_mesh, error_mesh = cmd.run_command(f'cd {root_path}; ./compare-csv-files.sh {mesh_solution_path_a} {mesh_solution_path_b}', success)
         mesh_check = (((output_mesh.strip() == "")) and ((error_mesh.strip() == "")))
 
         # problem_check = cmd.command_empty_err_out(f'cd {root_path}; ./compare-csv-files.sh {problem_solution_path_a} {problem_solution_path_b}')
-        output_problem, error_problem = run_command(f'cd {root_path}; ./compare-csv-files.sh {problem_solution_path_a} {problem_solution_path_b}', success)
+        output_problem, error_problem = cmd.run_command(f'cd {root_path}; ./compare-csv-files.sh {problem_solution_path_a} {problem_solution_path_b}', success)
         problem_check = (((output_problem.strip() == "")) and ((error_problem.strip() == "")))
 
         # if check = true, then commit_a and commit_b give the same result
@@ -116,21 +115,21 @@ def test_generate_mesh_and_check_mesh(commit_a,
         # checkout commit_a, generate the mesh and solve the problem
         cmd.checkout(commit_a, success)
 
-        run_command(f'cd {generate_mesh_path_a}; rm -rf {generate_mesh_solution_path_a}; mkdir -p {generate_mesh_solution_path_a}; python3 {name_of_generate_mesh}.py {mesh_parameters_path_a} {generate_mesh_solution_path_a}', success)
-        run_command(f'cd {mesh_check_path_a}; rm -rf {mesh_check_solution_path_a}; mkdir -p {mesh_check_solution_path_a}; python3 {name_of_check_mesh}.py {generate_mesh_solution_path_a} {mesh_check_solution_path_a}', success)
+        cmd.run_command(f'cd {generate_mesh_path_a}; rm -rf {generate_mesh_solution_path_a}; mkdir -p {generate_mesh_solution_path_a}; python3 {name_of_generate_mesh}.py {mesh_parameters_path_a} {generate_mesh_solution_path_a}', success)
+        cmd.run_command(f'cd {mesh_check_path_a}; rm -rf {mesh_check_solution_path_a}; mkdir -p {mesh_check_solution_path_a}; python3 {name_of_check_mesh}.py {generate_mesh_solution_path_a} {mesh_check_solution_path_a}', success)
 
         # checkout commit_b, generate the mesh and solve the problem
         cmd.checkout(commit_b, success)
 
-        run_command(f'cd {generate_mesh_path_b}; rm -rf {generate_mesh_solution_path_b}; mkdir -p {generate_mesh_solution_path_b}; python3 {name_of_generate_mesh}.py {mesh_parameters_path_b} {generate_mesh_solution_path_b}', success)
-        run_command(f'cd {mesh_check_path_b}; rm -rf {mesh_check_solution_path_b}; mkdir -p {mesh_check_solution_path_b}; python3 {name_of_check_mesh}.py {generate_mesh_solution_path_b} {mesh_check_solution_path_b}', success)
+        cmd.run_command(f'cd {generate_mesh_path_b}; rm -rf {generate_mesh_solution_path_b}; mkdir -p {generate_mesh_solution_path_b}; python3 {name_of_generate_mesh}.py {mesh_parameters_path_b} {generate_mesh_solution_path_b}', success)
+        cmd.run_command(f'cd {mesh_check_path_b}; rm -rf {mesh_check_solution_path_b}; mkdir -p {mesh_check_solution_path_b}; python3 {name_of_check_mesh}.py {generate_mesh_solution_path_b} {mesh_check_solution_path_b}', success)
 
         # compare the mesh and problem solution for commit_a and commit_b
-        output_generate_mesh, error_generate_mesh = run_command(f'cd {root_path}; ./compare-csv-files.sh {generate_mesh_solution_path_a} {generate_mesh_solution_path_b}', success)
+        output_generate_mesh, error_generate_mesh = cmd.run_command(f'cd {root_path}; ./compare-csv-files.sh {generate_mesh_solution_path_a} {generate_mesh_solution_path_b}', success)
         generate_mesh_check = (((output_generate_mesh.strip() == "")) and ((error_generate_mesh.strip() == "")))
 
         # problem_check = cmd.command_empty_err_out(f'cd {root_path}; ./compare-csv-files.sh {problem_solution_path_a} {problem_solution_path_b}')
-        output_check_mesh, error_check_mesh = run_command(f'cd {root_path}; ./compare-csv-files.sh {mesh_check_solution_path_a} {mesh_check_solution_path_b}', success)
+        output_check_mesh, error_check_mesh = cmd.run_command(f'cd {root_path}; ./compare-csv-files.sh {mesh_check_solution_path_a} {mesh_check_solution_path_b}', success)
         check_mesh_check = (((output_check_mesh.strip() == "")) and ((error_check_mesh.strip() == "")))
 
         # if check = true, then commit_a and commit_b give the same result

@@ -24,8 +24,8 @@ alpha, beta = ufl.indices(2)
 class v_expression(UserExpression):
     def eval(self, values, x):
 
-        values[0] = np.sin(2*np.pi*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))**2
-        values[1] = np.cos(4*np.pi*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        values[0] = np.sin(2*np.pi*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))**2
+        values[1] = np.cos(4*np.pi*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
     def value_shape(self):
         return (2,)
@@ -34,8 +34,8 @@ class v_expression(UserExpression):
 class u0_expression(UserExpression):
     def eval(self, values, x):
 
-        values[0] = np.cos(4*np.pi*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
-        values[1] = np.sin(8*np.pi*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        values[0] = np.cos(4*np.pi*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
+        values[1] = np.sin(8*np.pi*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
     def value_shape(self):
         return (2,)
@@ -44,8 +44,8 @@ class u0_expression(UserExpression):
 class ys_expression(UserExpression):
     def eval(self, values, x):
 
-        values[0] = np.cos(2.0 * np.pi * x[0] / (rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
-        values[1] = np.sin(2.0 * np.pi * x[0] / (rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        values[0] = np.cos(2.0 * np.pi * x[0] / (rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
+        values[1] = np.sin(2.0 * np.pi * x[0] / (rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
     def value_shape(self):
         return (2,)

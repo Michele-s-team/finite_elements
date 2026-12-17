@@ -6,7 +6,7 @@ import importlib
 
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import print_out_solution as prout
 rmsh = importlib.import_module('mesh.read.ring')

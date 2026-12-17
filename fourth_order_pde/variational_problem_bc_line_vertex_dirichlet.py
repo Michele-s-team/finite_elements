@@ -70,7 +70,7 @@ class z_0_expression(UserExpression):
     def eval(self, values, x):
         # test case 1
         epsilon = 1e-1
-        values[0] = (x[0] ** 4) / 48.0 + epsilon * np.cos(2.0 * np.pi * x[0] / (rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        values[0] = (x[0] ** 4) / 48.0 + epsilon * np.cos(2.0 * np.pi * x[0] / (rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
         
     def value_shape(self):
         return (1,)
@@ -80,7 +80,7 @@ class omega_0_expression(UserExpression):
     def eval(self, values, x):
         # test case 1
         epsilon = 1e-2
-        values[0] =  (x[0] ** 3) / 12.0 + epsilon * np.cos(2.0 * np.pi * x[0] / (rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        values[0] =  (x[0] ** 3) / 12.0 + epsilon * np.cos(2.0 * np.pi * x[0] / (rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
         
 
     def value_shape(self):
@@ -117,10 +117,10 @@ fsp.assigner.assign(fsp.psi, [fsp.z_0, fsp.omega_0, fsp.mu_0])
 
 # main variational problem
 
-bc_z_l = DirichletBC(fsp.Q.sub(0), fsp.z_exact, rmsh.vf, rmsh.parameters['vertex_l_id'])
-bc_z_r = DirichletBC(fsp.Q.sub(0), fsp.z_exact, rmsh.vf, rmsh.parameters['vertex_r_id'])
-bc_omega_m = DirichletBC(fsp.Q.sub(1), fsp.omega_exact, rmsh.vf, rmsh.parameters['vertex_m_id'])
-bc_mu_m = DirichletBC(fsp.Q.sub(2), fsp.mu_exact, rmsh.vf, rmsh.parameters['vertex_m_id'])
+bc_z_l = DirichletBC(fsp.Q.sub(0), fsp.z_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'])
+bc_z_r = DirichletBC(fsp.Q.sub(0), fsp.z_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'])
+bc_omega_m = DirichletBC(fsp.Q.sub(1), fsp.omega_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_m_id'])
+bc_mu_m = DirichletBC(fsp.Q.sub(2), fsp.mu_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_m_id'])
 
 bcs = [bc_z_l, bc_z_r, bc_omega_m, bc_mu_m]
 
@@ -142,11 +142,11 @@ F = (F_omega + F_z + F_mu) + F_N
 
 
 #post-processing variational problem
-bc_pp_rho_l = DirichletBC(fsp.Q_pp.sub(0), fsp.rho_exact, rmsh.vf, rmsh.parameters['vertex_l_id'])
-bc_pp_rho_r = DirichletBC(fsp.Q_pp.sub(0), fsp.rho_exact, rmsh.vf, rmsh.parameters['vertex_r_id'])
+bc_pp_rho_l = DirichletBC(fsp.Q_pp.sub(0), fsp.rho_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'])
+bc_pp_rho_r = DirichletBC(fsp.Q_pp.sub(0), fsp.rho_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'])
 
-bc_pp_tau_l = DirichletBC(fsp.Q_pp.sub(1), fsp.tau_exact, rmsh.vf, rmsh.parameters['vertex_l_id'])
-bc_pp_tau_r = DirichletBC(fsp.Q_pp.sub(1), fsp.tau_exact, rmsh.vf, rmsh.parameters['vertex_r_id'])
+bc_pp_tau_l = DirichletBC(fsp.Q_pp.sub(1), fsp.tau_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'])
+bc_pp_tau_r = DirichletBC(fsp.Q_pp.sub(1), fsp.tau_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'])
 
 bcs_pp = [bc_pp_rho_l, bc_pp_rho_r, bc_pp_tau_l, bc_pp_tau_r]
 

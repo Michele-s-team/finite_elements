@@ -3,7 +3,7 @@ from fenics import *
 import importlib
 import ufl as ufl
 
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import print_out_solution_fixed_nu as prout
 import parameters.read.solution as rpam

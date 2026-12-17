@@ -16,7 +16,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import parameters.read.solution as rpam
 import runtime_arguments as rarg
 import switch_problem as swi
@@ -33,7 +33,7 @@ print("Input directory", rarg.args.input_directory)
 print("Output directory", rarg.args.output_directory)
 
 io.write_parameters_to_csv_file(io.add_trailing_slash(rarg.args.output_directory) + "metadata.csv", \
-                                io.merge_dictionaries(rmsh.parameters, rpam.parameters))
+                                io.merge_dictionaries(rmsh.lmsh.parameters, rpam.parameters))
 
 
 # set the solver parameters here
@@ -52,7 +52,7 @@ params = {'nonlinear_solver': 'newton',
 class u_0_expression(UserExpression):
     def eval(self, values, x):
         values[0] = 0
-        values[1] = - x[0]/rmsh.parameters['L'] * rmsh.parameters['h']
+        values[1] = - x[0]/rmsh.lmsh.parameters['L'] * rmsh.lmsh.parameters['h']
 
     def value_shape(self):
         return (2,)

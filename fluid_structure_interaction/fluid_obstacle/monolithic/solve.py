@@ -27,8 +27,8 @@ import ufl as ufl
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import function as fu
-import input_output as io
+from calculus import function as fu
+from input_output import utils as io
 import mesh.utils as msh
 import mesh_quality as msh_qu
 import parameters.read.solution as rpam
@@ -118,7 +118,7 @@ dolfin.parameters["form_compiler"]["quadrature_degree"] = 10
 '''
 # test transfer_dg - start
 
-import calculus as cal
+from calculus import utils as cal
 import numpy as np
 import solution_paths as solpath
 
@@ -146,8 +146,8 @@ class f_square_expression(UserExpression):
         return (1,)
     
 
-msh.interpolate_dg(f, f_shape_expression(), rmsh.sf[0], rmsh.parameters['sub_mesh_0_0_id'])
-msh.interpolate_dg(f, f_square_expression(), rmsh.sf[0], rmsh.parameters['sub_mesh_0_1_id'])
+msh.interpolate_dg(f, f_shape_expression(), rmsh.sf[0], rmsh.lmsh.parameters['sub_mesh_0_0_id'])
+msh.interpolate_dg(f, f_square_expression(), rmsh.sf[0], rmsh.lmsh.parameters['sub_mesh_0_1_id'])
 
 
 class phi_0_expression(UserExpression):
@@ -161,7 +161,7 @@ class phi_0_expression(UserExpression):
     def value_shape(self):
         return (2,)
 
-msh.interpolate_dg(fsp.phi_0, phi_0_expression(), rmsh.sf[0], rmsh.parameters['sub_mesh_0_0_id'])
+msh.interpolate_dg(fsp.phi_0, phi_0_expression(), rmsh.sf[0], rmsh.lmsh.parameters['sub_mesh_0_0_id'])
 
 print('Solving for u_0 ... ')
 
@@ -232,7 +232,7 @@ print(f'... done.\n----------\n----------\n----------\n----------\n----------')
 # 1. store metadata
 
 # 1.1 store mesh metadata
-mesh_metadata = rmsh.parameters.copy()
+mesh_metadata = rmsh.lmsh.parameters.copy()
 io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, 'mesh_metadata.csv'), mesh_metadata)
 
 # 1.2 store solution metadata

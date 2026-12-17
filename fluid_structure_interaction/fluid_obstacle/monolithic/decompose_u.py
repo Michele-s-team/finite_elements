@@ -8,8 +8,8 @@ from fenics import *
 import importlib
 import numpy as np
 
-import calculus as cal
-import function as fu
+from calculus import utils as cal
+from calculus import function as fu
 import mesh.utils as msh
 import switch_problem as swi
 
@@ -55,5 +55,5 @@ class phi_0_expression(UserExpression):
     def value_shape(self):
         return (2,)
 
-msh.interpolate_dg(fsp.phi_0, phi_0_expression(), rmsh.sf[0], rmsh.parameters['sub_mesh_0_0_id'])
+msh.interpolate_dg(fsp.phi_0, phi_0_expression(), rmsh.sf[0], rmsh.lmsh.parameters['sub_mesh_0_0_id'])
 

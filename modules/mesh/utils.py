@@ -1,5 +1,5 @@
 import colorama as col
-import command as cmd
+from command import utils as cmd
 from fenics import *
 import gmsh
 import math
@@ -11,12 +11,12 @@ import shutil
 import sys
 import ufl
 
-import calculus as cal
+from calculus import utils as cal
 import constants.utils as const
 import differential_geometry.manifold.geometry as geo
-import function as fu
+from calculus import function as fu
 import geometry.utils as geo_u
-import input_output as io
+from input_output import utils as io
 
 alpha = ufl.indices(1)
 
@@ -4337,27 +4337,70 @@ def generate_square_no_circle_curve_mesh(shape_coordinates, mesh_parameters_dire
 
 
 '''
-generate a 3d mesh given by a box with a surface inside
+generate a 3d mesh given by a box with a surface inside, by translating and rotating the surface. If the surface is not watertight, an error is thrown. 
 Input values: 
-    - `surface_file`: the `.stl` file containing the surface
-    - `mesh_parameters_directory`: the path of `mesh_parameters.csv`
-    - `output_directory`: the path where the mesh will be stored
+    * Mandatory: 
+        - `input_surface` <class 'trimesh.base.Trimesh'>: a trimesh object containing te surface mesh
+        - `mesh_parameters_directory`: the path of `mesh_parameters.csv`
+        - `output_directory`: the path where the mesh will be stored
+    * Optional:
+        - 'additional_metadata' (None): some additional data that will be written appended to mesh_metadata.csv. It is None by default. 
+        - 'T' <class 'numpy.ndarray'>: translation to be applied to `surface_0`, if `T=None`, no translation is applied
+        - 'R' <class 'numpy.ndarray'>: rotation to be applied to `surface_0`, if `R=None`, no translation is applied
+
 '''
-def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_directory):
+def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_directory,
+                              T=None,
+                              R=None,
+                              additional_metadata=None):
 
     geometry = pygmsh.occ.Geometry()
     geometry.__enter__()
 
+
     # reset gmsh state from any previous call, AFTER pygmsh has initialized it
     gmsh.clear()
     gmsh.model.add("model")  # need a model after clear()
-    # gmsh.option.setNumber("Mesh.OptimizeNetgen", 1)   # extra Netgen optimization pass, good at removing slivers
-    gmsh.option.setNumber("Mesh.Algorithm3D", 4)      # Frontal: usually better quality than the default Delaunay (1)
+
+    gmsh.option.setNumber("Mesh.Algorithm3D", 1)
+    gmsh.option.setNumber("Mesh.Optimize", 1)
+    gmsh.option.setNumber("Mesh.OptimizeNetgen", 1)          # prevent gmsh from looking at the mesh already on the shape and from  spreading those element sizes into the bulk
+    gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1) 
+ 
 
     parameters_file_path = os.path.join(mesh_parameters_directory, 'mesh_parameters.csv')
     parameters = io.read_parameters_from_csv_file(parameters_file_path)
-
     mesh_file = os.path.join(output_directory, 'mesh.msh')
+    surface_file = os.path.join(output_directory, 'mesh.stl')
+
+    # try to remove the surface file, if it already exists
+    io.try_remove(surface_file)
+
+    # make an independent copy of `input_surface`, so `input_surface` will not be altered when this method is called
+    input_surface_copy = input_surface.copy()
+
+
+
+    if input_surface_copy.is_watertight == False:
+        # `surface_0` is not watertigth -> throw an error
+
+        print(f'{col.Fore.RED}Error! `surface_0` is not watertight. {col.Style.RESET_ALL}')
+
+        sys.exit(1)
+
+
+    if T is not None:
+        # apply the translation to `surface_0`
+
+        input_surface_copy.apply_transform(T)
+
+    if R is not None:
+        # apply the rotation to `surface_0`
+
+        input_surface_copy.apply_transform(R)
+
+    # write `surface_0` to `surface_file`
+    input_surface_copy.export(surface_file)
 
     r = parameters['r']
     L = parameters['L']
@@ -4365,6 +4408,12 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
     #write metadata for ensemble mesh
     mesh_metadata = parameters.copy()
 
+
+    if additional_metadata is not None:
+        
+        mesh_metadata.update(additional_metadata)
+
+     
     # 1. generate the surface
 
     #1.1 insert the surface in `surface_file` intp the mesh
@@ -4482,7 +4531,8 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
     # se resolution equal to parameters["resolution"] at a distance 0 from `surface_loop`, and  at distance max(parameters["L"]) from `surface_loop`
     distance = gmsh.model.mesh.field.add("Distance")
 
-    gmsh.model.mesh.field.setNumbers(distance, "FacesList", [surface_loop])
+    # give to the `Distance` field `surface_surface_ids`, so the distance from the surfaces can be measured
+    gmsh.model.mesh.field.setNumbers(distance, "FacesList", surface_surface_ids) 
 
     threshold = gmsh.model.mesh.field.add("Threshold")
     gmsh.model.mesh.field.setNumber(threshold, "IField", distance)
@@ -4495,11 +4545,15 @@ def generate_box_surface_mesh(surface_file, mesh_parameters_directory, output_di
     gmsh.model.mesh.field.setNumbers(minimum, "FieldsList", [threshold])
     gmsh.model.mesh.field.setAsBackgroundMesh(minimum)
 
+
     gmsh.model.geo.synchronize()
 
     # 6. write the mesh in the .msh file
     gmsh.model.mesh.generate(3)
     gmsh.write(mesh_file)
+
+    mesh_metadata['n_tetrahedra'] = len(gmsh.model.mesh.getElementsByType(4)[0])
+
 
     full_write(mesh_file, ['tetra', 'triangle', 'line', 'vertex'], mesh_metadata, output_directory, False)
 
