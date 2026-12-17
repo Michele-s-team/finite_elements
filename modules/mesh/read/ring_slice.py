@@ -18,13 +18,13 @@ mf = msh.read_mesh_components(lmsh.mesh, 1, rarg.args.input_directory + "/line_m
 r_mesh = lmsh.mesh.hmin()
 
 
-theta = 2 * np.pi / parameters["N"]
+theta = 2 * np.pi / lmsh.parameters["N"]
 
-theta = 2 * np.pi / parameters["N"]
+theta = 2 * np.pi / lmsh.parameters["N"]
 
-r_lb = np.array([parameters["r"], 0])
+r_lb = np.array([lmsh.parameters["r"], 0])
 r_lt = cal.R(theta).dot(r_lb)
-r_rb = np.array([parameters["R"], 0])
+r_rb = np.array([lmsh.parameters["R"], 0])
 r_rt = cal.R(theta).dot(r_rb)
 
 c_test = [0.3, 0.76]
@@ -37,7 +37,7 @@ line_t_id = 4
 line_b_id = 5
 
 epsilon_boundaries = 1e-3
-# CHANGE PARAMETERS HERE
+# CHANGE lmsh.parameters HERE
 
 dx = Measure("dx", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=surface_id)
 
@@ -61,6 +61,6 @@ boundary = 'on_boundary'
 boundary_line_t = f'near(atan2(x[1], x[0), {theta})'
 boundary_line_b = f'near(x[0], 0.0)'
 boundary_line_tb = f'near(x[0], 0.0) || near(atan2(x[1], x[0]), {theta})'
-boundary_arc_r = f'on_boundary && && sqrt(pow(x[0] - {parameters["c_r"][0]}, 2) + pow(x[1] - {parameters["c_r"][1]}, 2)) < {parameters["r"] + epsilon_boundaries} && sqrt(pow(x[0] - {parameters["c_r"][0]}, 2) + pow(x[1] - {parameters["c_r"][1]}, 2)) > {parameters["r"] - epsilon_boundaries}'
-boundary_arc_R = f'on_boundary && && sqrt(pow(x[0] - {parameters["c_R"][0]}, 2) + pow(x[1] - {parameters["c_R"][1]}, 2)) < {parameters["R"] + epsilon_boundaries} && sqrt(pow(x[0] - {parameters["c_R"][0]}, 2) + pow(x[1] - {parameters["c_R"][1]}, 2)) > {parameters["R"] - epsilon_boundaries}'
-boundary_arc_rR = f'on_boundary && ((sqrt(pow(x[0] - {parameters["c_r"][0]}, 2) + pow(x[1] - {parameters["c_r"][1]}, 2)) < {parameters["r"] + epsilon_boundaries} && sqrt(pow(x[0] - {parameters["c_r"][0]}, 2) + pow(x[1] - {parameters["c_r"][1]}, 2)) > {parameters["r"] - epsilon_boundaries}) || (sqrt(pow(x[0] - {parameters["c_R"][0]}, 2) + pow(x[1] - {parameters["c_R"][1]}, 2)) < {parameters["R"] + epsilon_boundaries} && sqrt(pow(x[0] - {parameters["c_R"][0]}, 2) + pow(x[1] - {parameters["c_R"][1]}, 2)) > {parameters["R"] - epsilon_boundaries}))'
+boundary_arc_r = f'on_boundary && && sqrt(pow(x[0] - {lmsh.parameters["c_r"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_r"][1]}, 2)) < {lmsh.parameters["r"] + epsilon_boundaries} && sqrt(pow(x[0] - {lmsh.parameters["c_r"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_r"][1]}, 2)) > {lmsh.parameters["r"] - epsilon_boundaries}'
+boundary_arc_R = f'on_boundary && && sqrt(pow(x[0] - {lmsh.parameters["c_R"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_R"][1]}, 2)) < {lmsh.parameters["R"] + epsilon_boundaries} && sqrt(pow(x[0] - {lmsh.parameters["c_R"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_R"][1]}, 2)) > {lmsh.parameters["R"] - epsilon_boundaries}'
+boundary_arc_rR = f'on_boundary && ((sqrt(pow(x[0] - {lmsh.parameters["c_r"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_r"][1]}, 2)) < {lmsh.parameters["r"] + epsilon_boundaries} && sqrt(pow(x[0] - {lmsh.parameters["c_r"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_r"][1]}, 2)) > {lmsh.parameters["r"] - epsilon_boundaries}) || (sqrt(pow(x[0] - {lmsh.parameters["c_R"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_R"][1]}, 2)) < {lmsh.parameters["R"] + epsilon_boundaries} && sqrt(pow(x[0] - {lmsh.parameters["c_R"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_R"][1]}, 2)) > {lmsh.parameters["R"] - epsilon_boundaries}))'

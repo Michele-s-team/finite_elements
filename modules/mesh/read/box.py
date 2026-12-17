@@ -52,12 +52,12 @@ print(f'Module {__file__} called {check_mesh_module.__file__}', flush=True)
 # Define boundaries
 boundary = 'on_boundary'
 boundary_le = f'near(x[0], 0)'
-boundary_ri = f'near(x[0], {parameters["L"][0]})'
-boundary_to = f'near(x[1], {parameters["L"][1]})'
+boundary_ri = f'near(x[0], {lmsh.parameters["L"][0]})'
+boundary_to = f'near(x[1], {lmsh.parameters["L"][1]})'
 boundary_bo = f'near(x[1], 0)'
-boundary_fr = f'near(x[2], {parameters["L"][2]})'
+boundary_fr = f'near(x[2], {lmsh.parameters["L"][2]})'
 boundary_ba = f'near(x[2], 0)'
 
-boundary_leri = f'near(x[0], 0) || near(x[0], {parameters["L"][0]})'
-boundary_tobo = f'near(x[1], 0) || near(x[1], {parameters["L"][1]})'
-boundary_frba = f'near(x[2], 0) || near(x[2], {parameters["L"][2]})'
+boundary_leri = f'near(x[0], 0) || near(x[0], {lmsh.parameters["L"][0]})'
+boundary_tobo = f'near(x[1], 0) || near(x[1], {lmsh.parameters["L"][1]})'
+boundary_frba = f'near(x[2], 0) || near(x[2], {lmsh.parameters["L"][2]})'

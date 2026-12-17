@@ -37,8 +37,8 @@ print(f'Module {__file__} called {check_mesh_module.__file__}', flush=True)
 # Define boundaries and obstacle
 boundary = 'on_boundary'
 boundary_l = 'near(x[0], 0.0)'
-boundary_r = f'near(x[0], {parameters["L"]})'
-boundary_t = f'near(x[1], {parameters["h"]})'
+boundary_r = f'near(x[0], {lmsh.parameters["L"]})'
+boundary_t = f'near(x[1], {lmsh.parameters["h"]})'
 boundary_b = 'near(x[1], 0.0)'
-boundary_lr = f'near(x[0], 0) || near(x[0], {parameters["L"]})'
-boundary_tb = f'near(x[1], 0) || near(x[1], {parameters["h"]})'
+boundary_lr = f'near(x[0], 0) || near(x[0], {lmsh.parameters["L"]})'
+boundary_tb = f'near(x[1], 0) || near(x[1], {lmsh.parameters["h"]})'
