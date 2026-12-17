@@ -6,7 +6,7 @@ from fenics import *
 import importlib
 import ufl as ufl
 
-import calculus as cal
+from calculus import utils as cal
 import physics.elasticity as ela
 import function_spaces as fsp
 import numpy as np

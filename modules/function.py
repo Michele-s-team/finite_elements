@@ -9,7 +9,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 import ufl
 
-import calculus as cal
+from calculus import utils as cal
 import constants.utils as const
 import geometry.utils as geo
 import input_output as io

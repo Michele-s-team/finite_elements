@@ -233,7 +233,7 @@ fsp.assigner.assign(fsp.psi, [fsp.v_input, fsp.sigma_input, fsp.u_input, fsp.u_d
 
 '''
 # test deform_function - start
-import calculus as cal 
+from calculus import utils as cal 
 import function as fu
 import solution_paths as solpath
 

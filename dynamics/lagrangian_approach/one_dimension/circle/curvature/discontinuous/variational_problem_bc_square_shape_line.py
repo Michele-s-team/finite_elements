@@ -5,7 +5,7 @@ from scipy.optimize import brentq
 import ufl as ufl
 
 
-import calculus as cal
+from calculus import utils as cal
 import constants.utils as const
 import differential_geometry.boundary.geometry as bgeo
 import mesh.utils as msh

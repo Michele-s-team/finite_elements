@@ -19,7 +19,7 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import calculus as cal
+from calculus import utils as cal
 import mesh.utils as msh
 import runtime_arguments_generate_mesh as rarg
 import parameters.read.mesh as rpam

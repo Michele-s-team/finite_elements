@@ -23,7 +23,7 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import calculus as cal
+from calculus import utils as cal
 
 '''
 set 

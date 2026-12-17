@@ -11,7 +11,7 @@ import shutil
 import sys
 import ufl
 
-import calculus as cal
+from calculus import utils as cal
 import constants.utils as const
 import differential_geometry.manifold.geometry as geo
 import function as fu

@@ -118,7 +118,7 @@ dolfin.parameters["form_compiler"]["quadrature_degree"] = 10
 '''
 # test transfer_dg - start
 
-import calculus as cal
+from calculus import utils as cal
 import numpy as np
 import solution_paths as solpath
 

@@ -8,7 +8,7 @@ import numpy as np
 from scipy.optimize import brentq
 import ufl as ufl
 
-import calculus as cal
+from calculus import utils as cal
 import constants.utils as const
 import continuation as cont
 import differential_geometry.boundary.geometry as bgeo

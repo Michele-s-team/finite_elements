@@ -8,7 +8,7 @@ from fenics import *
 import importlib
 import numpy as np
 
-import calculus as cal
+from calculus import utils as cal
 import function as fu
 import mesh.utils as msh
 import switch_problem as swi

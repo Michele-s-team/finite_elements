@@ -31,7 +31,7 @@ from trimesh import transformations as tr
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import calculus as cal
+from calculus import utils as cal
 import continuation as cont
 import function as fu
 import input_output as io

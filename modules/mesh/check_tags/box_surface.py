@@ -4,7 +4,7 @@ import importlib
 import os
 import pandas as pd
 
-import calculus as cal
+from calculus import utils as cal
 import input_output as io
 import mesh.test_function as tf
 import mesh.utils as msh

@@ -1,7 +1,7 @@
 from fenics import *
 import importlib
 
-import calculus as calc
+from calculus import utils as calc
 import input_output as io
 import mesh.load as lmsh
 import mesh.utils as msh

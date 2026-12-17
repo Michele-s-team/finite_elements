@@ -7,7 +7,7 @@ from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq
 
 
-import calculus as cal
+from calculus import utils as cal
 import constants.utils as const
 import mesh.utils as msh
 import parameters.read.solution as rpam

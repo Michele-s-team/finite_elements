@@ -11,7 +11,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 import input_output as io
-import calculus as calc
+from calculus import utils as calc
 import mesh.load as lmsh
 import mesh.utils as msh
 import runtime_arguments as rarg

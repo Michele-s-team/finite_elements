@@ -3,7 +3,7 @@ from fenics import *
 import importlib
 import numpy as np
 
-import calculus as cal
+from calculus import utils as cal
 import differential_geometry.manifold.geometry as geo
 import input_output as io
 import mesh.load as lmsh

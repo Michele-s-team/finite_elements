@@ -7,7 +7,7 @@ import importlib
 import numpy as np
 import ufl as ufl
 
-import calculus as cal
+from calculus import utils as cal
 import physics.elasticity as ela
 import physics.fluid_mechanics as flu
 import function_spaces as fsp
