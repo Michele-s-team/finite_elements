@@ -2,7 +2,7 @@
 read the parameters for a data-analysis code
 '''
 
-import input_output as io
+from input_output import utils as io
 import runtime_arguments as rarg
 
 parameters_file_path = 'parameters_' + rarg.args.problem + '.csv'

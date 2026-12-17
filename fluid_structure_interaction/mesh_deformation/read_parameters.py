@@ -1,4 +1,4 @@
-import input_output as io
+from input_output import utils as io
 
 # CHANGE PARAMETERS HERE
 exponent = io.read_parameter_from_csv_file("parameters.csv", "exponent", float)

@@ -16,7 +16,7 @@ import constants.utils as const
 import differential_geometry.manifold.geometry as geo
 import function as fu
 import geometry.utils as geo_u
-import input_output as io
+from input_output import utils as io
 
 alpha = ufl.indices(1)
 

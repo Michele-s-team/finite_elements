@@ -4,7 +4,7 @@ this module solves for the fields theta_n, omega_n, v_n, sigma_n, u_n, u_dot_n w
 
 from fenics import *
 import importlib
-import input_output as io
+from input_output import utils as io
 import os
 import ufl as ufl
 

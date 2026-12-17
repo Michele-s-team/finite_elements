@@ -16,7 +16,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import parameters.read.solution as rpam
 import runtime_arguments as rarg
 import switch_problem as swi

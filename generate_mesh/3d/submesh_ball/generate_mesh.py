@@ -19,7 +19,7 @@ sys.path.append(module_path)
 
 from calculus import utils as cal
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import mesh.utils as msh
 import runtime_arguments as rarg

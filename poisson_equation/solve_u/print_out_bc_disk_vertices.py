@@ -6,7 +6,7 @@ import ufl as ufl
 import differential_geometry.boundary.geometry as bgeo
 import function as fu
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 
 import switch_problem as swi

@@ -5,7 +5,7 @@ import csv
 import function as fu
 import function_spaces as fsp
 import importlib
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import os
 import solution_paths as solpath

@@ -17,7 +17,7 @@ sys.path.append(module_path)
 
 import function_spaces as fsp
 import function as fu
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import runtime_arguments as rarg
 import switch_problem as swi

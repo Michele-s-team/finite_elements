@@ -30,7 +30,7 @@ sys.path.append(module_path)
 
 import continuation as cont
 import function as fu
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import mesh_quality as msh_qu
 import parameters.read.solution as rpam

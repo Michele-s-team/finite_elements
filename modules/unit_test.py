@@ -1,5 +1,5 @@
 from command import utils as cmd
-import input_output as io
+from input_output import utils as io
 
 '''
 performs a test for a given variational problem and mesh choice, by comparing the solution of the mesh generation and of the variational problem on the mesh above

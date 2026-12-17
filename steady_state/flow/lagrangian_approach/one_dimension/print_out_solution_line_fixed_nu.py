@@ -3,7 +3,7 @@ import importlib
 import ufl as ufl
 
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import parameters.read.solution as rpam
 import solution_paths as solpath
 import runtime_arguments as rarg

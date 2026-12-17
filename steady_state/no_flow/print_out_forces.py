@@ -3,7 +3,7 @@ import ufl as ufl
 
 import function_spaces as fsp
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import physics.utils as phys
 import solution_paths as solpath

@@ -3,7 +3,7 @@ from fenics import *
 import physics.elasticity as ela
 import files as fi
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import mesh.utils as msh
 import os

@@ -1,6 +1,6 @@
 from fenics import *
 import importlib
-import input_output as io
+from input_output import utils as io
 import numpy as np
 import os
 from scipy.interpolate import CubicSpline

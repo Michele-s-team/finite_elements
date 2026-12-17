@@ -12,7 +12,7 @@ import ufl
 from calculus import utils as cal
 import constants.utils as const
 import geometry.utils as geo
-import input_output as io
+from input_output import utils as io
 
 
 i, j, k, l = ufl.indices(4)

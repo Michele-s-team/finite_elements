@@ -15,7 +15,7 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import input_output as io
+from input_output import utils as io
 import runtime_arguments as rarg
 from command import utils as cmd
 import unit_test as utest

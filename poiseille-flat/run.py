@@ -19,7 +19,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append( module_path )
 
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 
 parser = argparse.ArgumentParser()

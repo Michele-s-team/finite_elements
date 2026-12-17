@@ -3,7 +3,7 @@ import importlib
 import ufl as ufl
 
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import parameters.read.solution as rpam
 import runtime_arguments as rarg

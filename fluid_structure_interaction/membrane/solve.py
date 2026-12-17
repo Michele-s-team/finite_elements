@@ -26,7 +26,7 @@ from command import utils as cmd
 import differential_geometry.manifold.gauges.arc_length_gauge as geo_al
 import physics.fluid_mechanics as flu
 import function as fu
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import mesh_quality as msh_qu
 import parameters.read.solution as rpam
@@ -117,7 +117,7 @@ io.full_print(u_b, 'u_b_test', solpath.xdmf_file_path, solpath.h5_file_path, sol
 '''
 # test transfer_2d_to_1d_curve - start 
 import function as fu
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import runtime_arguments as rarg
 import solution_paths as solpath

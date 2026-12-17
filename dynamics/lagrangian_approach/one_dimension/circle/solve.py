@@ -17,7 +17,7 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import input_output as sys_io
+from input_output import utils as sys_io
 import mesh.load as lmsh
 import parameters.read.solution as rpam
 import solution_paths as solpath

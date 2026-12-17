@@ -2,7 +2,7 @@ from fenics import *
 import ufl as ufl
 
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import runtime_arguments as rarg
 import solution_paths as solpath

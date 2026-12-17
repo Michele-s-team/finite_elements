@@ -1,6 +1,6 @@
 import colorama as col
 from fenics import *
-import input_output as io
+from input_output import utils as io
 import importlib
 import mesh.utils as msh
 import sys
@@ -11,7 +11,7 @@ sys.path.append(module_path)
 
 
 import differential_geometry.boundary.geometry as bgeo
-import input_output as sys_io
+from input_output import utils as sys_io
 import switch_problem as swi
 
 fsp = importlib.import_module(swi.fsp)

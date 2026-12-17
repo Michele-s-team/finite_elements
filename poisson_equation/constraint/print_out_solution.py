@@ -2,7 +2,7 @@ from fenics import *
 import importlib
 import ufl as ufl
 
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import solution_paths as solpath
 import switch_problem as swi

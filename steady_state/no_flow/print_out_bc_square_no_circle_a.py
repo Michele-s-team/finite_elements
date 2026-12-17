@@ -5,7 +5,7 @@ import ufl as ufl
 
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import print_out_solution as prout
 import parameters.read.solution as rpam

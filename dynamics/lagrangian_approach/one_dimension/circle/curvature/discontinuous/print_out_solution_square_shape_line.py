@@ -6,7 +6,7 @@ import ufl
 
 import differential_geometry.boundary.geometry as bgeo
 import physics.elasticity as ela
-import input_output as io
+from input_output import utils as io
 import runtime_arguments as rarg
 import solution_paths as solpath
 import switch_problem as swi

@@ -11,7 +11,7 @@ import ufl as ufl
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
 import geometry.utils as geo_u
-import input_output as io
+from input_output import utils as io
 import physics.elasticity as ela
 import mesh_quality as msh_qu
 import mesh.utils as msh

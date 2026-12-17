@@ -2,7 +2,7 @@ import importlib
 
 import files as fi
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import solution_paths as solpath
 import switch_problem as swi
 

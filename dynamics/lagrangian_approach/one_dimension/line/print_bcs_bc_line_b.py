@@ -9,7 +9,7 @@ from command import utils as cmd
 import differential_geometry.boundary.geometry as bgeo
 import files as files
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import mesh.utils as msh
 import parameters.read.solution as rpam
 import runtime_arguments as rarg

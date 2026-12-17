@@ -9,7 +9,7 @@ import differential_geometry.boundary.geometry as bgeo
 import files as files
 import function_spaces as fsp
 import differential_geometry.manifold.geometry as geo
-import input_output as io
+from input_output import utils as io
 import mesh.load as lmsh
 import mesh.utils as msh
 import physics.utils as phys

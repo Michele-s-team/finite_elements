@@ -2,7 +2,7 @@
 read parameters generated from a mesh generation
 '''
 
-import input_output as io
+from input_output import utils as io
 import runtime_arguments_generate_mesh as rarg
 
 parameters_file_path = io.add_trailing_slash(rarg.args.parameter_directory) + 'mesh_parameters.csv'

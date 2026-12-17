@@ -20,7 +20,7 @@ sys.path.append(module_path)
 
 import physics.fluid_mechanics as flu
 import function_spaces as fsp
-import input_output as io
+from input_output import utils as io
 import print_out_solution as pr_sol
 import parameters.read.solution as rpam
 import runtime_arguments as rarg

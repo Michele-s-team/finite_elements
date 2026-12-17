@@ -1,4 +1,4 @@
-import input_output as io
+from input_output import utils as io
 import runtime_arguments as rarg
 
 xdmf_file_path = io.add_trailing_slash(rarg.args.output_directory)
