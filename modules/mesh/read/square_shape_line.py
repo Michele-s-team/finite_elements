@@ -14,15 +14,9 @@ from fenics import *
 import importlib
 import os
 
-import input_output as io
 import mesh.load as lmsh
 import mesh.utils as msh
 import runtime_arguments as rarg
-
-
-# read lmsh.parameters for the mesh ensemble
-
-
 
 
 # read quantities for meshes
@@ -110,8 +104,8 @@ dx_mesh[1] = Measure("dx", domain=lmsh.mesh[1], subdomain_data=lmsh.sf[1])
 
 # 3.1.2.2 boundary measures
 ds_mesh[1] = dict([ \
-    ('ds_l', Measure("ds", domain=lmsh.mesh[1], subdomain_data=mf[1], subdomain_id=lmsh.mesh_lmsh.parameters[1][f"vertex_l_id"])), \
-    ('ds_r', Measure("ds", domain=lmsh.mesh[1], subdomain_data=mf[1], subdomain_id=lmsh.mesh_lmsh.parameters[1][f"vertex_r_id"]))
+    ('ds_l', Measure("ds", domain=lmsh.mesh[1], subdomain_data=mf[1], subdomain_id=lmsh.mesh_parameters[1][f"vertex_l_id"])), \
+    ('ds_r', Measure("ds", domain=lmsh.mesh[1], subdomain_data=mf[1], subdomain_id=lmsh.mesh_parameters[1][f"vertex_r_id"]))
     ])
 
 ds_mesh[1]['ds'] = ds_mesh[1]['ds_l'] + ds_mesh[1]['ds_r']
@@ -124,21 +118,21 @@ ds_sub_mesh = [[None, None], None]
 # 4.1 sub_meshes of mesh 0
 # 4.1.1 bulk measures
 for p in range(len(lmsh.sub_meshes[0])):
-    dx_sub_mesh[0].append(Measure("dx", domain=lmsh.sub_meshes[0][p], subdomain_data=lmsh.sf_sub_meshes[0][p], subdomain_id=lmsh.mesh_lmsh.parameters[0][f"sub_mesh_{p}_id"]))
+    dx_sub_mesh[0].append(Measure("dx", domain=lmsh.sub_meshes[0][p], subdomain_data=lmsh.sf_sub_meshes[0][p], subdomain_id=lmsh.mesh_parameters[0][f"sub_mesh_{p}_id"]))
 
 # 4.1.2 boundary measures
 # 4.1.2.1 boundary measures of sub_mesh 0 of mesh 0
 ds_sub_mesh[0][0] = dict([
-        ('ds', Measure("ds", domain=lmsh.sub_meshes[0][0], subdomain_data=lmsh.mf_sub_meshes[0][0], subdomain_id=lmsh.mesh_lmsh.parameters[0][f"shape_id"]))
+        ('ds', Measure("ds", domain=lmsh.sub_meshes[0][0], subdomain_data=lmsh.mf_sub_meshes[0][0], subdomain_id=lmsh.mesh_parameters[0][f"shape_id"]))
 ])
 
 # 4.1.2.1 boundary measures of sub_mesh 1 of mesh 0
 ds_sub_mesh[0][1] = dict([
-        ('ds_l', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_lmsh.parameters[0]["line_l_id"])),\
-        ('ds_r', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_lmsh.parameters[0]["line_r_id"])),\
-        ('ds_t', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_lmsh.parameters[0]["line_t_id"])),\
-        ('ds_b', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_lmsh.parameters[0]["line_b_id"])),\
-        ('ds_shape', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_lmsh.parameters[0]["shape_id"]))
+        ('ds_l', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_parameters[0]["line_l_id"])),\
+        ('ds_r', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_parameters[0]["line_r_id"])),\
+        ('ds_t', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_parameters[0]["line_t_id"])),\
+        ('ds_b', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_parameters[0]["line_b_id"])),\
+        ('ds_shape', Measure("ds", domain=lmsh.sub_meshes[0][1], subdomain_data=lmsh.mf_sub_meshes[0][1], subdomain_id=lmsh.mesh_parameters[0]["shape_id"]))
 ])
 
 ds_sub_mesh[0][1]['ds_lr'] = ds_sub_mesh[0][1]['ds_l'] + ds_sub_mesh[0][1]['ds_r']
