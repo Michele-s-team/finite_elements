@@ -4,7 +4,7 @@ import numpy as np
 import ufl as ufl
 
 
-import command as cmd
+from command import utils as cmd
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
 import function as fu

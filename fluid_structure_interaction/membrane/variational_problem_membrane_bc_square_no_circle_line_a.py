@@ -3,7 +3,7 @@ import importlib
 import ufl as ufl
 
 
-import command as cmd
+from command import utils as cmd
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
 import differential_geometry.manifold.gauges.arc_length_gauge as geo_al

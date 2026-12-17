@@ -1,7 +1,7 @@
 import importlib
 import ufl as ufl
 
-import command as cmd
+from command import utils as cmd
 import function_spaces as fsp
 import physics.utils as phys
 import differential_geometry.manifold.geometry as geo

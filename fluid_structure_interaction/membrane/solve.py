@@ -22,7 +22,7 @@ import ufl
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-import command as cmd
+from command import utils as cmd
 import differential_geometry.manifold.gauges.arc_length_gauge as geo_al
 import physics.fluid_mechanics as flu
 import function as fu

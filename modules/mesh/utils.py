@@ -1,5 +1,5 @@
 import colorama as col
-import command as cmd
+from command import utils as cmd
 from fenics import *
 import gmsh
 import math
