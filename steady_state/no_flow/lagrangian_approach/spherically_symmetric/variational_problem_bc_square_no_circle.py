@@ -3,7 +3,7 @@ import importlib
 import ufl as ufl
 
 import differential_geometry.boundary.geometry as bgeo
-import function as fu
+from calculus import function as fu
 import function_spaces as fsp
 from input_output import utils as io
 import mesh.load as lmsh

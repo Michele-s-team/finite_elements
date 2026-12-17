@@ -29,7 +29,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 import constants.utils as const
-import function as fu
+from calculus import function as fu
 from input_output import utils as io
 import mesh_quality as msh_qu
 import mesh.utils as msh
@@ -54,7 +54,7 @@ io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, "soluti
 
 '''
 # test transfer_1d_to_1d_curve - start
-import function as fu
+from calculus import function as fu
 import solution_paths as solpath
 
 path_a = '/home/fenics/shared/generate_mesh/2d/square/shape_line/solution_a'

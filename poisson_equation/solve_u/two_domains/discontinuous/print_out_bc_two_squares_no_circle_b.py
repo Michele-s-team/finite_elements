@@ -3,7 +3,7 @@ from fenics import *
 import importlib
 import ufl as ufl
 
-import function as fu
+from calculus import function as fu
 import differential_geometry.boundary.geometry as bgeo
 from input_output import utils as io
 import mesh.utils as msh

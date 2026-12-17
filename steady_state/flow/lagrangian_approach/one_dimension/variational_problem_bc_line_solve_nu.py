@@ -15,7 +15,7 @@ import ufl as ufl
 from command import utils as cmd
 import differential_geometry.boundary.geometry as bgeo
 import differential_geometry.manifold.geometry as geo
-import function as fu
+from calculus import function as fu
 from input_output import utils as io
 import parameters.read.solution as rpam
 import switch_problem as swi

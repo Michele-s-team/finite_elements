@@ -2,7 +2,7 @@ from fenics import *
 
 
 import csv
-import function as fu
+from calculus import function as fu
 import function_spaces as fsp
 import importlib
 from input_output import utils as io

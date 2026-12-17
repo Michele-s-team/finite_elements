@@ -7,7 +7,7 @@ import pandas as pd
 import ufl as ufl
 
 import differential_geometry.manifold.geometry as geo
-import function as fu
+from calculus import function as fu
 import function_spaces as fsp
 from input_output import utils as io
 import print_out_solution as prout

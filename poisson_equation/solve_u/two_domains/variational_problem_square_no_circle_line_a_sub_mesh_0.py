@@ -4,7 +4,7 @@ import numpy as np
 import ufl as ufl
 
 import differential_geometry.boundary.geometry as bgeo
-import function as fu
+from calculus import function as fu
 import runtime_arguments as rarg
 import switch_problem as swi
 

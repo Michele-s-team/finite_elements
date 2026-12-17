@@ -7,7 +7,7 @@ from fenics import *
 import importlib
 import ufl as ufl
 
-import function as fu
+from calculus import function as fu
 import function_spaces as fsp
 import differential_geometry.boundary.geometry as bgeo
 from input_output import utils as io

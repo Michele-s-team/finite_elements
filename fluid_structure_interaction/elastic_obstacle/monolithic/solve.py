@@ -29,7 +29,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 import continuation as cont
-import function as fu
+from calculus import function as fu
 from input_output import utils as io
 import mesh.utils as msh
 import mesh_quality as msh_qu
@@ -234,7 +234,7 @@ fsp.assigner.assign(fsp.psi, [fsp.v_input, fsp.sigma_input, fsp.u_input, fsp.u_d
 '''
 # test deform_function - start
 from calculus import utils as cal 
-import function as fu
+from calculus import function as fu
 import solution_paths as solpath
 
 Q_f = FunctionSpace(rmsh.lmsh.mesh[0], 'DG', 2)

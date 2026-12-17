@@ -30,7 +30,7 @@ vp = ['','']
 
 '''
 # test transfer_1d_to_2d_curve - start
-import function as fu
+from calculus import function as fu
 from input_output import utils as io
 import mesh.load as lmsh
 import runtime_arguments as rarg

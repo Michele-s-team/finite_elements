@@ -11,7 +11,7 @@ import ufl as ufl
 import continuation as cont
 import differential_geometry.manifold.geometry as geo
 import differential_geometry.boundary.geometry as bgeo
-import function as fu
+from calculus import function as fu
 import geometry.utils as geo_u
 import mesh.utils as msh
 import physics.fluid_mechanics as flu

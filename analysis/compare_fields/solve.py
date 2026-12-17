@@ -16,7 +16,7 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 import function_spaces as fsp
-import function as fu
+from calculus import function as fu
 from input_output import utils as io
 import runtime_arguments as rarg
 import switch_problem as swi

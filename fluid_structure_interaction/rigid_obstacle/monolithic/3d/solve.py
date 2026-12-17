@@ -33,7 +33,7 @@ sys.path.append(module_path)
 
 from calculus import utils as cal
 import continuation as cont
-import function as fu
+from calculus import function as fu
 from input_output import utils as io
 import mesh.utils as msh
 import mesh_quality as msh_qu
