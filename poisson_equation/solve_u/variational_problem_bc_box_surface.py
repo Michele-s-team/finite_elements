@@ -68,10 +68,10 @@ fsp.f.interpolate(laplacian_u_expression(element=fsp.Q.ufl_element()))
 
 fsp.hess_u_exact.interpolate(hess_u_exact_expression(element=fsp.T.ufl_element()))
 
-bc_u_le = DirichletBC(fsp.Q, fsp.u_exact, rmsh.sf, rmsh.parameters["boundary_le_id"])
-bc_u_ri = DirichletBC(fsp.Q, fsp.u_exact, rmsh.sf, rmsh.parameters["boundary_ri_id"])
-bc_u_to = DirichletBC(fsp.Q, fsp.u_exact, rmsh.sf, rmsh.parameters["boundary_to_id"])
-bc_u_bo = DirichletBC(fsp.Q, fsp.u_exact, rmsh.sf, rmsh.parameters["boundary_bo_id"])
+bc_u_le = DirichletBC(fsp.Q, fsp.u_exact, rmsh.sf, rmsh.lmsh.parameters["boundary_le_id"])
+bc_u_ri = DirichletBC(fsp.Q, fsp.u_exact, rmsh.sf, rmsh.lmsh.parameters["boundary_ri_id"])
+bc_u_to = DirichletBC(fsp.Q, fsp.u_exact, rmsh.sf, rmsh.lmsh.parameters["boundary_to_id"])
+bc_u_bo = DirichletBC(fsp.Q, fsp.u_exact, rmsh.sf, rmsh.lmsh.parameters["boundary_bo_id"])
 
 bcs = [bc_u_le, bc_u_ri, bc_u_to, bc_u_bo]
 

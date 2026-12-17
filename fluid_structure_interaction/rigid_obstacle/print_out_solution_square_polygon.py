@@ -53,8 +53,8 @@ def print_solution(step):
     msh.sorted_boundary_points(
         lmsh.mesh, 
         rarg.args.input_directory, 
-        [rmsh.parameters['polygon_id']],
-        outfile=os.path.join(solpath.snapshots_csv_path, 'boundary_points_id_' + str(rmsh.parameters['polygon_id']) + f'_n_{step}.csv'),
+        [rmsh.lmsh.parameters['polygon_id']],
+        outfile=os.path.join(solpath.snapshots_csv_path, 'boundary_points_id_' + str(rmsh.lmsh.parameters['polygon_id']) + f'_n_{step}.csv'),
         closed=True)
 
     

@@ -12,13 +12,13 @@ rmsh = importlib.import_module(swi.rmsh)
 class PeriodicBoundary(SubDomain):
     # Identify the "target domain": the left vertex
     def inside(self, x, on_boundary):
-        return near(x[0], rmsh.parameters['x_l']) and on_boundary
+        return near(x[0], rmsh.lmsh.parameters['x_l']) and on_boundary
 
     # Map the other boundaries to the "target domain"
     def map(self, x, y):
-        if near(x[0], rmsh.parameters['x_r']):
+        if near(x[0], rmsh.lmsh.parameters['x_r']):
             # right vertex → left vertex
-            y[0] = rmsh.parameters['x_l']
+            y[0] = rmsh.lmsh.parameters['x_l']
         else:
             # Required: set unmapped points to identity
             y[0] = x[0]

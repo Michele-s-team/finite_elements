@@ -22,7 +22,7 @@ i, j, k, l = ufl.indices(4)
 # check if the boundary conditions (BCs) are satisfied
 print("Check of BCs:")
 print(
-    f"\t\tu_[partial Omega l] - u_[partial Omega r] = {col.Fore.RED}{fsp.u(rmsh.parameters['x_l']) - fsp.u(rmsh.parameters['x_r']):.{sys_io.number_of_decimals}e}{col.Style.RESET_ALL}")
+    f"\t\tu_[partial Omega l] - u_[partial Omega r] = {col.Fore.RED}{fsp.u(rmsh.lmsh.parameters['x_l']) - fsp.u(rmsh.lmsh.parameters['x_r']):.{sys_io.number_of_decimals}e}{col.Style.RESET_ALL}")
 
 
 print("Comparison with exact solution: ")

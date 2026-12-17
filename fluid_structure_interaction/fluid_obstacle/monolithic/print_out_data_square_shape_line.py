@@ -69,7 +69,7 @@ def print_data(step):
         fi.fieldnames_data[8]: \
             f"{geo_u.aspect_ratio(shape_coordinates) - 1:.{rpam.parameters['print_out_digits']}e}",\
         fi.fieldnames_data[9]: \
-            rmsh.parameters['c']
+            rmsh.lmsh.parameters['c']
         }])
 
     fi.csvfile_data.flush()

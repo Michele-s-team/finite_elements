@@ -14,12 +14,12 @@ rmsh = importlib.import_module('mesh.read.square_no_circle')
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
-integral_exact_dx = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], rmsh.parameters["h"]])
+integral_exact_dx = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
 
-integral_exact_ds_l = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.parameters["h"]])
-integral_exact_ds_r = cal.curve_integral_line(tf.function_test_integrals, [rmsh.parameters["L"], 0], [rmsh.parameters["L"], rmsh.parameters["h"]])
-integral_exact_ds_t = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.parameters["h"]], [rmsh.parameters["L"], rmsh.parameters["h"]])
-integral_exact_ds_b = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], 0])
+integral_exact_ds_l = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.lmsh.parameters["h"]])
+integral_exact_ds_r = cal.curve_integral_line(tf.function_test_integrals, [rmsh.lmsh.parameters["L"], 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
+integral_exact_ds_t = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.lmsh.parameters["h"]], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
+integral_exact_ds_b = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], 0])
 
 integral_exact_ds_lr = integral_exact_ds_l + integral_exact_ds_r
 integral_exact_ds_tb = integral_exact_ds_t + integral_exact_ds_b
@@ -51,4 +51,4 @@ test_mesh_integral_errors['\int f dS'] = msh.test_mesh_integral(integral_exact_d
 io.write_parameters_to_csv_file(io.add_trailing_slash(rarg.args.output_directory) + 'test_integral_errors.csv', test_mesh_integral_errors)
 
 print(f'Maximum relative error of mesh integrals = {col.Fore.RED}{io.max_dictionary(test_mesh_integral_errors):.{io.number_of_decimals}e}{col.Fore.RESET}')
-msh.check_mesh_symmetry(lmsh.mesh, [rmsh.parameters["L"] / 2, rmsh.parameters["h"] / 2])
+msh.check_mesh_symmetry(lmsh.mesh, [rmsh.lmsh.parameters["L"] / 2, rmsh.lmsh.parameters["h"] / 2])

@@ -15,15 +15,15 @@ rmsh = importlib.import_module('mesh.read.square')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
-integral_exact_dx = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], rmsh.parameters["h"]]) - \
-                    cal.surface_integral_disk(tf.function_test_integrals, rmsh.parameters["r"], rmsh.parameters["c_r"][:2])
+integral_exact_dx = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]]) - \
+                    cal.surface_integral_disk(tf.function_test_integrals, rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["c_r"][:2])
 
-integral_exact_ds_l = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.parameters["h"]])
-integral_exact_ds_r = cal.curve_integral_line(tf.function_test_integrals, [rmsh.parameters["L"], 0], [rmsh.parameters["L"], rmsh.parameters["h"]])
-integral_exact_ds_t = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.parameters["h"]], [rmsh.parameters["L"], rmsh.parameters["h"]])
-integral_exact_ds_b = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], 0])
+integral_exact_ds_l = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.lmsh.parameters["h"]])
+integral_exact_ds_r = cal.curve_integral_line(tf.function_test_integrals, [rmsh.lmsh.parameters["L"], 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
+integral_exact_ds_t = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.lmsh.parameters["h"]], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
+integral_exact_ds_b = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], 0])
 
-integral_exact_ds_circle = cal.curve_integral_circle(tf.function_test_integrals, rmsh.parameters["r"], rmsh.parameters["c_r"][:2])
+integral_exact_ds_circle = cal.curve_integral_circle(tf.function_test_integrals, rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["c_r"][:2])
 
 integral_exact_ds_lr = integral_exact_ds_l + integral_exact_ds_r
 integral_exact_ds_tb = integral_exact_ds_t + integral_exact_ds_b

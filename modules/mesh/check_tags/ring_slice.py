@@ -12,10 +12,10 @@ rmsh = importlib.import_module('mesh.read.ring_slice')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
-integral_exact_dx = cal.surface_integral_ring_slice(tf.function_test_integrals, rmsh.parameters["r"], rmsh.parameters["R"], 0, rmsh.theta, rmsh.parameters["c_r"])
+integral_exact_dx = cal.surface_integral_ring_slice(tf.function_test_integrals, rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["R"], 0, rmsh.theta, rmsh.lmsh.parameters["c_r"])
 
-integral_exact_ds_arc_r = cal.curve_integral_circle_arc(tf.function_test_integrals, rmsh.parameters["r"], 0, rmsh.theta, rmsh.parameters["c_r"][:2])
-integral_exact_ds_arc_R = cal.curve_integral_circle_arc(tf.function_test_integrals, rmsh.parameters["R"], 0, rmsh.theta, rmsh.parameters["c_R"][:2])
+integral_exact_ds_arc_r = cal.curve_integral_circle_arc(tf.function_test_integrals, rmsh.lmsh.parameters["r"], 0, rmsh.theta, rmsh.lmsh.parameters["c_r"][:2])
+integral_exact_ds_arc_R = cal.curve_integral_circle_arc(tf.function_test_integrals, rmsh.lmsh.parameters["R"], 0, rmsh.theta, rmsh.lmsh.parameters["c_R"][:2])
 
 integral_exact_ds_line_t = cal.curve_integral_line(tf.function_test_integrals, rmsh.r_lt, rmsh.r_rt)
 integral_exact_ds_line_b = cal.curve_integral_line(tf.function_test_integrals, rmsh.r_lb, rmsh.r_rb)

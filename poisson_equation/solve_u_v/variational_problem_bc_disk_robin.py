@@ -33,7 +33,7 @@ class u_exact_expression( UserExpression ):
         values[0] = 1 + x[0] ** 2 + 2 * x[1] ** 2
 
         # test case 2
-        # values[0] = np.cos(2 * np.pi * (x[0] - x[1]) / rmsh.parameters['r']) * np.sin(2 * np.pi * (x[0] + x[1]) / rmsh.parameters['r'])
+        # values[0] = np.cos(2 * np.pi * (x[0] - x[1]) / rmsh.lmsh.parameters['r']) * np.sin(2 * np.pi * (x[0] + x[1]) / rmsh.lmsh.parameters['r'])
 
     def value_shape(self):
         return (1,)
@@ -47,8 +47,8 @@ class v_exact_expression( UserExpression ):
         values[1] = 4.0 * x[1]
 
         # test case 2
-        # values[0] = (2 * np.pi * np.cos(4 * np.pi * x[0] / rmsh.parameters['r'])) / rmsh.parameters['r']
-        # values[1] = (2 * np.pi * np.cos(4 * np.pi * x[1] / rmsh.parameters['r'])) / rmsh.parameters['r']
+        # values[0] = (2 * np.pi * np.cos(4 * np.pi * x[0] / rmsh.lmsh.parameters['r'])) / rmsh.lmsh.parameters['r']
+        # values[1] = (2 * np.pi * np.cos(4 * np.pi * x[1] / rmsh.lmsh.parameters['r'])) / rmsh.lmsh.parameters['r']
 
 
     def value_shape(self):
@@ -62,7 +62,7 @@ class laplacian_u_exact_expression( UserExpression ):
         values[0] = 6.0
 
         # test case 2
-        # values[0] = -(16 * np.pi**2 * np.cos(2 * np.pi * (x[0] - x[1]) / rmsh.parameters['r']) * np.sin(2 * np.pi * (x[0] + x[1]) / rmsh.parameters['r'])) / rmsh.parameters['r']**2
+        # values[0] = -(16 * np.pi**2 * np.cos(2 * np.pi * (x[0] - x[1]) / rmsh.lmsh.parameters['r']) * np.sin(2 * np.pi * (x[0] + x[1]) / rmsh.lmsh.parameters['r'])) / rmsh.lmsh.parameters['r']**2
 
 
 

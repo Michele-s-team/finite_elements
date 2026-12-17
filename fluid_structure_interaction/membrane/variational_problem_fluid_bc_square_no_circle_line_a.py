@@ -27,7 +27,7 @@ class v_fl_bar_b_Expression(UserExpression):
     def eval(self, values, x):
 
         values[0] = 0
-        values[1] = rpam.parameters['v_fl_bar_b_const'] * 4.0 * 1.5 * x[0]/2 * (rmsh.parameters['L'] - x[0]/2) / (rmsh.parameters['L']**2)
+        values[1] = rpam.parameters['v_fl_bar_b_const'] * 4.0 * 1.5 * x[0]/2 * (rmsh.lmsh.parameters['L'] - x[0]/2) / (rmsh.lmsh.parameters['L']**2)
 
     def value_shape(self):
         return (2,)
@@ -37,21 +37,21 @@ fsp.v_fl_bar_b.interpolate(v_fl_bar_b_Expression(element=fsp.Q_v_fl_bar.ufl_elem
 
 # BCs
 # 1) for step 1
-bc_v_fl_bar_b = DirichletBC(fsp.Q_v_fl_bar, fsp.v_fl_bar_b, rmsh.mf[0], rmsh.parameters["line_b_id"])
-bc_v_fl_bar_l = DirichletBC(fsp.Q_v_fl_bar, Constant((0, 0)), rmsh.mf[0], rmsh.parameters["line_l_id"])
-bc_v_fl_bar_0_r = DirichletBC(fsp.Q_v_fl_bar.sub(0), Constant(0), rmsh.mf[0], rmsh.parameters["line_r_id"])
-bc_v_fl_bar_t = DirichletBC(fsp.Q_v_fl_bar, fsp.u_dot_n_1, rmsh.mf[0], rmsh.parameters["mesh_1_id"])
+bc_v_fl_bar_b = DirichletBC(fsp.Q_v_fl_bar, fsp.v_fl_bar_b, rmsh.mf[0], rmsh.lmsh.parameters["line_b_id"])
+bc_v_fl_bar_l = DirichletBC(fsp.Q_v_fl_bar, Constant((0, 0)), rmsh.mf[0], rmsh.lmsh.parameters["line_l_id"])
+bc_v_fl_bar_0_r = DirichletBC(fsp.Q_v_fl_bar.sub(0), Constant(0), rmsh.mf[0], rmsh.lmsh.parameters["line_r_id"])
+bc_v_fl_bar_t = DirichletBC(fsp.Q_v_fl_bar, fsp.u_dot_n_1, rmsh.mf[0], rmsh.lmsh.parameters["mesh_1_id"])
 
 bc_v_fl_bar = [bc_v_fl_bar_b, bc_v_fl_bar_l, bc_v_fl_bar_0_r, bc_v_fl_bar_t]
 
 
 # 2) for step 2
 '''
-BC that pins phi_fl to vertex tagged with rmsh.parameters["vertex_lb_id"]
+BC that pins phi_fl to vertex tagged with rmsh.lmsh.parameters["vertex_lb_id"]
 this BC sets phi_fl(vertex_lb) = 0 and it removes the degeneracy in the variational problem 
 '''
 # coordinates of the bottom-left point of the mesh
-x_lb = (rmsh.lmsh.mesh[0].coordinates()[rmsh.vf[0].array() ==  rmsh.parameters["vertex_lb_id"]])[0]
+x_lb = (rmsh.lmsh.mesh[0].coordinates()[rmsh.vf[0].array() ==  rmsh.lmsh.parameters["vertex_lb_id"]])[0]
 vertex_lb = CompiledSubDomain("near(x[0], x_lb_0) && near(x[1], x_lb_1)", x_lb_0=x_lb[0], x_lb_1=x_lb[1])
 bc_phi_fl_vertex_lb = DirichletBC(fsp.Q_phi_fl, phi_lb.value, vertex_lb, method="pointwise")
 

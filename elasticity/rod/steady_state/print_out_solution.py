@@ -25,4 +25,4 @@ with XDMFFile(rarg.args.output_directory + "/deformed_mesh.xdmf") as xdmf:
     xdmf.write(deformed_mesh)
 
 io.write_parameters_to_csv_file(io.add_trailing_slash(rarg.args.output_directory) + "metadata.csv", \
-                                io.merge_dictionaries(rmsh.parameters, rpam.parameters))
+                                io.merge_dictionaries(rmsh.lmsh.parameters, rpam.parameters))

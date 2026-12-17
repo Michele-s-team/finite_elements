@@ -58,7 +58,7 @@ fieldnames = ['t', 'y_s:0', 'y_s:1', 'dy_ds:0', 'dy_ds:1']
 writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
 writer.writeheader()
 
-N = len(rmsh.parameters['shape_coordinates'])
+N = len(rmsh.lmsh.parameters['shape_coordinates'])
 M = N+1
 
 for ii in range(M):

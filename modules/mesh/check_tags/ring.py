@@ -15,10 +15,10 @@ print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
 
-integral_exact_dx = cal.surface_integral_ring(tf.function_test_integrals, rmsh.parameters["r"], rmsh.parameters["R"], rmsh.parameters["c_r"])
+integral_exact_dx = cal.surface_integral_ring(tf.function_test_integrals, rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["R"], rmsh.lmsh.parameters["c_r"])
 
-integral_exact_ds_r = cal.curve_integral_circle(tf.function_test_integrals, rmsh.parameters["r"], rmsh.parameters["c_r"][:2])
-integral_exact_ds_R = cal.curve_integral_circle(tf.function_test_integrals, rmsh.parameters["R"], rmsh.parameters["c_R"][:2])
+integral_exact_ds_r = cal.curve_integral_circle(tf.function_test_integrals, rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["c_r"][:2])
+integral_exact_ds_R = cal.curve_integral_circle(tf.function_test_integrals, rmsh.lmsh.parameters["R"], rmsh.lmsh.parameters["c_R"][:2])
 
 integral_exact_ds = integral_exact_ds_r + integral_exact_ds_R
 

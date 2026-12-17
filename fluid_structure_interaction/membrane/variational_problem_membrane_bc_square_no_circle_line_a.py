@@ -39,13 +39,13 @@ fsp.v_bar_r.interpolate( v_bar_r_Expression( element=fsp.Q_v_bar.ufl_element() )
 
 
 # BCs
-bc_v_bar_r = DirichletBC(fsp.Q_mem.sub(0), fsp.v_bar_r, rmsh.mf[1], rmsh.parameters['vertex_r_id'])
-bc_w_bar_l = DirichletBC(fsp.Q_mem.sub(1), Constant(0), rmsh.mf[1], rmsh.parameters['vertex_l_id'])
+bc_v_bar_r = DirichletBC(fsp.Q_mem.sub(0), fsp.v_bar_r, rmsh.mf[1], rmsh.lmsh.parameters['vertex_r_id'])
+bc_w_bar_l = DirichletBC(fsp.Q_mem.sub(1), Constant(0), rmsh.mf[1], rmsh.lmsh.parameters['vertex_l_id'])
 
-bc_phi_l = DirichletBC(fsp.Q_mem.sub(2), Constant(0), rmsh.mf[1], rmsh.parameters['vertex_l_id'])
+bc_phi_l = DirichletBC(fsp.Q_mem.sub(2), Constant(0), rmsh.mf[1], rmsh.lmsh.parameters['vertex_l_id'])
 
-bc_U_n_12_l = DirichletBC(fsp.Q_mem.sub(5), Constant((0,0)), rmsh.mf[1], rmsh.parameters['vertex_l_id'])
-bc_U_n_12_0_r = DirichletBC(fsp.Q_mem.sub(5).sub(0), Constant(0), rmsh.mf[1], rmsh.parameters['vertex_r_id'])
+bc_U_n_12_l = DirichletBC(fsp.Q_mem.sub(5), Constant((0,0)), rmsh.mf[1], rmsh.lmsh.parameters['vertex_l_id'])
+bc_U_n_12_0_r = DirichletBC(fsp.Q_mem.sub(5).sub(0), Constant(0), rmsh.mf[1], rmsh.lmsh.parameters['vertex_r_id'])
 
 
 bcs_mem = [bc_v_bar_r, bc_w_bar_l, bc_phi_l, bc_U_n_12_l, bc_U_n_12_0_r]

@@ -36,9 +36,9 @@ class rho_el_expression(UserExpression):
 # {y_s}_notes (parameteric curve of the ellipse)
 class ys_ellipse_expression(UserExpression):
     def eval(self, values, x):
-        s = 1 / (2 * np.pi) * atan_quad([rmsh.parameters["b"] * (x[0] - rmsh.parameters["c"][0]), rmsh.parameters["a"] * (x[1] - rmsh.parameters["c"][1])])
+        s = 1 / (2 * np.pi) * atan_quad([rmsh.lmsh.parameters["b"] * (x[0] - rmsh.lmsh.parameters["c"][0]), rmsh.lmsh.parameters["a"] * (x[1] - rmsh.lmsh.parameters["c"][1])])
 
-        t = cal.ellipse(rmsh.parameters["a"], rmsh.parameters["b"], rmsh.parameters["c"][:2], s)[0]
+        t = cal.ellipse(rmsh.lmsh.parameters["a"], rmsh.lmsh.parameters["b"], rmsh.lmsh.parameters["c"][:2], s)[0]
 
         values[0] = t[0]
         values[1] = t[1]
@@ -50,9 +50,9 @@ class ys_ellipse_expression(UserExpression):
 # {d y_s / ds}_notes
 class dyds_ellipse_expression(UserExpression):
     def eval(self, values, x):
-        s = 1 / (2 * np.pi) * atan_quad([rmsh.parameters["b"] * (x[0] - rmsh.parameters["c"][0]), rmsh.parameters["a"] * (x[1] - rmsh.parameters["c"][1])])
+        s = 1 / (2 * np.pi) * atan_quad([rmsh.lmsh.parameters["b"] * (x[0] - rmsh.lmsh.parameters["c"][0]), rmsh.lmsh.parameters["a"] * (x[1] - rmsh.lmsh.parameters["c"][1])])
 
-        t = cal.ellipse(rmsh.parameters["a"], rmsh.parameters["b"], rmsh.parameters["c"][:2], s)[1]
+        t = cal.ellipse(rmsh.lmsh.parameters["a"], rmsh.lmsh.parameters["b"], rmsh.lmsh.parameters["c"][:2], s)[1]
 
         values[0] = t[0]
         values[1] = t[1]

@@ -23,7 +23,7 @@ i, j, k, l = ufl.indices(4)
 print("Check of BCs:")
 print(
     f"\t\t<<(u - phi)^2>>_[partial Omega l] = {col.Fore.RED}{msh.difference_wrt_measure(fsp.u, fsp.u_exact, rmsh.ds_l):.{sys_io.number_of_decimals}e}{col.Style.RESET_ALL}")
-print(f'\t\t|u(x_l) - u(x_r)| = {col.Fore.RED}{abs(fsp.u(rmsh.parameters["x_l"]) - fsp.u(rmsh.parameters["x_r"])):.{sys_io.number_of_decimals}e}{col.Style.RESET_ALL}')
+print(f'\t\t|u(x_l) - u(x_r)| = {col.Fore.RED}{abs(fsp.u(rmsh.lmsh.parameters["x_l"]) - fsp.u(rmsh.lmsh.parameters["x_r"])):.{sys_io.number_of_decimals}e}{col.Style.RESET_ALL}')
 
 
 print("Comparison with exact solution: ")

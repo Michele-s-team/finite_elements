@@ -38,29 +38,29 @@ integral_exact[1] = dict([ \
     ])
 
 # exact surface integrals
-integral_exact[0]['dx'] = cal.surface_integral_ellipse(tf.function_test_integrals, rmsh.parameters['a'], rmsh.parameters['b'], rmsh.parameters['c'], 0) \
-                          - cal.surface_integral_disk(tf.function_test_integrals, rmsh.parameters['r'], rmsh.parameters['c'])
-integral_exact[1]['dx'] = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.parameters['L'], rmsh.parameters['h']]) \
-                          - cal.surface_integral_ellipse(tf.function_test_integrals, rmsh.parameters['a'], rmsh.parameters['b'], rmsh.parameters['c'], 0)
+integral_exact[0]['dx'] = cal.surface_integral_ellipse(tf.function_test_integrals, rmsh.lmsh.parameters['a'], rmsh.lmsh.parameters['b'], rmsh.lmsh.parameters['c'], 0) \
+                          - cal.surface_integral_disk(tf.function_test_integrals, rmsh.lmsh.parameters['r'], rmsh.lmsh.parameters['c'])
+integral_exact[1]['dx'] = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters['L'], rmsh.lmsh.parameters['h']]) \
+                          - cal.surface_integral_ellipse(tf.function_test_integrals, rmsh.lmsh.parameters['a'], rmsh.lmsh.parameters['b'], rmsh.lmsh.parameters['c'], 0)
 # exact line integrals
 # form mesh #0
-integral_exact[0]['ds_circle'] = cal.curve_integral_circle(tf.function_test_integrals, rmsh.parameters['r'], rmsh.parameters['c'][:2])
-integral_exact[0]['ds_ellipse'] = cal.curve_integral_ellipse(tf.function_test_integrals, rmsh.parameters['a'], rmsh.parameters['b'], rmsh.parameters['c'][:2])
+integral_exact[0]['ds_circle'] = cal.curve_integral_circle(tf.function_test_integrals, rmsh.lmsh.parameters['r'], rmsh.lmsh.parameters['c'][:2])
+integral_exact[0]['ds_ellipse'] = cal.curve_integral_ellipse(tf.function_test_integrals, rmsh.lmsh.parameters['a'], rmsh.lmsh.parameters['b'], rmsh.lmsh.parameters['c'][:2])
 
 integral_exact[0]['dS_I'] = cal.curve_integral_dS(rmsh.lmsh.mesh, tf.function_test_integrals, rmsh.sf, rmsh.lmsh.parameters[f"sub_mesh_{0}_id"])
 
 
 # for mesh #1
-integral_exact[1]['ds_l'] = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.parameters["h"]])
-integral_exact[1]['ds_r'] = cal.curve_integral_line(tf.function_test_integrals, [rmsh.parameters['L'], 0], [rmsh.parameters['L'], rmsh.parameters["h"]])
-integral_exact[1]['ds_t'] = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.parameters['h']], [rmsh.parameters['L'], rmsh.parameters["h"]])
-integral_exact[1]['ds_b'] = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.parameters['L'], 0])
+integral_exact[1]['ds_l'] = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.lmsh.parameters["h"]])
+integral_exact[1]['ds_r'] = cal.curve_integral_line(tf.function_test_integrals, [rmsh.lmsh.parameters['L'], 0], [rmsh.lmsh.parameters['L'], rmsh.lmsh.parameters["h"]])
+integral_exact[1]['ds_t'] = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.lmsh.parameters['h']], [rmsh.lmsh.parameters['L'], rmsh.lmsh.parameters["h"]])
+integral_exact[1]['ds_b'] = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters['L'], 0])
 
 integral_exact[1]['ds_lr'] = integral_exact[1]['ds_l'] + integral_exact[1]['ds_r']
 integral_exact[1]['ds_tb'] = integral_exact[1]['ds_t'] + integral_exact[1]['ds_b']
 
 integral_exact[1]['ds_lrtb'] = integral_exact[1]['ds_lr'] + integral_exact[1]['ds_tb']
-integral_exact[1]['ds_ellipse'] = cal.curve_integral_ellipse(tf.function_test_integrals, rmsh.parameters['a'], rmsh.parameters['b'], rmsh.parameters['c'][:2])
+integral_exact[1]['ds_ellipse'] = cal.curve_integral_ellipse(tf.function_test_integrals, rmsh.lmsh.parameters['a'], rmsh.lmsh.parameters['b'], rmsh.lmsh.parameters['c'][:2])
 
 integral_exact[1]['ds'] = integral_exact[1]['ds_lrtb'] + integral_exact[1]['ds_ellipse']
 

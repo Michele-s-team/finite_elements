@@ -49,8 +49,8 @@ fsp.v_exact.interpolate( v_exact_expression( element=fsp.Q_v.ufl_element() ) )
 fsp.f.interpolate( f_expression( element=fsp.Q_u.ufl_element() ) )
 
 
-bc_v_l = DirichletBC( fsp.Q.sub( 1 ), fsp.v_exact, rmsh.vf, rmsh.parameters['vertex_l_id'] )
-bc_v_r = DirichletBC( fsp.Q.sub( 1 ), fsp.v_exact, rmsh.vf, rmsh.parameters['vertex_r_id'] )
+bc_v_l = DirichletBC( fsp.Q.sub( 1 ), fsp.v_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'] )
+bc_v_r = DirichletBC( fsp.Q.sub( 1 ), fsp.v_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'] )
 
 bcs = [bc_v_l, bc_v_r]
 

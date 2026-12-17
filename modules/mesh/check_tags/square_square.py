@@ -21,26 +21,26 @@ integral_exact = [''] * len(lmsh.sub_meshes)
 integral_exact[0] = dict([])
 integral_exact[1] = dict([])
 
-integral_exact[0]['dx'] = cal.surface_integral_rectangle(tf.function_test_integrals, rmsh.parameters["p"][:2], np.add(rmsh.parameters["p"][:2], [rmsh.parameters["L_in"], rmsh.parameters["h_in"]]))
-integral_exact[1]['dx'] = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], rmsh.parameters["h"]]) - integral_exact[0]['dx']
+integral_exact[0]['dx'] = cal.surface_integral_rectangle(tf.function_test_integrals, rmsh.lmsh.parameters["p"][:2], np.add(rmsh.lmsh.parameters["p"][:2], [rmsh.lmsh.parameters["L_in"], rmsh.lmsh.parameters["h_in"]]))
+integral_exact[1]['dx'] = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]]) - integral_exact[0]['dx']
 
 integral_exact_dS = [cal.curve_integral_dS(rmsh.lmsh.sub_meshes[i], tf.function_test_integrals) for i in range(len(lmsh.sub_meshes))]
 
 
-integral_exact[0]['l'] = cal.curve_integral_line(tf.function_test_integrals, rmsh.parameters["p"][:2], np.add(rmsh.parameters["p"][:2], [0, rmsh.parameters["h_in"]]))
-integral_exact[1]['out_l'] = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.parameters["h"]])
+integral_exact[0]['l'] = cal.curve_integral_line(tf.function_test_integrals, rmsh.lmsh.parameters["p"][:2], np.add(rmsh.lmsh.parameters["p"][:2], [0, rmsh.lmsh.parameters["h_in"]]))
+integral_exact[1]['out_l'] = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.lmsh.parameters["h"]])
 integral_exact[1]['in_l'] = integral_exact[0]['l']
 
-integral_exact[0]['r'] = cal.curve_integral_line(tf.function_test_integrals, np.add(rmsh.parameters["p"][:2], [rmsh.parameters["L_in"], 0]), np.add(rmsh.parameters["p"][:2], [rmsh.parameters["L_in"], rmsh.parameters["h_in"]]))
-integral_exact[1]['out_r'] = cal.curve_integral_line(tf.function_test_integrals, [rmsh.parameters["L"], 0], [rmsh.parameters["L"], rmsh.parameters["h"]])
+integral_exact[0]['r'] = cal.curve_integral_line(tf.function_test_integrals, np.add(rmsh.lmsh.parameters["p"][:2], [rmsh.lmsh.parameters["L_in"], 0]), np.add(rmsh.lmsh.parameters["p"][:2], [rmsh.lmsh.parameters["L_in"], rmsh.lmsh.parameters["h_in"]]))
+integral_exact[1]['out_r'] = cal.curve_integral_line(tf.function_test_integrals, [rmsh.lmsh.parameters["L"], 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
 integral_exact[1]['in_r'] = integral_exact[0]['r']
 
-integral_exact[0]['t'] = cal.curve_integral_line(tf.function_test_integrals, np.add(rmsh.parameters["p"][:2], [0, rmsh.parameters["h_in"]]), np.add(rmsh.parameters["p"][:2], [rmsh.parameters["L_in"], rmsh.parameters["h_in"]]))
-integral_exact[1]['out_t'] = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.parameters["h"]], [rmsh.parameters["L"], rmsh.parameters["h"]])
+integral_exact[0]['t'] = cal.curve_integral_line(tf.function_test_integrals, np.add(rmsh.lmsh.parameters["p"][:2], [0, rmsh.lmsh.parameters["h_in"]]), np.add(rmsh.lmsh.parameters["p"][:2], [rmsh.lmsh.parameters["L_in"], rmsh.lmsh.parameters["h_in"]]))
+integral_exact[1]['out_t'] = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.lmsh.parameters["h"]], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
 integral_exact[1]['in_t'] = integral_exact[0]['t']
 
-integral_exact[0]['b'] = cal.curve_integral_line(tf.function_test_integrals, rmsh.parameters["p"][:2], np.add(rmsh.parameters["p"][:2], [rmsh.parameters["L_in"], 0]))
-integral_exact[1]['out_b'] = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], 0])
+integral_exact[0]['b'] = cal.curve_integral_line(tf.function_test_integrals, rmsh.lmsh.parameters["p"][:2], np.add(rmsh.lmsh.parameters["p"][:2], [rmsh.lmsh.parameters["L_in"], 0]))
+integral_exact[1]['out_b'] = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], 0])
 integral_exact[1]['in_b'] = integral_exact[0]['b']
 
 integral_exact[0]['lr'] = integral_exact[0]['l'] + integral_exact[0]['r']
