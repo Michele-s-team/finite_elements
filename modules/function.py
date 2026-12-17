@@ -9,8 +9,7 @@ import numpy as np
 import math
 import os
 import ufl
-
-
+import mesh.utils as msh
 
 import input_output as io
 
@@ -290,7 +289,9 @@ Input values:
     - 'f_sub_mesh': the function defined on the sub mesh (it needs to have the same shape as 'f_mesh')
     - 'h': the height of the rectangle mesh 
 '''
-def transfer_mesh_to_sub_mesh(f_mesh, f_sub_mesh, h):
+def transfer_mesh_to_sub_mesh(f_mesh, f_sub_mesh, mesh_parameters_path):
+    mesh_parameters = io.read_parameters_from_csv_file(os.path.join(mesh_parameters_path, 'mesh_metadata.csv'))
+
     # Get DOF coordinates
     sub_mesh_dim = f_sub_mesh.function_space().mesh().geometry().dim()
     dof_coords_sub_mesh = f_sub_mesh.function_space().tabulate_dof_coordinates().reshape((-1, sub_mesh_dim))
@@ -316,10 +317,10 @@ def transfer_mesh_to_sub_mesh(f_mesh, f_sub_mesh, h):
     # Evaluate at each unique coordinate
     for i in range(num_unique_points):
         coord = dof_coords_sub_mesh[i * value_size]  # Take first occurrence of each unique point
-        A = rmsh.parameters['A']
-        n = rmsh.parameters['n']
+        A = mesh_parameters['A']
+        n = mesh_parameters['n']
         x = coord[0]
-        y = rmsh.parameters['h']+A*np.cos(n*np.pi*coord[0])
+        y = mesh_parameters['h']+A*np.cos(n*np.pi*coord[0])
 
         f_mesh.set_allow_extrapolation(True)
         val = f_mesh([x, y])
