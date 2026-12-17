@@ -16,22 +16,22 @@ vf = msh.read_mesh_components(lmsh.mesh, 0, rarg.args.input_directory + "/vertex
 # radius of the smallest cell in the mesh
 r_mesh = lmsh.mesh.hmin()
 
-parameters = io.read_parameters_from_csv_file(rarg.args.input_directory + "/mesh_metadata.csv")
+
 
 
 
 # define measures
 # define surface measure
-dx = Measure("dx", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=parameters['surface_id'])
+dx = Measure("dx", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=lmsh.parameters['surface_id'])
 # define line measure
-ds = Measure("ds", domain=lmsh.mesh, subdomain_data=mf, subdomain_id=parameters['circle_id'])
+ds = Measure("ds", domain=lmsh.mesh, subdomain_data=mf, subdomain_id=lmsh.parameters['circle_id'])
 # define internal facet measure
 dS = Measure("dS", domain=lmsh.mesh)
 
 # define vertex measure
 dP = []
-for i in range(parameters['N']):
-    dP.append(Measure("dP", domain=lmsh.mesh, subdomain_data=vf, subdomain_id=parameters['vertex_0_id'] + i))
+for i in range(lmsh.parameters['N']):
+    dP.append(Measure("dP", domain=lmsh.mesh, subdomain_data=vf, subdomain_id=lmsh.parameters['vertex_0_id'] + i))
 
 
 check_mesh_module = importlib.import_module('mesh.check_tags.disk_vertices')

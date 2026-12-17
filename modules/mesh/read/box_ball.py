@@ -22,7 +22,6 @@ cf = msh.read_mesh_components(lmsh.mesh, lmsh.mesh.topology().dim(), (rarg.args.
 # read the triangles
 sf = msh.read_mesh_components(lmsh.mesh, lmsh.mesh.topology().dim() - 1, (rarg.args.input_directory) + "/triangle_mesh.xdmf")
 
-parameters = io.read_parameters_from_csv_file(rarg.args.input_directory + "/mesh_metadata.csv")
 
 
 #radius of the smallest cell in the mesh
@@ -56,14 +55,14 @@ print(f'Module {__file__} called {check_mesh_module.__file__}', flush=True)
 # Define boundaries
 boundary = 'on_boundary'
 boundary_le = f'near(x[0], 0)'
-boundary_ri = f'near(x[0], {parameters["L"][0]})'
-boundary_to = f'near(x[1], {parameters["L"][1]})'
+boundary_ri = f'near(x[0], {lmsh.parameters["L"][0]})'
+boundary_to = f'near(x[1], {lmsh.parameters["L"][1]})'
 boundary_bo = f'near(x[1], 0)'
-boundary_fr = f'near(x[2], {parameters["L"][2]})'
+boundary_fr = f'near(x[2], {lmsh.parameters["L"][2]})'
 boundary_ba = f'near(x[2], 0)'
 
-boundary_leri = f'near(x[0], 0) || near(x[0], {parameters["L"][0]})'
-boundary_tobo = f'near(x[1], 0) || near(x[1], {parameters["L"][1]})'
-boundary_frba = f'near(x[2], 0) || near(x[2], {parameters["L"][2]})'
+boundary_leri = f'near(x[0], 0) || near(x[0], {lmsh.parameters["L"][0]})'
+boundary_tobo = f'near(x[1], 0) || near(x[1], {lmsh.parameters["L"][1]})'
+boundary_frba = f'near(x[2], 0) || near(x[2], {lmsh.parameters["L"][2]})'
 
-boundary_sphere = f'on_boundary && sqrt(pow(x[0] - {parameters["c_r"][0]}, 2) + pow(x[1] - {parameters["c_r"][1]}, 2) + pow(x[2] - {parameters["c_r"][2]}, 2)) < {(parameters["r"] + calc.min_dist_c_r_parallelepiped(parameters["L"], parameters["c_r"])) / 2}'
+boundary_sphere = f'on_boundary && sqrt(pow(x[0] - {lmsh.parameters["c_r"][0]}, 2) + pow(x[1] - {lmsh.parameters["c_r"][1]}, 2) + pow(x[2] - {lmsh.parameters["c_r"][2]}, 2)) < {(lmsh.parameters["r"] + calc.min_dist_c_r_parallelepiped(lmsh.parameters["L"], lmsh.parameters["c_r"])) / 2}'

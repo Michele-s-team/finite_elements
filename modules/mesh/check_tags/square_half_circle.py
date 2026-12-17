@@ -17,21 +17,21 @@ rmsh = importlib.import_module('mesh.read.square_half_circle')
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
-integral_exact_dx = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], rmsh.parameters["h"]]) - \
-    cal.surface_integral_disk_slice(tf.function_test_integrals, rmsh.parameters['r'], np.pi, 2*np.pi, [rmsh.parameters['c_r_x'], rmsh.parameters['h']])
+integral_exact_dx = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]]) - \
+    cal.surface_integral_disk_slice(tf.function_test_integrals, rmsh.lmsh.parameters['r'], np.pi, 2*np.pi, [rmsh.lmsh.parameters['c_r_x'], rmsh.lmsh.parameters['h']])
 
-integral_exact_ds_l = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.parameters["h"]])
-integral_exact_ds_r = cal.curve_integral_line(tf.function_test_integrals, [rmsh.parameters['L'], 0], [rmsh.parameters['L'], rmsh.parameters['h']]) 
+integral_exact_ds_l = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.lmsh.parameters["h"]])
+integral_exact_ds_r = cal.curve_integral_line(tf.function_test_integrals, [rmsh.lmsh.parameters['L'], 0], [rmsh.lmsh.parameters['L'], rmsh.lmsh.parameters['h']]) 
 
 
-integral_exact_ds_tl = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.parameters['h']], [rmsh.parameters['c_r_x'] - rmsh.parameters['r'], rmsh.parameters['h']]) 
-integral_exact_ds_tr = cal.curve_integral_line(tf.function_test_integrals,  [rmsh.parameters['c_r_x'] + rmsh.parameters['r'], rmsh.parameters['h']], [rmsh.parameters['L'], rmsh.parameters['h']]) 
-integral_exact_ds_half_circle = cal.curve_integral_circle_arc(tf.function_test_integrals, rmsh.parameters['r'], np.pi, 2*np.pi, [rmsh.parameters['c_r_x'], rmsh.parameters['h']]) \
+integral_exact_ds_tl = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.lmsh.parameters['h']], [rmsh.lmsh.parameters['c_r_x'] - rmsh.lmsh.parameters['r'], rmsh.lmsh.parameters['h']]) 
+integral_exact_ds_tr = cal.curve_integral_line(tf.function_test_integrals,  [rmsh.lmsh.parameters['c_r_x'] + rmsh.lmsh.parameters['r'], rmsh.lmsh.parameters['h']], [rmsh.lmsh.parameters['L'], rmsh.lmsh.parameters['h']]) 
+integral_exact_ds_half_circle = cal.curve_integral_circle_arc(tf.function_test_integrals, rmsh.lmsh.parameters['r'], np.pi, 2*np.pi, [rmsh.lmsh.parameters['c_r_x'], rmsh.lmsh.parameters['h']]) \
 
 integral_exact_ds_tl_tr = integral_exact_ds_tl + integral_exact_ds_tr
 integral_exact_ds_t = integral_exact_ds_tl_tr + integral_exact_ds_half_circle
 
-integral_exact_ds_b = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], 0])
+integral_exact_ds_b = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], 0])
     
     
 integral_exact_ds_lr = integral_exact_ds_l + integral_exact_ds_r

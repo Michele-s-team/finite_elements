@@ -14,16 +14,16 @@ print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
 
-integral_exact_dx = cal.volume_integral_box_minus_ball(tf.function_test_integrals, rmsh.parameters["L"], rmsh.parameters["r"], rmsh.parameters["c_r"])
+integral_exact_dx = cal.volume_integral_box_minus_ball(tf.function_test_integrals, rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["c_r"])
 
-integral_exact_ds_le = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([0, r[0], r[1]]), [0, 0], [rmsh.parameters["L"][1], rmsh.parameters["L"][2]])
-integral_exact_ds_ri = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([rmsh.parameters["L"][0], r[0], r[1]]), [0, 0], [rmsh.parameters["L"][1], rmsh.parameters["L"][2]])
-integral_exact_ds_to = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([r[0], rmsh.parameters["L"][1], r[1]]), [0, 0], [rmsh.parameters["L"][0], rmsh.parameters["L"][2]])
-integral_exact_ds_bo = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([r[0], 0, r[1]]), [0, 0], [rmsh.parameters["L"][0], rmsh.parameters["L"][2]])
-integral_exact_ds_fr = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([r[0], r[1], rmsh.parameters["L"][2]]), [0, 0], [rmsh.parameters["L"][0], rmsh.parameters["L"][1]])
-integral_exact_ds_ba = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([r[0], r[1], 0]), [0, 0], [rmsh.parameters["L"][0], rmsh.parameters["L"][1]])
+integral_exact_ds_le = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([0, r[0], r[1]]), [0, 0], [rmsh.lmsh.parameters["L"][1], rmsh.lmsh.parameters["L"][2]])
+integral_exact_ds_ri = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([rmsh.lmsh.parameters["L"][0], r[0], r[1]]), [0, 0], [rmsh.lmsh.parameters["L"][1], rmsh.lmsh.parameters["L"][2]])
+integral_exact_ds_to = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([r[0], rmsh.lmsh.parameters["L"][1], r[1]]), [0, 0], [rmsh.lmsh.parameters["L"][0], rmsh.lmsh.parameters["L"][2]])
+integral_exact_ds_bo = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([r[0], 0, r[1]]), [0, 0], [rmsh.lmsh.parameters["L"][0], rmsh.lmsh.parameters["L"][2]])
+integral_exact_ds_fr = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([r[0], r[1], rmsh.lmsh.parameters["L"][2]]), [0, 0], [rmsh.lmsh.parameters["L"][0], rmsh.lmsh.parameters["L"][1]])
+integral_exact_ds_ba = cal.surface_integral_rectangle(lambda r: tf.function_test_integrals([r[0], r[1], 0]), [0, 0], [rmsh.lmsh.parameters["L"][0], rmsh.lmsh.parameters["L"][1]])
 
-integral_exact_ds_sphere = cal.surface_integral_sphere(tf.function_test_integrals, rmsh.parameters["r"], rmsh.parameters["c_r"])
+integral_exact_ds_sphere = cal.surface_integral_sphere(tf.function_test_integrals, rmsh.lmsh.parameters["r"], rmsh.lmsh.parameters["c_r"])
 
 integral_exact_ds_leri = integral_exact_ds_le + integral_exact_ds_ri
 integral_exact_ds_tobo = integral_exact_ds_to + integral_exact_ds_bo

@@ -23,7 +23,7 @@ i, j, k, l, m, n, o, p, q, r, s, t, u = ufl.indices(13)
 
 # 
 def theta(s):
-    return cal.atan_quad([ sh.y_s_dy_ds(s)[0][0] - rmsh.parameters['c'][0], sh.y_s_dy_ds(s)[0][1] - rmsh.parameters['c'][1] ])
+    return cal.atan_quad([ sh.y_s_dy_ds(s)[0][0] - rmsh.lmsh.parameters['c'][0], sh.y_s_dy_ds(s)[0][1] - rmsh.lmsh.parameters['c'][1] ])
 
 
 
@@ -59,7 +59,7 @@ else:
     print(f's_0 lies betwee {s_0_L} and {s_0_R}')
 
     # 1.2 solve for s_0 by using s_0_L and s_0_R
-    s_0 = brentq(lambda s:  np.arctan((sh.y_s_dy_ds(s)[0][1] - rmsh.parameters['c'][1]) / (sh.y_s_dy_ds(s)[0][0] - rmsh.parameters['c'][0])), a=s_0_L, b=s_0_R)
+    s_0 = brentq(lambda s:  np.arctan((sh.y_s_dy_ds(s)[0][1] - rmsh.lmsh.parameters['c'][1]) / (sh.y_s_dy_ds(s)[0][0] - rmsh.lmsh.parameters['c'][0])), a=s_0_L, b=s_0_R)
 
     print(f's_0 = {s_0}\t theta(s_0) = {theta(s_0)}')
 
@@ -77,7 +77,7 @@ Return values:
 def s_y(y):
 
     # the polar angle that `y` forms with respect to `c``, theta_y is in [0, 2 pi]
-    theta_y = cal.atan_quad([ y[0] - rmsh.parameters['c'][0], y[1] - rmsh.parameters['c'][1] ])
+    theta_y = cal.atan_quad([ y[0] - rmsh.lmsh.parameters['c'][0], y[1] - rmsh.lmsh.parameters['c'][1] ])
 
     if (abs(theta_y) < const.epsilon) or (abs(theta_y - 2.0 * np.pi) < const.epsilon): 
         # theta_y takes the special values 0 or 2 pi -> set directly s = s_0

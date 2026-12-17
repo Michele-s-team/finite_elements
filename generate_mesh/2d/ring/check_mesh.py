@@ -20,4 +20,4 @@ rmsh = importlib.import_module('mesh.read.ring')
 
 
 import mesh.check_tags.ring
-msh.check_mesh_symmetry(lmsh.mesh, rmsh.parameters["c_r"])
+msh.check_mesh_symmetry(lmsh.mesh, rmsh.lmsh.parameters["c_r"])

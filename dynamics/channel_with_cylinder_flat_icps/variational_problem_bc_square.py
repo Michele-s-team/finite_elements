@@ -18,14 +18,14 @@ rho = 1  # density
 
 f = Constant((0, 0))
 
-print("L = ", rmsh.parameters["L"])
-print("h = ", rmsh.parameters["h"])
+print("L = ", rmsh.lmsh.parameters["L"])
+print("h = ", rmsh.lmsh.parameters["h"])
 print("mu = ", mu)
 print("T = ", T)
 print("N = ", num_steps)
 
 # Define inflow profile
-u_bar_l_profile = Expression((f'4.0*1.5*x[1]*({rmsh.parameters["h"]} - x[1]) / pow({rmsh.parameters["h"]}, 2)', '0'), degree=2)
+u_bar_l_profile = Expression((f'4.0*1.5*x[1]*({rmsh.lmsh.parameters["h"]} - x[1]) / pow({rmsh.lmsh.parameters["h"]}, 2)', '0'), degree=2)
 
 # Define boundary conditions
 bc_u_bar_l = DirichletBC(fsp.V, u_bar_l_profile, rmsh.boundary_l)

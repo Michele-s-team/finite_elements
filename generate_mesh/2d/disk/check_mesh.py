@@ -19,4 +19,4 @@ rmsh = importlib.import_module('mesh.read.disk')
 
 
 import mesh.check_tags.disk
-msh.check_mesh_symmetry(lmsh.mesh, rmsh.parameters["c_r"])
+msh.check_mesh_symmetry(lmsh.mesh, rmsh.lmsh.parameters["c_r"])

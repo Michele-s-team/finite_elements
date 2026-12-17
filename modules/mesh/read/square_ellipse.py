@@ -17,12 +17,12 @@ mf = msh.read_mesh_components(lmsh.mesh, lmsh.mesh.topology().dim() - 1, rarg.ar
 # radius of the smallest cell in the mesh
 r_mesh = lmsh.mesh.hmin()
 
-parameters = io.read_parameters_from_csv_file(rarg.args.input_directory + "/mesh_metadata.csv")
 
 
 
 
-focus = np.subtract(parameters["c"], [np.sqrt(parameters["a"] ** 2 - parameters["b"] ** 2), 0, 0])
+
+focus = np.subtract(lmsh.parameters["c"], [np.sqrt(lmsh.parameters["a"] ** 2 - lmsh.parameters["b"] ** 2), 0, 0])
 
 print(f"Radius of mesh cell = {col.Fore.BLUE}{r_mesh}{col.Style.RESET_ALL}")
 
@@ -50,13 +50,13 @@ check_mesh_module = importlib.import_module('mesh.check_tags.square_ellipse')
 
 print(f'Module {__file__} called {check_mesh_module.__file__}', flush=True)
 
-msh.check_mesh_symmetry(lmsh.mesh, parameters["c"])
+msh.check_mesh_symmetry(lmsh.mesh, lmsh.parameters["c"])
 
 # Define boundaries and obstacle
 boundary = 'on_boundary'
 boundary_l = f'near(x[0], 0.0)'
-boundary_r = f'near(x[0], {parameters["L"]})'
-boundary_lr = f'near(x[0], 0) || near(x[0], {parameters["L"]})'
-boundary_tb = f'near(x[1], 0) || near(x[1], {parameters["h"]})'
-boundary_square = f'on_boundary && (near(x[0], 0) || near(x[0], {parameters["L"]}) || near(x[1], 0) || near(x[1], {parameters["h"]}))'
-boundary_ellipse = f'on_boundary && (!near(x[0], 0))  && (!near(x[0], {parameters["L"]})) && (!near(x[1], 0)) && (!near(x[1], {parameters["h"]}))'
+boundary_r = f'near(x[0], {lmsh.parameters["L"]})'
+boundary_lr = f'near(x[0], 0) || near(x[0], {lmsh.parameters["L"]})'
+boundary_tb = f'near(x[1], 0) || near(x[1], {lmsh.parameters["h"]})'
+boundary_square = f'on_boundary && (near(x[0], 0) || near(x[0], {lmsh.parameters["L"]}) || near(x[1], 0) || near(x[1], {lmsh.parameters["h"]}))'
+boundary_ellipse = f'on_boundary && (!near(x[0], 0))  && (!near(x[0], {lmsh.parameters["L"]})) && (!near(x[1], 0)) && (!near(x[1], {lmsh.parameters["h"]}))'

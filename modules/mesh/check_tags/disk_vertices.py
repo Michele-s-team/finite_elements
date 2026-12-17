@@ -14,14 +14,14 @@ rmsh = importlib.import_module('mesh.read.disk_vertices')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
-delta_theta = 2 * np.pi / rmsh.parameters['N']
+delta_theta = 2 * np.pi / rmsh.lmsh.parameters['N']
 
 
 # exact integrals over surface
-integral_exact_dx = cal.surface_integral_disk(tf.function_test_integrals, rmsh.parameters["r"], [0]*2)
+integral_exact_dx = cal.surface_integral_disk(tf.function_test_integrals, rmsh.lmsh.parameters["r"], [0]*2)
 
 # exact integral over exterior boundary lines
-integral_exact_ds = cal.curve_integral_circle(tf.function_test_integrals, rmsh.parameters["r"], [0]*2)
+integral_exact_ds = cal.curve_integral_circle(tf.function_test_integrals, rmsh.lmsh.parameters["r"], [0]*2)
 
 # exact integral over interior boundary lines
 integral_exact_dS = cal.curve_integral_dS(rmsh.lmsh.mesh, tf.function_test_integrals)
@@ -30,9 +30,9 @@ integral_exact_dS = cal.curve_integral_dS(rmsh.lmsh.mesh, tf.function_test_integ
 integral_exact_dP = []
 circle_coordinates = []
 
-for i in range(rmsh.parameters['N']):
+for i in range(rmsh.lmsh.parameters['N']):
 
-    circle_coordinates.append(cal.R(i * delta_theta).dot([rmsh.parameters['r'], 0]))
+    circle_coordinates.append(cal.R(i * delta_theta).dot([rmsh.lmsh.parameters['r'], 0]))
     integral_exact_dP.append(tf.function_test_integrals(circle_coordinates[i]))
 
 
@@ -44,7 +44,7 @@ test_mesh_integral_errors['\int f ds'] = msh.test_mesh_integral(integral_exact_d
 
 test_mesh_integral_errors['\int f dS'] = msh.test_mesh_integral(integral_exact_dS, tf.function_test_integrals_fenics, rmsh.dS, '\int f dS')
 
-for i in range(rmsh.parameters['N']):
+for i in range(rmsh.lmsh.parameters['N']):
     test_mesh_integral_errors[f'\int f dP_{i}'] = msh.test_mesh_integral(integral_exact_dP[i], tf.function_test_integrals_fenics, rmsh.dP[i], f'\int f dP_{i}')
 
 # print to file the residuals of the tests of the mesh integrals

@@ -19,18 +19,18 @@ class PeriodicBoundary(SubDomain):
 
     # Map the other boundaries to the "target domain"
     def map(self, x, y):
-        if near(x[0], rmsh.parameters["L"]) and near(x[1], rmsh.parameters["h"]):
+        if near(x[0], rmsh.lmsh.parameters["L"]) and near(x[1], rmsh.lmsh.parameters["h"]):
             # Top-right corner → bottom-left corner
-            y[0] = x[0] - rmsh.parameters["L"]
-            y[1] = x[1] - rmsh.parameters["h"]
-        elif near(x[0], rmsh.parameters["L"]):
+            y[0] = x[0] - rmsh.lmsh.parameters["L"]
+            y[1] = x[1] - rmsh.lmsh.parameters["h"]
+        elif near(x[0], rmsh.lmsh.parameters["L"]):
             # Right edge → left edge
-            y[0] = x[0] - rmsh.parameters["L"]
+            y[0] = x[0] - rmsh.lmsh.parameters["L"]
             y[1] = x[1]
-        elif near(x[1], rmsh.parameters["h"]):
+        elif near(x[1], rmsh.lmsh.parameters["h"]):
             # Top edge → bottom edge
             y[0] = x[0]
-            y[1] = x[1] - rmsh.parameters["h"]
+            y[1] = x[1] - rmsh.lmsh.parameters["h"]
         else:
             # Required: set unmapped points to identity
             y[0] = x[0]

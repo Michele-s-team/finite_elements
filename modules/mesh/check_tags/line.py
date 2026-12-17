@@ -14,10 +14,10 @@ rmsh = importlib.import_module('mesh.read.line')
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
-integral_exact_dx = cal.curve_integral_line(tf.function_test_integrals, rmsh.parameters['x_l'], rmsh.parameters['x_r'])
+integral_exact_dx = cal.curve_integral_line(tf.function_test_integrals, rmsh.lmsh.parameters['x_l'], rmsh.lmsh.parameters['x_r'])
 
-integral_exact_ds_l = tf.function_test_integrals_fenics(rmsh.parameters['x_l'])
-integral_exact_ds_r = tf.function_test_integrals_fenics(rmsh.parameters['x_r'])
+integral_exact_ds_l = tf.function_test_integrals_fenics(rmsh.lmsh.parameters['x_l'])
+integral_exact_ds_r = tf.function_test_integrals_fenics(rmsh.lmsh.parameters['x_r'])
 integral_exact_ds = integral_exact_ds_l + integral_exact_ds_r
 
 test_mesh_integral_errors =  dict([])

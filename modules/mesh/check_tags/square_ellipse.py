@@ -14,22 +14,22 @@ rmsh = importlib.import_module('mesh.read.square_ellipse')
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 
-integral_exact_dx = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], rmsh.parameters["h"]]) - \
+integral_exact_dx = cal.surface_integral_rectangle(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]]) - \
                     cal.surface_integral_ellipse(tf.function_test_integrals,
-                                                 rmsh.parameters["a"], rmsh.parameters["b"],
+                                                 rmsh.lmsh.parameters["a"], rmsh.lmsh.parameters["b"],
                                                  # the ellipse here is rotated about its focal point by phi, thus its center is the following
-                                                 np.add(rmsh.focus, np.dot(cal.R_z(rmsh.parameters["phi"]), np.subtract(rmsh.parameters["c"], rmsh.focus)))[:2],
-                                                 rmsh.parameters["phi"])
+                                                 np.add(rmsh.focus, np.dot(cal.R_z(rmsh.lmsh.parameters["phi"]), np.subtract(rmsh.lmsh.parameters["c"], rmsh.focus)))[:2],
+                                                 rmsh.lmsh.parameters["phi"])
 
-integral_exact_ds_l = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.parameters["h"]])
-integral_exact_ds_r = cal.curve_integral_line(tf.function_test_integrals, [rmsh.parameters["L"], 0], [rmsh.parameters["L"], rmsh.parameters["h"]])
-integral_exact_ds_t = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.parameters["h"]], [rmsh.parameters["L"], rmsh.parameters["h"]])
-integral_exact_ds_b = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.parameters["L"], 0])
+integral_exact_ds_l = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [0, rmsh.lmsh.parameters["h"]])
+integral_exact_ds_r = cal.curve_integral_line(tf.function_test_integrals, [rmsh.lmsh.parameters["L"], 0], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
+integral_exact_ds_t = cal.curve_integral_line(tf.function_test_integrals, [0, rmsh.lmsh.parameters["h"]], [rmsh.lmsh.parameters["L"], rmsh.lmsh.parameters["h"]])
+integral_exact_ds_b = cal.curve_integral_line(tf.function_test_integrals, [0, 0], [rmsh.lmsh.parameters["L"], 0])
 
 integral_exact_ds_ellipse = cal.curve_integral_ellipse(tf.function_test_integrals,
-                                                       rmsh.parameters["a"], rmsh.parameters["b"],
-                                                       rmsh.parameters["c"][:2],
-                                                       phi=rmsh.parameters["phi"])
+                                                       rmsh.lmsh.parameters["a"], rmsh.lmsh.parameters["b"],
+                                                       rmsh.lmsh.parameters["c"][:2],
+                                                       phi=rmsh.lmsh.parameters["phi"])
 
 integral_exact_ds_lr = integral_exact_ds_l + integral_exact_ds_r
 integral_exact_ds_tb = integral_exact_ds_t + integral_exact_ds_b

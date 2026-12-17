@@ -26,7 +26,7 @@ this is the RHS of (63) of 'Channel flow with moving obstacle'
 class v__profile_l_Expression(UserExpression):
     def eval(self, values, x):
 
-        values[0] = rpam.parameters["v_l"] * 4.0*1.5*x[1]*(rmsh.parameters["h"] - x[1]) / (rmsh.parameters["h"]**2)
+        values[0] = rpam.parameters["v_l"] * 4.0*1.5*x[1]*(rmsh.lmsh.parameters["h"] - x[1]) / (rmsh.lmsh.parameters["h"]**2)
         values[1] = 0
   
     def value_shape(self):
@@ -38,8 +38,8 @@ this is the RHS of (64) of 'Channel flow with moving obstacle'
 class v__profile_poly_Expression(UserExpression):
     def eval(self, values, x):
 
-        values[0] = fsp.omega_n * (-np.sin(fsp.theta_n - rmsh.parameters['phi']) * (x[0] - rmsh.parameters["c"][0]) - np.cos(fsp.theta_n - rmsh.parameters['phi']) * (x[1] - rmsh.parameters["c"][1]))
-        values[1] = fsp.omega_n * (np.cos(fsp.theta_n - rmsh.parameters['phi']) * (x[0] - rmsh.parameters["c"][0]) - np.sin(fsp.theta_n - rmsh.parameters['phi']) * (x[1] - rmsh.parameters["c"][1]))
+        values[0] = fsp.omega_n * (-np.sin(fsp.theta_n - rmsh.lmsh.parameters['phi']) * (x[0] - rmsh.lmsh.parameters["c"][0]) - np.cos(fsp.theta_n - rmsh.lmsh.parameters['phi']) * (x[1] - rmsh.lmsh.parameters["c"][1]))
+        values[1] = fsp.omega_n * (np.cos(fsp.theta_n - rmsh.lmsh.parameters['phi']) * (x[0] - rmsh.lmsh.parameters["c"][0]) - np.sin(fsp.theta_n - rmsh.lmsh.parameters['phi']) * (x[1] - rmsh.lmsh.parameters["c"][1]))
   
     def value_shape(self):
         return (2,)
@@ -49,17 +49,17 @@ fsp.v__profile_poly.interpolate(v__profile_poly_Expression(element=fsp.Q_v_.ufl_
 
 
 # BCs for `v_`, equivalent to (63) and (64) in 'Channel flow with moving obstacle'
-bc_v__l = DirichletBC(fsp.Q_v_, fsp.v__profile_l, rmsh.mf, rmsh.parameters['line_l_id'])
-bc_v__t = DirichletBC(fsp.Q_v_, Constant((0, 0)), rmsh.mf, rmsh.parameters['line_t_id'])
-bc_v__b = DirichletBC(fsp.Q_v_, Constant((0, 0)), rmsh.mf, rmsh.parameters['line_b_id'])
-bc_v__poly = DirichletBC(fsp.Q_v_, fsp.v__profile_poly, rmsh.mf, rmsh.parameters['polygon_id'])
+bc_v__l = DirichletBC(fsp.Q_v_, fsp.v__profile_l, rmsh.mf, rmsh.lmsh.parameters['line_l_id'])
+bc_v__t = DirichletBC(fsp.Q_v_, Constant((0, 0)), rmsh.mf, rmsh.lmsh.parameters['line_t_id'])
+bc_v__b = DirichletBC(fsp.Q_v_, Constant((0, 0)), rmsh.mf, rmsh.lmsh.parameters['line_b_id'])
+bc_v__poly = DirichletBC(fsp.Q_v_, fsp.v__profile_poly, rmsh.mf, rmsh.lmsh.parameters['polygon_id'])
 
 bc_v_ = [bc_v__l, bc_v__t, bc_v__b, bc_v__poly]
 
 
 # BCs for phi, equivalent fo (69) in 'Channel flow with moving obstacle
 
-bc_phi_r = DirichletBC(fsp.Q_phi, Constant(0), rmsh.mf, rmsh.parameters['line_r_id'])
+bc_phi_r = DirichletBC(fsp.Q_phi, Constant(0), rmsh.mf, rmsh.lmsh.parameters['line_r_id'])
 bc_phi = [bc_phi_r]
 
 # BCs for v_n

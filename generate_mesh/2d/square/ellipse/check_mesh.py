@@ -20,4 +20,4 @@ rmsh = importlib.import_module('mesh.read.square_ellipse')
 
 import mesh.check_tags.square_ellipse
 
-msh.check_mesh_symmetry(lmsh.mesh, rmsh.parameters["c"][:2])
+msh.check_mesh_symmetry(lmsh.mesh, rmsh.lmsh.parameters["c"][:2])

@@ -15,10 +15,10 @@ class u_exact_expression(UserExpression):
     def eval(self, values, x):
 
         # test case 1
-        # values[0] = np.cos(2*np.pi*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        # values[0] = np.cos(2*np.pi*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
         # test case 2
-        values[0] = np.cos(2*np.pi*x[0]**2/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        values[0] = np.cos(2*np.pi*x[0]**2/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
     def value_shape(self):
         return (1,)
@@ -28,10 +28,10 @@ class grad_u_exact_expression(UserExpression):
     def eval(self, values, x):
 
         # test case 1
-        # values[0] = - 2*np.pi/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']) * np.sin(2*np.pi*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        # values[0] = - 2*np.pi/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']) * np.sin(2*np.pi*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
         # test case 2
-        values[0] = - 2*np.pi*2*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']) * np.sin(2*np.pi*x[0]**2/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        values[0] = - 2*np.pi*2*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']) * np.sin(2*np.pi*x[0]**2/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
     def value_shape(self):
         return (1,)
@@ -41,10 +41,10 @@ class f_expression(UserExpression):
     def eval(self, values, x):
 
         # test case 1
-        # values[0] = - 2*np.pi/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']) * np.sin(2*np.pi*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        # values[0] = - 2*np.pi/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']) * np.sin(2*np.pi*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
         # test case 2
-        values[0] = - 2*np.pi*2*x[0]/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']) * np.sin(2*np.pi*x[0]**2/(rmsh.parameters['x_r'] - rmsh.parameters['x_l']))
+        values[0] = - 2*np.pi*2*x[0]/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']) * np.sin(2*np.pi*x[0]**2/(rmsh.lmsh.parameters['x_r'] - rmsh.lmsh.parameters['x_l']))
 
     def value_shape(self):
         return (1,)
@@ -59,7 +59,7 @@ fsp.f.interpolate(f_expression(element=fsp.Q.ufl_element()))
 '''
 Here the solution of the boundary-value problem may be non unique: to make it unique one may add a Dirichlet boundary condition on the left vertex
 '''
-bc_u_l = DirichletBC(fsp.Q, fsp.u_exact, rmsh.vf, rmsh.parameters['vertex_l_id'])
+bc_u_l = DirichletBC(fsp.Q, fsp.u_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'])
 bcs = [bc_u_l]
 
 # bcs=[ ]

@@ -39,7 +39,7 @@ class sigma_expression(UserExpression):
         return (1,)
 
 
-v__profile_l = Expression((f'{rpam.parameters["v_l"]}* 4.0*1.5*x[1]*({rmsh.parameters["h"]} - x[1]) / pow({rmsh.parameters["h"]}, 2)', '0'), element=fsp.Q_v_.ufl_element())
+v__profile_l = Expression((f'{rpam.parameters["v_l"]}* 4.0*1.5*x[1]*({rmsh.lmsh.parameters["h"]} - x[1]) / pow({rmsh.lmsh.parameters["h"]}, 2)', '0'), element=fsp.Q_v_.ufl_element())
 
 bc_v__l = DirichletBC(fsp.Q_v_, v__profile_l, rmsh.boundary[1]['l'])
 bc_v__tb = DirichletBC(fsp.Q_v_, Constant((0, 0)), rmsh.boundary[1]['tb'])

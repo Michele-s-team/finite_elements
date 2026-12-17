@@ -33,22 +33,22 @@ class SurfaceTensionExpression(UserExpression):
         return (1,)
 
 
-v__profile_l = Expression((f'{rpam.parameters["v__l_const"]} * 4.0*1.5*x[1]*({2*rmsh.parameters["h"]} - x[1]) / pow({2*rmsh.parameters["h"]}, 2)', '0'), degree=2, h=rmsh.parameters["h"])
+v__profile_l = Expression((f'{rpam.parameters["v__l_const"]} * 4.0*1.5*x[1]*({2*rmsh.lmsh.parameters["h"]} - x[1]) / pow({2*rmsh.lmsh.parameters["h"]}, 2)', '0'), degree=2, h=rmsh.lmsh.parameters["h"])
 
 
 
 # the velocity on the inflow is fixed to (one half of) a Poiseille flow profile
-bc_v__l = DirichletBC(fsp.Q_v, v__profile_l, rmsh.mf, rmsh.parameters['line_l_id'])
+bc_v__l = DirichletBC(fsp.Q_v, v__profile_l, rmsh.mf, rmsh.lmsh.parameters['line_l_id'])
 # on the bottom edge there is a wall: the velocity is zero there
-bc_v__b = DirichletBC(fsp.Q_v, Constant((0, 0)), rmsh.mf, rmsh.parameters['line_b_id'])
+bc_v__b = DirichletBC(fsp.Q_v, Constant((0, 0)), rmsh.mf, rmsh.lmsh.parameters['line_b_id'])
 # on the tl and tr edges, v_bar_y must vanish
-bc_v_y_tl = DirichletBC(fsp.Q_v.sub(1), Constant(0), rmsh.mf, rmsh.parameters['line_tl_id'])
-bc_v_y_tr = DirichletBC(fsp.Q_v.sub(1), Constant(0), rmsh.mf, rmsh.parameters['line_tr_id'])
+bc_v_y_tl = DirichletBC(fsp.Q_v.sub(1), Constant(0), rmsh.mf, rmsh.lmsh.parameters['line_tl_id'])
+bc_v_y_tr = DirichletBC(fsp.Q_v.sub(1), Constant(0), rmsh.mf, rmsh.lmsh.parameters['line_tr_id'])
 # on the half circle there is a wall: the velcoty is zero there
-bc_v__half_circle = DirichletBC(fsp.Q_v, Constant((0, 0)), rmsh.mf, rmsh.parameters['half_circle_id'])
+bc_v__half_circle = DirichletBC(fsp.Q_v, Constant((0, 0)), rmsh.mf, rmsh.lmsh.parameters['half_circle_id'])
 
 # phi vanishes at the r edge because there sigma == 0 
-bc_phi_r = DirichletBC(fsp.Q, Constant(0), rmsh.mf, rmsh.parameters['line_r_id'])
+bc_phi_r = DirichletBC(fsp.Q, Constant(0), rmsh.mf, rmsh.lmsh.parameters['line_r_id'])
 
 # boundary conditions for the surface_tension p
 bc_v_ = [bc_v__l, bc_v__b, bc_v_y_tl, bc_v__half_circle, bc_v_y_tr]

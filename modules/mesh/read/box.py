@@ -24,7 +24,7 @@ sf = msh.read_mesh_components(lmsh.mesh, lmsh.mesh.topology().dim() - 1, (rarg.a
 # radius of the smallest cell in the mesh
 r_mesh = lmsh.mesh.hmin()
 
-parameters = io.read_parameters_from_csv_file(rarg.args.input_directory + "/mesh_metadata.csv")
+
 
 boundary_mesh = BoundaryMesh(lmsh.mesh, "exterior")
 with XDMFFile("solution/boundary_mesh.xdmf") as xdmf:
@@ -52,12 +52,12 @@ print(f'Module {__file__} called {check_mesh_module.__file__}', flush=True)
 # Define boundaries
 boundary = 'on_boundary'
 boundary_le = f'near(x[0], 0)'
-boundary_ri = f'near(x[0], {parameters["L"][0]})'
-boundary_to = f'near(x[1], {parameters["L"][1]})'
+boundary_ri = f'near(x[0], {lmsh.parameters["L"][0]})'
+boundary_to = f'near(x[1], {lmsh.parameters["L"][1]})'
 boundary_bo = f'near(x[1], 0)'
-boundary_fr = f'near(x[2], {parameters["L"][2]})'
+boundary_fr = f'near(x[2], {lmsh.parameters["L"][2]})'
 boundary_ba = f'near(x[2], 0)'
 
-boundary_leri = f'near(x[0], 0) || near(x[0], {parameters["L"][0]})'
-boundary_tobo = f'near(x[1], 0) || near(x[1], {parameters["L"][1]})'
-boundary_frba = f'near(x[2], 0) || near(x[2], {parameters["L"][2]})'
+boundary_leri = f'near(x[0], 0) || near(x[0], {lmsh.parameters["L"][0]})'
+boundary_tobo = f'near(x[1], 0) || near(x[1], {lmsh.parameters["L"][1]})'
+boundary_frba = f'near(x[2], 0) || near(x[2], {lmsh.parameters["L"][2]})'

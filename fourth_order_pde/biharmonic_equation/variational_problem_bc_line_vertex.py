@@ -43,10 +43,10 @@ fsp.f.interpolate( w_exact_expression( element=fsp.Q_w.ufl_element() ) )
 
 
 # main variational problem
-bc_u_l = DirichletBC( fsp.Q.sub( 0 ), fsp.u_exact, rmsh.vf, rmsh.parameters['vertex_l_id'] )
-bc_u_r = DirichletBC( fsp.Q.sub( 0 ), fsp.u_exact, rmsh.vf, rmsh.parameters['vertex_r_id'] )
-bc_v_l = DirichletBC( fsp.Q.sub( 1 ), fsp.v_exact, rmsh.vf, rmsh.parameters['vertex_l_id'] )
-bc_v_r = DirichletBC( fsp.Q.sub( 1 ), fsp.v_exact, rmsh.vf, rmsh.parameters['vertex_r_id'] )
+bc_u_l = DirichletBC( fsp.Q.sub( 0 ), fsp.u_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'] )
+bc_u_r = DirichletBC( fsp.Q.sub( 0 ), fsp.u_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'] )
+bc_v_l = DirichletBC( fsp.Q.sub( 1 ), fsp.v_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_l_id'] )
+bc_v_r = DirichletBC( fsp.Q.sub( 1 ), fsp.v_exact, rmsh.vf, rmsh.lmsh.parameters['vertex_r_id'] )
 
 bcs = [bc_u_l, bc_u_r, bc_v_l, bc_v_r]
 

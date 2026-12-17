@@ -263,7 +263,7 @@ vp_pp = importlib.import_module(swi.vp_pp)
 # 1. store metadata
 
 # 1.1 store mesh metadata
-mesh_metadata = rmsh.parameters.copy()
+mesh_metadata = rmsh.lmsh.parameters.copy()
 io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, 'mesh_metadata.csv'), mesh_metadata)
 
 # 1.2 store solution metadata
