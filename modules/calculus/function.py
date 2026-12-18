@@ -566,13 +566,22 @@ Return values:
 '''
 
 class identity_expression(UserExpression):
+
+    def __init__(self, dim, **kwargs):
+
+        # set `self.dim` equal to `dim`
+        self.dim = dim
+
+        # call constructor of the parent class `UserExpression`
+        super().__init__(**kwargs)
+
     def eval(self, values, x):
 
-        values[0] = x[0] 
-        values[1] = x[1] 
+        for i in range(self.dim):
+            values[i] = x[i] 
         
     def value_shape(self):
-        return (2,)
+        return (self.dim,)
 
 
 '''
