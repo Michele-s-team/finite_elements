@@ -186,8 +186,8 @@ for n in range(rpam.parameters['N']):
 
     vp_mesh = importlib.reload(vp_mesh)
 
-    var_pr.solve_vp(vp_mesh.F_msh, fsp.u_n, vp_mesh.bcs_msh, fsp.J_u, parameters=params)
-    var_pr.solve_vp(vp_mesh.F_msh_dot, fsp.u_dot_n, vp_mesh.bcs_msh_dot, fsp.J_u_dot, parameters=params)
+    var_pr.solve_vp(vp_mesh.F_u, fsp.u_n, vp_mesh.bcs_msh, fsp.J_u, parameters=params)
+    var_pr.solve_vp(vp_mesh.F_u_dot, fsp.u_dot_n, vp_mesh.bcs_msh_dot, fsp.J_u_dot, parameters=params)
 
 
     print(f'{col.Fore.MAGENTA}... done. {col.Style.RESET_ALL}')

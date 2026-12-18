@@ -114,7 +114,7 @@ bc_w_bar_r = DirichletBC(fsp.Q_mem.sub(1), Constant(0), rmsh.lmsh.mf_sub_meshes[
 
 
 #BCs
-bcs_mem = [bc_v_bar_l, bc_v_bar_r,bc_w_bar_l,bc_w_bar_r]
+bcs_mem = [bc_v_bar_l, bc_v_bar_r, bc_w_bar_l, bc_w_bar_r]
 
 
 # Define variational problem : F_vbar, F_wbar .... F_mu_n_12 are related to the PDEs for v_bar, ..., mu^{n-1/2} respectively .
@@ -220,8 +220,7 @@ F_N =  rpam.parameters["alpha"] / rmsh.r_mesh[1] * (
 
 
 # total functional for the mixed problem
-# F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_nu_psi + F_mu_n_12) + F_N
-F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_mu_n_12 ) +F_N
+F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_mu_n_12 ) + F_N
 
 
 
