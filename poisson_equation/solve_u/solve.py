@@ -59,7 +59,7 @@ import variational_problem.utils as var_pr
 rmsh = importlib.import_module(swi.rmsh)
 vp = importlib.import_module(swi.vp)
 
-
+'''
 # test identity_expression - start
 import calculus.function as fu
 import input_output.utils as io
@@ -76,7 +76,7 @@ io.full_print(v, 'v_test', solpath.xdmf_file_path, solpath.h5_file_path, solpath
 
 sys.exit(1)
 # test identity_expression - end
-
+'''
 
 
 # set the solver parameters here

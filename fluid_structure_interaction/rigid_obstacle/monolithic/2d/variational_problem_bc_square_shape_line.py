@@ -93,7 +93,7 @@ class v_tb_expression(UserExpression):
         
 msh.interpolate_dg(fsp.v_l, v_l_expression())
 msh.interpolate_dg(fsp.v_tb, v_tb_expression())
-msh.interpolate_dg(fsp.y, fu.identity_expression())
+msh.interpolate_dg(fsp.y, fu.identity_expression(rmsh.lmsh.mesh[0].topology().dim(), element=fsp.y.ufl_element()))
 
 
 bcs = []
