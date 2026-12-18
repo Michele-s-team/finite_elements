@@ -99,7 +99,7 @@ class v_bar_r_Expression( UserExpression ):
         return (1,)
         
 
-
+# M I see only 7 BCs, while for the membrane problem to be well posed one needs 9 
 
 fsp.v_bar_l.interpolate( v_bar_l_Expression( element=fsp.Q_v_bar.ufl_element() ) )
 fsp.v_bar_r.interpolate( v_bar_r_Expression( element=fsp.Q_v_bar.ufl_element() ) )
@@ -214,6 +214,8 @@ F_N =  rpam.parameters["alpha"] / rmsh.r_mesh[1] * (
         #X^1(0)=0
         ( (fsp.X_ref[0] + fsp.U_n_12[0]) * fsp.nu_U_n_12[0] ) * bgeo.sqrt_deth_lr(fsp.psi_n_12) * rmsh.ds_sub_mesh[1]['ds_l']\
         #  second derivative with respect to X^1 of psi =0
+        # M we discussed that the first derivative of H is different from the second derivative of psi
+        # M fsp.psi_n_12.dx(0).dx(0) is ill-posed, it will produce a spike (see our discussion on the need for an auxiliary variable when taking derivatives of order > 1)
          + fsp.psi_n_12.dx(0).dx(0) * fsp.nu_psi_n_12*bgeo.sqrt_deth_lr(fsp.psi_n_12)* (rmsh.ds_sub_mesh[1]['ds'])
         )
 
