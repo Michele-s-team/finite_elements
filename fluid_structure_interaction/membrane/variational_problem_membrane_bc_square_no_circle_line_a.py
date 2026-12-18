@@ -212,10 +212,9 @@ F_N =  rpam.parameters["alpha"] / rmsh.r_mesh[1] * (
         # this term constrains mu_n_12 = H(omega_n_12) on the boundary
         # ((geo.H(fsp.psi_n_12, fsp.nu_n_12) - fsp.mu_n_12) * fsp.nu_mu_n_12) * bgeo.sqrt_deth_lr(fsp.psi_n_12)* rmsh.ds_sub_mesh[1]['ds'] \
         #X^1(0)=0
-        ((fsp.X_ref[0] + fsp.U_n_12[0]) * (fsp.nu_U_n_12[0] )\
-        ) * bgeo.sqrt_deth_lr(fsp.psi_n_12) * rmsh.ds_sub_mesh[1]['ds_l']\
+        ( (fsp.X_ref[0] + fsp.U_n_12[0]) * fsp.nu_U_n_12[0] ) * bgeo.sqrt_deth_lr(fsp.psi_n_12) * rmsh.ds_sub_mesh[1]['ds_l']\
         #  second derivative with respect to X^1 of psi =0
-         + fsp.psi_n_12.dx(0).dx(0)* fsp.nu_psi_n_12*bgeo.sqrt_deth_lr(fsp.psi_n_12)* (rmsh.ds_sub_mesh[1]['ds'])
+         + fsp.psi_n_12.dx(0).dx(0) * fsp.nu_psi_n_12*bgeo.sqrt_deth_lr(fsp.psi_n_12)* (rmsh.ds_sub_mesh[1]['ds'])
         )
 
 
