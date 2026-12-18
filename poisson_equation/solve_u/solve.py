@@ -59,22 +59,24 @@ import variational_problem.utils as var_pr
 rmsh = importlib.import_module(swi.rmsh)
 vp = importlib.import_module(swi.vp)
 
-'''
+
 # test identity_expression - start
 import calculus.function as fu
 import input_output.utils as io
+import mesh.utils as msh
 import solution_paths as solpath
 
-v = Function(fsp.V)
+V = VectorFunctionSpace(rmsh.lmsh.mesh, 'DG', 2)
+v = Function(V)
 
-v.interpolate(fu.identity_expression(rmsh.lmsh.mesh.topology().dim(), element=v.ufl_element()))
+msh.interpolate_dg(v, fu.identity_expression(rmsh.lmsh.mesh.topology().dim(), element=v.ufl_element()))
 
 io.full_print(v, 'v_test', solpath.xdmf_file_path, solpath.h5_file_path, solpath.csv_files_path,
-              solpath.nodal_values_path)
+              solpath.nodal_values_path, rmsh.cf)
 
 sys.exit(1)
 # test identity_expression - end
-'''
+
 
 
 # set the solver parameters here
