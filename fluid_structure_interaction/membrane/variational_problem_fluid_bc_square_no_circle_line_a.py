@@ -38,7 +38,6 @@ class v_fl_bar_t_Expression(UserExpression):
         n=rmsh.parameters['n']
         q = n * np.pi
         A = rmsh.parameters['A']
-        # M no numerical values should be defined in py files
         v = rpam.parameters['v_fl_bar_t_const']
         x=x[0]
         #analytical solutions of the velocity up to second order in membrane deformation 
@@ -52,6 +51,7 @@ class v_fl_bar_t_Expression(UserExpression):
 normal_top = bgeo.field_facet_normal_normalized(mesh=rmsh.lmsh.sub_meshes[0], n=bgeo.sub_mesh_facet_normal[0], measure=rmsh.ds_sub_mesh[0]["ds_t"])
 
 fsp.v_fl_bar_t.interpolate(v_fl_bar_t_Expression(element=fsp.Q_v_fl_bar.ufl_element()))
+# M sigma_fl_n_12 should be set in terms of sigma_fl_n_32 and phi, it should not be assigned like this``
 fsp.sigma_fl_n_12.interpolate(sigma_fl_n_12_Expression(element=fsp.Q_phi_fl.ufl_element()))
 
 
@@ -64,6 +64,7 @@ bc_v_fl_bar_0_r = DirichletBC(fsp.Q_v_fl_bar.sub(0), Constant(0), rmsh.lmsh.mf_s
 bc_v_fl_bar = [bc_v_fl_bar_0_l, bc_v_fl_bar_0_r, bc_v_fl_bar_t]
 
 # 2) for step 2
+# M this BC will be revised with the one on phi and its second derivatives 
 bc_phi_fl_b = DirichletBC(fsp.Q_phi_fl, Constant(0), rmsh.lmsh.mf_sub_meshes[0], rmsh.parameters["line_sub_mesh_0_b_id"])
 bc_phi_fl = [bc_phi_fl_b]
 
@@ -79,21 +80,26 @@ F_v_fl_bar = ( \
             - (ela.G(fsp.u_n_1)[beta, alpha] * (bgeo.sub_mesh_facet_normal[0])[beta] * fsp.sigma_fl_n_32 * fsp.nu_v_fl_bar[alpha]) * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_lr'] \
             - (ela.G(fsp.u_n_1)[beta, alpha] * (bgeo.sub_mesh_facet_normal[0])[beta] * fsp.sigma_fl_n_32 * fsp.nu_v_fl_bar[alpha]) * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_t'] \
             - ( \
-#natural boundary conditions imposed here
-            rpam.parameters['eta_fluid'] * ela.G(fsp.u_n_1)[delta, beta] * (bgeo.sub_mesh_facet_normal[0])[delta] * ela.G(fsp.u_n_1)[gamma, beta] * (fsp.V_fl[alpha].dx(gamma)) * fsp.nu_v_fl_bar[alpha] \
-             * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_lr'] +
-             rpam.parameters['eta_fluid'] * ela.G(fsp.u_n_1)[delta, beta] * (bgeo.sub_mesh_facet_normal[0])[delta] * ela.G(fsp.u_n_1)[gamma, beta] * (fsp.V_fl[alpha].dx(gamma)) * fsp.nu_v_fl_bar[alpha] \
-                          * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_t'] 
-                )\
-                +rpam.parameters["alpha"] / rmsh.r_mesh[0] * ( (fsp.v_fl_bar[1]).dx(0) * fsp.nu_v_fl_bar[1].dx(0) ) * rmsh.ds_sub_mesh[0]['ds_lr']
+            rpam.parameters['eta_fluid'] * ela.G(fsp.u_n_1)[delta, beta] * (bgeo.sub_mesh_facet_normal[0])[delta] * ela.G(fsp.u_n_1)[gamma, beta] * (fsp.V_fl[alpha].dx(gamma)) * fsp.nu_v_fl_bar[alpha] * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_lr'] \
+            + rpam.parameters['eta_fluid'] * ela.G(fsp.u_n_1)[delta, beta] * (bgeo.sub_mesh_facet_normal[0])[delta] * ela.G(fsp.u_n_1)[gamma, beta] * (fsp.V_fl[alpha].dx(gamma)) * 
+            #natural boundary conditions imposed here
+            fsp.nu_v_fl_bar[alpha] * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_t'] ) \
+            + rpam.parameters["alpha"] / rmsh.r_mesh[0] * ( (fsp.v_fl_bar[1]).dx(0) * fsp.nu_v_fl_bar[1].dx(0) ) * rmsh.ds_sub_mesh[0]['ds_lr']
 
+'''
+M 
+    rho/dt (v_bar_i - v_n_i) = G_{ji} \partial_j phi
+    On ds_lr v_bar_0 = v_n_0 = 0 -> G_{j0} \partial_j phi = 0
+'''
 
 # step 2 for phi
-F_phi_fl = ( -dt*ela.G(fsp.u_n_1)[beta, alpha] * (fsp.phi_fl.dx(beta)) * ela.G(fsp.u_n_1)[delta, alpha] * (fsp.nu_phi_fl.dx(delta)) \
-        - (rpam.parameters['rho_fluid'] ) * (ela.G(fsp.u_n_1)[beta, alpha] * (fsp.v_fl_bar[alpha]).dx(beta)) * fsp.nu_phi_fl \
-        ) * ela.detF(fsp.u_n_1) * rmsh.dx_sub_mesh[0]  + \
-        dt*(ela.G(fsp.u_n_1)[delta,  1] * (bgeo.sub_mesh_facet_normal[0])[delta] * ela.G(fsp.u_n_1)[beta, 1] * (fsp.phi_fl.dx(beta)) * fsp.nu_phi_fl) * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_lr']+ \
-        dt*(ela.G(fsp.u_n_1)[delta,  0] * (bgeo.sub_mesh_facet_normal[0])[delta] * ela.G(fsp.u_n_1)[beta, 0] * (fsp.phi_fl.dx(beta)) * fsp.nu_phi_fl) * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_t']
+F_phi_fl = ( \
+                ( -dt*ela.G(fsp.u_n_1)[beta, alpha] * (fsp.phi_fl.dx(beta)) * ela.G(fsp.u_n_1)[delta, alpha] * (fsp.nu_phi_fl.dx(delta)) \
+                    - (rpam.parameters['rho_fluid'] ) * (ela.G(fsp.u_n_1)[beta, alpha] * (fsp.v_fl_bar[alpha]).dx(beta)) * fsp.nu_phi_fl \
+                    ) * ela.detF(fsp.u_n_1) * rmsh.dx_sub_mesh[0] + \
+                dt * (ela.G(fsp.u_n_1)[delta,  1] * (bgeo.sub_mesh_facet_normal[0])[delta] * ela.G(fsp.u_n_1)[beta, 1] * (fsp.phi_fl.dx(beta)) * fsp.nu_phi_fl) * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_lr'] + \
+                dt * (ela.G(fsp.u_n_1)[delta,  alpha] * (bgeo.sub_mesh_facet_normal[0])[delta] * ela.G(fsp.u_n_1)[beta, alpha] * (fsp.phi_fl.dx(beta)) * fsp.nu_phi_fl) * ela.detF(fsp.u_n_1) * rmsh.ds_sub_mesh[0]['ds_lr'] \
+            )
 
 
 # step 3 for v_fl_n

@@ -99,7 +99,7 @@ class v_bar_r_Expression( UserExpression ):
         return (1,)
         
 
-
+# M I see only 7 BCs, while for the membrane problem to be well posed one needs 9 
 
 fsp.v_bar_l.interpolate( v_bar_l_Expression( element=fsp.Q_v_bar.ufl_element() ) )
 fsp.v_bar_r.interpolate( v_bar_r_Expression( element=fsp.Q_v_bar.ufl_element() ) )
@@ -114,7 +114,7 @@ bc_w_bar_r = DirichletBC(fsp.Q_mem.sub(1), Constant(0), rmsh.lmsh.mf_sub_meshes[
 
 
 #BCs
-bcs_mem = [bc_v_bar_l, bc_v_bar_r,bc_w_bar_l,bc_w_bar_r]
+bcs_mem = [bc_v_bar_l, bc_v_bar_r, bc_w_bar_l, bc_w_bar_r]
 
 
 # Define variational problem : F_vbar, F_wbar .... F_mu_n_12 are related to the PDEs for v_bar, ..., mu^{n-1/2} respectively .
@@ -212,16 +212,16 @@ F_N =  rpam.parameters["alpha"] / rmsh.r_mesh[1] * (
         # this term constrains mu_n_12 = H(omega_n_12) on the boundary
         # ((geo.H(fsp.psi_n_12, fsp.nu_n_12) - fsp.mu_n_12) * fsp.nu_mu_n_12) * bgeo.sqrt_deth_lr(fsp.psi_n_12)* rmsh.ds_sub_mesh[1]['ds'] \
         #X^1(0)=0
-        ((fsp.X_ref[0] + fsp.U_n_12[0]) * (fsp.nu_U_n_12[0] )\
-        ) * bgeo.sqrt_deth_lr(fsp.psi_n_12) * rmsh.ds_sub_mesh[1]['ds_l']\
+        ( (fsp.X_ref[0] + fsp.U_n_12[0]) * fsp.nu_U_n_12[0] ) * bgeo.sqrt_deth_lr(fsp.psi_n_12) * rmsh.ds_sub_mesh[1]['ds_l']\
         #  second derivative with respect to X^1 of psi =0
-         + fsp.psi_n_12.dx(0).dx(0)* fsp.nu_psi_n_12*bgeo.sqrt_deth_lr(fsp.psi_n_12)* (rmsh.ds_sub_mesh[1]['ds'])
+        # M we discussed that the first derivative of H is different from the second derivative of psi
+        # M fsp.psi_n_12.dx(0).dx(0) is ill-posed, it will produce a spike (see our discussion on the need for an auxiliary variable when taking derivatives of order > 1)
+         + fsp.psi_n_12.dx(0).dx(0) * fsp.nu_psi_n_12*bgeo.sqrt_deth_lr(fsp.psi_n_12)* (rmsh.ds_sub_mesh[1]['ds'])
         )
 
 
 # total functional for the mixed problem
-# F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_nu_psi + F_mu_n_12) + F_N
-F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_mu_n_12 ) +F_N
+F_mem = (F_v_bar + F_w_bar + F_phi + F_v_n + F_w_n + F_U_n_12 + F_mu_n_12 ) + F_N
 
 
 
