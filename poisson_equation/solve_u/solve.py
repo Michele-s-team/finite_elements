@@ -43,6 +43,8 @@ from fenics import *
 import importlib
 import sys
 
+
+
 # add the path where to find the shared modules
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
@@ -51,8 +53,27 @@ import function_spaces as fsp
 import switch_problem as swi
 import variational_problem.utils as var_pr
 
+
+
+
 rmsh = importlib.import_module(swi.rmsh)
 vp = importlib.import_module(swi.vp)
+
+'''# test identity_expression - start
+import calculus.function as fu
+import input_output.utils as io
+import solution_paths as solpath
+
+v = Function(fsp.V)
+
+v.interpolate(fu.identity_expression(rmsh.lmsh.mesh.topology().dim(), element=v.ufl_element()))
+
+io.full_print(v, 'v_test', solpath.xdmf_file_path, solpath.h5_file_path, solpath.csv_files_path,
+              solpath.nodal_values_path)
+
+sys.exit(1)
+# test identity_expression - end
+'''
 
 
 # set the solver parameters here
