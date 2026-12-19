@@ -28,7 +28,7 @@ elif rarg.args.problem == 'disk_vertices_tangent':
     prout_bc = 'print_out_bc_disk_vertices_tangent'
 
 elif rarg.args.problem == 'ring_slice':
-    rmsh = 'mesh.read.ring_slice'
+    rmsh = 'mesh.read.2d.ring.slice.ring_slice'
     vp = 'variational_problem_bc_ring_slice'
     prout_bc = 'print_out_bc_ring_slice'
 

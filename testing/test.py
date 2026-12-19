@@ -147,7 +147,7 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
 
 
 problem_name = 'ring_slice'
-generate_mesh_path = root_path + 'generate_mesh/2d/ring/ring_slice/'
+generate_mesh_path = root_path + 'generate_mesh/2d/ring/slice/'
 checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(commit_a, commit_b,
                                                                      root_path,
                                                                      generate_mesh_path, root_path + case_name,
