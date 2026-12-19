@@ -6,7 +6,7 @@ We imagine looking at the mesh from a point at y=z=0 and x<0 and define left, ri
 Run it with
     python3 generate_mesh.py [path where to read parameters] [output directory]
 Example:
-    clear; clear; PARAMETERS_PATH="/home/fenics/shared/generate_mesh/3d/box_ball"; SOLUTION_PATH="/home/fenics/shared/generate_mesh/3d/box_ball/solution"; rm -rf $SOLUTION_PATH; mkdir $SOLUTION_PATH; python3 generate_mesh.py $PARAMETERS_PATH $SOLUTION_PATH
+    clear; clear; PARAMETERS_PATH="/home/fenics/shared/generate_mesh/3d/box/ball"; SOLUTION_PATH="/home/fenics/shared/generate_mesh/3d/box/ball/solution"; rm -rf $SOLUTION_PATH; mkdir $SOLUTION_PATH; python3 generate_mesh.py $PARAMETERS_PATH $SOLUTION_PATH
 '''
 
 import gmsh
