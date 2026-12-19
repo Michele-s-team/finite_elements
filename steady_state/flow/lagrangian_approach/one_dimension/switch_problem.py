@@ -4,13 +4,13 @@ import runtime_arguments as rarg
 
 if rarg.args.problem == 'line_fixed_nu':
     fsp = 'function_spaces_fixed_nu'
-    rmsh = 'mesh.read.1d.line'
+    rmsh = 'mesh.read.1d.line.line'
     vp = 'variational_problem_bc_line_fixed_nu'
     prout_bc = 'print_out_bc_line_fixed_nu'
 
 elif rarg.args.problem == 'line_solve_nu':
     fsp = 'function_spaces_solve_nu'
-    rmsh = 'mesh.read.1d.line'
+    rmsh = 'mesh.read.1d.line.line'
     vp = 'variational_problem_bc_line_solve_nu'
     prout_bc = 'print_out_bc_line_solve_nu'
 

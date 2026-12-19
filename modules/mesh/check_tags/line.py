@@ -9,7 +9,7 @@ import mesh.utils as msh
 import runtime_arguments as rarg
 import runtime_arguments as rarg
 
-rmsh = importlib.import_module('mesh.read.1d.line')
+rmsh = importlib.import_module('mesh.read.1d.line.line')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 

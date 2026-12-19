@@ -12,7 +12,7 @@ import mesh.test_function as tf
 import mesh.utils as msh
 import runtime_arguments as rarg
 
-rmsh = importlib.import_module('mesh.read.line_vertex')
+rmsh = importlib.import_module('mesh.read.1d.line.vertex.line_vertex')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
