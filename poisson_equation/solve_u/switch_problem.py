@@ -50,11 +50,11 @@ elif rarg.args.problem == 'ring_symmetric':
     vp = 'variational_problem_bc_ring'
     prout_bc = 'print_out_bc_ring'
 
-elif rarg.args.problem == 'ring_with_circle':
+elif rarg.args.problem == 'ring_circle':
 
-    rmsh = 'mesh.read.ring_with_circle'
-    vp = 'variational_problem_bc_ring_with_circle'
-    prout_bc = 'print_out_bc_ring_with_circle'
+    rmsh = 'mesh.read.2d.ring.circle.ring_circle'
+    vp = 'variational_problem_bc_ring_circle'
+    prout_bc = 'print_out_bc_ring_circle'
 
 elif rarg.args.problem == 'square_no_circle':
     rmsh = 'mesh.read.square_no_circle'
