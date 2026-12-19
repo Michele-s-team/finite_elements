@@ -1,7 +1,6 @@
 from fenics import *
 import importlib
 
-from input_output import utils as io
 import mesh.load as lmsh
 import mesh.utils as msh
 import runtime_arguments as rarg

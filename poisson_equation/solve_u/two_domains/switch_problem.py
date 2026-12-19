@@ -3,6 +3,7 @@ import colorama as col
 import runtime_arguments as rarg
 
 if rarg.args.problem == 'square_square':
+    print(f'fszjklghslkjhslfkj')
     fsp = 'function_spaces_square_square'
     rmsh = 'mesh.read.2d.square.square.square_square'
     vp_sub_mesh_0 = 'variational_problem_square_square_sub_mesh_0'
