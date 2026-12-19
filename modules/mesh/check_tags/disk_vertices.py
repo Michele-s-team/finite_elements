@@ -10,7 +10,7 @@ import numpy as np
 import os
 import runtime_arguments as rarg
 
-rmsh = importlib.import_module('mesh.read.disk_vertices')
+rmsh = importlib.import_module('mesh.read.2d.disk.vertices.disk_vertices')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 

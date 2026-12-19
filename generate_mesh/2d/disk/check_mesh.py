@@ -15,7 +15,7 @@ sys.path.append(module_path)
 
 import mesh.load as lmsh
 import mesh.utils as msh
-rmsh = importlib.import_module('mesh.read.disk')
+rmsh = importlib.import_module('mesh.read.2d.disk.disk')
 
 
 import mesh.check_tags.disk

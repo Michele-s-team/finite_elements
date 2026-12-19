@@ -13,17 +13,17 @@ elif rarg.args.problem == 'line_vertex':
     prout_bc = 'print_out_bc_line_vertex'
 
 elif rarg.args.problem == 'disk':
-    rmsh = 'mesh.read.disk'
+    rmsh = 'mesh.read.2d.disk.disk'
     vp = 'variational_problem_bc_disk'
     prout_bc = 'print_out_bc_disk'
 
 elif rarg.args.problem == 'disk_vertices':
-    rmsh = 'mesh.read.disk_vertices'
+    rmsh = 'mesh.read.2d.disk.vertices.disk_vertices'
     vp = 'variational_problem_bc_disk_vertices'
     prout_bc = 'print_out_bc_disk_vertices'
 
 elif rarg.args.problem == 'disk_vertices_tangent':
-    rmsh = 'mesh.read.disk_vertices'
+    rmsh = 'mesh.read.2d.disk.vertices.disk_vertices'
     vp = 'variational_problem_bc_disk_vertices_tangent'
     prout_bc = 'print_out_bc_disk_vertices_tangent'
 
