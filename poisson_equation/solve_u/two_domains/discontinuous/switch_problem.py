@@ -37,7 +37,7 @@ elif rarg.args.problem == 'square_shape_line_d':
 elif rarg.args.problem == 'square_ellipse_circle_a':
 
     fsp = 'function_spaces_one_mesh'
-    rmsh = 'mesh.read.square_ellipse_circle'
+    rmsh = 'mesh.read.2d.square.ellipse.circle.square_ellipse_circle'
     vp = 'variational_problem_bc_square_ellipse_circle_a'
     prout_sol = 'print_out_solution_square_ellipse_circle'
     prout_bc = 'print_out_bc_square_ellipse_circle_a'

@@ -32,11 +32,11 @@ elif rarg.args.problem == 'ring_slice':
     vp = 'variational_problem_bc_ring_slice'
     prout_bc = 'print_out_bc_ring_slice'
 
-elif rarg.args.problem == 'half_circle_with_line':
+elif rarg.args.problem == 'half_circle_line':
 
-    rmsh = 'mesh.read.half_circle_with_line'
-    vp = 'variational_problem_bc_half_circle_with_line'
-    prout_bc = 'print_out_bc_half_circle_with_line'
+    rmsh = 'mesh.read.2d.half_circle_line.half_circle_line'
+    vp = 'variational_problem_bc_half_circle_line'
+    prout_bc = 'print_out_bc_half_circle_line'
 
 elif rarg.args.problem == 'ring':
 
@@ -97,7 +97,7 @@ elif rarg.args.problem == 'square_ellipse':
     prout_bc = 'print_out_bc_square_ellipse'
 
 elif rarg.args.problem == 'square_ellipse_circle':
-    rmsh = 'mesh.read.square_ellipse_circle'
+    rmsh = 'mesh.read.2d.square.ellipse.circle.square_ellipse_circle'
     vp = 'variational_problem_bc_square_ellipse_circle'
     prout_bc = 'print_out_bc_square_ellipse_circle'
 

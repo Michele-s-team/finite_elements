@@ -11,7 +11,7 @@ if rarg.args.problem == 'square_square':
 
 elif rarg.args.problem == 'square_ellipse_circle':
     fsp = 'function_spaces_square_ellipse_circle'
-    rmsh = 'mesh.read.square_ellipse_circle'
+    rmsh = 'mesh.read.2d.square.ellipse.circle.square_ellipse_circle'
     vp_sub_mesh_0 = 'variational_problem_square_ellipse_circle_sub_mesh_0'
     vp_sub_mesh_1 = 'variational_problem_square_ellipse_circle_sub_mesh_1'
     prout_bc = 'print_out_square_ellipse_circle'
