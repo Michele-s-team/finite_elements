@@ -4,7 +4,7 @@ import runtime_arguments as rarg
 
 if rarg.args.problem == 'square_square':
     fsp = 'function_spaces_square_square'
-    rmsh = 'mesh.read.square_square'
+    rmsh = 'mesh.read.2d.square.square.square_square'
     vp_sub_mesh_0 = 'variational_problem_square_square_sub_mesh_0'
     vp_sub_mesh_1 = 'variational_problem_square_square_sub_mesh_1'
     prout_bc = 'print_out_square_square'
