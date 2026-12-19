@@ -5,7 +5,7 @@ IT IS NOT GUARANTEED THAT THIS MESH GENERATES A MESH WITH PERFECT RADIAL SYMMETR
 Run it with
     python3 generate_mesh.py [path where to read parameters] [output directory]
 Example:
-    clear; clear; PARAMETERS_PATH="/home/fenics/shared/generate_mesh/2d/ring/ring_with_lines/"; SOLUTION_PATH="/home/fenics/shared/generate_mesh/2d/ring/ring_with_lines/solution"; rm -rf $SOLUTION_PATH; mkdir $SOLUTION_PATH; python3 generate_mesh.py $PARAMETERS_PATH $SOLUTION_PATH
+    clear; clear; PARAMETERS_PATH="/home/fenics/shared/generate_mesh/2d/ring/lines/"; SOLUTION_PATH="/home/fenics/shared/generate_mesh/2d/ring/lines/solution"; rm -rf $SOLUTION_PATH; mkdir $SOLUTION_PATH; python3 generate_mesh.py $PARAMETERS_PATH $SOLUTION_PATH
 '''
 
 import meshio
