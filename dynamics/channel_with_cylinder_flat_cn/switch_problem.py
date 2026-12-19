@@ -12,7 +12,7 @@ if rarg.args.problem == 'square_no_circle':
 
 
 elif rarg.args.problem == 'square':
-    rmsh = 'mesh.read.square'
+    rmsh = 'mesh.read.2d.square.square'
     vp = 'variational_problem_bc_square'
     vp_pp = 'variational_problem_pp_square'
     prout_bc = 'print_out_bc_square'

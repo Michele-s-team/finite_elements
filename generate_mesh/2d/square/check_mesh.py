@@ -20,7 +20,7 @@ sys.path.append(module_path)
 
 import mesh.load as lmsh
 import mesh.utils as msh
-rmsh = importlib.import_module('mesh.read.square')
+rmsh = importlib.import_module('mesh.read.2d.square.square')
 
 msh.check_mesh_symmetry(lmsh.mesh, rmsh.lmsh.parameters["c_r"])
 

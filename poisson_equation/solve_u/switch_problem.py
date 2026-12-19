@@ -72,17 +72,17 @@ elif rarg.args.problem == 'two_squares_no_circle':
     prout_bc = 'print_out_bc_two_squares_no_circle'
 
 elif rarg.args.problem == 'square':
-    rmsh = 'mesh.read.square'
+    rmsh = 'mesh.read.2d.square.square'
     vp = 'variational_problem_bc_square'
     prout_bc = 'print_out_bc_square'
 
 elif rarg.args.problem == 'square_symmetric_top_bottom':
-    rmsh = 'mesh.read.square'
+    rmsh = 'mesh.read.2d.square.square'
     vp = 'variational_problem_bc_square_symmetric_top_bottom'
     prout_bc = 'print_out_bc_square_symmetric_top_bottom'
 
 elif rarg.args.problem == 'square_symmetric_left_right_top_bottom':
-    rmsh = 'mesh.read.square'
+    rmsh = 'mesh.read.2d.square.square'
     vp = 'variational_problem_bc_square_symmetric_left_right_top_bottom'
     prout_bc = 'print_out_bc_square_symmetric_left_right_top_bottom'
     
