@@ -92,7 +92,7 @@ elif rarg.args.problem == 'square_half_circle':
     prout_bc = 'print_out_bc_square_half_circle'
 
 elif rarg.args.problem == 'square_ellipse':
-    rmsh = 'mesh.read.square_ellipse'
+    rmsh = 'mesh.read.2d.square.ellipse.square_ellipse'
     vp = 'variational_problem_bc_square_ellipse'
     prout_bc = 'print_out_bc_square_ellipse'
 

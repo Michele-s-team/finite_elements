@@ -6,7 +6,7 @@ if rarg.args.problem == 'square':
     rmsh = 'mesh.read.2d.square.square'
 
 elif rarg.args.problem == 'square_ellipse':
-    rmsh = 'mesh.read.square_ellipse'
+    rmsh = 'mesh.read.2d.square.ellipse.square_ellipse'
 
 elif rarg.args.problem == 'square_ellipse_circle':
     rmsh = 'mesh.read.square_ellipse_circle'
