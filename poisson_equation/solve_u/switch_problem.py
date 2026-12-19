@@ -122,7 +122,7 @@ elif rarg.args.problem == 'box_ball':
     prout_bc = 'print_out_bc_box_ball'
     
 elif rarg.args.problem == 'box_surface':
-    rmsh = 'mesh.read.box_surface'
+    rmsh = 'mesh.read.3d.box.surface.box_surface'
     vp = 'variational_problem_bc_box_surface'
     prout_bc = 'print_out_bc_box_surface'
 
