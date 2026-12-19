@@ -3,7 +3,7 @@ import colorama as col
 import runtime_arguments as rarg
 
 if rarg.args.problem == 'ring':
-    rmsh = 'mesh.read.ring'
+    rmsh = 'mesh.read.2d.ring.ring'
     vp = 'variational_problem_bc_ring'
     prout_bc = 'print_out_bc_ring'
 

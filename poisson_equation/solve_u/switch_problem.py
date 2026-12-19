@@ -40,13 +40,13 @@ elif rarg.args.problem == 'half_circle_with_line':
 
 elif rarg.args.problem == 'ring':
 
-    rmsh = 'mesh.read.ring'
+    rmsh = 'mesh.read.2d.ring.ring'
     vp = 'variational_problem_bc_ring'
     prout_bc = 'print_out_bc_ring'
 
 elif rarg.args.problem == 'ring_symmetric':
 
-    rmsh = 'mesh.read.ring'
+    rmsh = 'mesh.read.2d.ring.ring'
     vp = 'variational_problem_bc_ring'
     prout_bc = 'print_out_bc_ring'
 

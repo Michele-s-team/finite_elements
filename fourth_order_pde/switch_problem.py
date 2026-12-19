@@ -13,12 +13,12 @@ elif rarg.args.problem == 'line_vertex_nitsche':
     prout_bc = 'print_out_bc_line_vertex'
 
 elif rarg.args.problem == 'ring_dirichlet':
-    rmsh = 'mesh.read.ring'
+    rmsh = 'mesh.read.2d.ring.ring'
     vp = 'variational_problem_bc_ring_dirichlet'
     prout_bc = 'print_out_bc_ring_dirichlet'
 
 elif rarg.args.problem == 'ring_nitsche':
-    rmsh = 'mesh.read.ring'
+    rmsh = 'mesh.read.2d.ring.ring'
     vp = 'variational_problem_bc_ring_nitsche'
     prout_bc = 'print_out_bc_ring_nitsche'
 

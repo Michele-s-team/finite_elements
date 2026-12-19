@@ -4,13 +4,13 @@ import runtime_arguments as rarg
 
 if rarg.args.problem == 'ring_1':
 
-    rmsh = 'mesh.read.ring'
+    rmsh = 'mesh.read.2d.ring.ring'
     vp = 'variational_problem_bc_ring_1'
     prout_bc = 'print_out_bc_ring_1'
 
 elif rarg.args.problem == 'ring_2':
 
-    rmsh = 'mesh.read.ring'
+    rmsh = 'mesh.read.2d.ring.ring'
     vp = 'variational_problem_bc_ring_2'
     prout_bc = 'print_out_bc_ring_2'
 

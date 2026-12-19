@@ -16,7 +16,7 @@ sys.path.append(module_path)
 
 import mesh.load as lmsh
 import mesh.utils as msh
-rmsh = importlib.import_module('mesh.read.ring')
+rmsh = importlib.import_module('mesh.read.2d.ring.ring')
 
 
 import mesh.check_tags.ring
