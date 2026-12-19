@@ -3,7 +3,7 @@ import colorama as col
 import runtime_arguments as rarg
 
 if rarg.args.problem == 'square_shape_line_a':
-    rmsh = 'mesh.read.square_shape_line'
+    rmsh = 'mesh.read.2d.square.shape_line.square_shape_line'
     vp_I = 'variational_problem_I_bc_square_shape_line_a'
     vp_D = 'variational_problem_D_bc_square_shape_line_a'
     vp_fluid_di = 'variational_problem_fluid_shape_bc_square_shape_line_a'

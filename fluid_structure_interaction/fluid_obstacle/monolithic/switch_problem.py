@@ -7,7 +7,7 @@ if rarg.args.problem == 'square_shape_line_a':
 
     fi = 'files_square_shape_line_a'
     fsp = 'function_spaces_square_shape_line'
-    rmsh = 'mesh.read.square_shape_line'
+    rmsh = 'mesh.read.2d.square.shape_line.square_shape_line'
     vp = 'variational_problem_bc_square_shape_line_a'
     prout_bc = 'print_out_bc_square_shape_line_a'
     prout_ic = 'print_out_ic_square_shape_line'

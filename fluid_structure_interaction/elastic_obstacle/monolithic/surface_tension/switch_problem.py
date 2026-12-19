@@ -11,7 +11,7 @@ if rarg.args.problem == 'square_shape_line_a':
     prout_ic = 'print_out_ic_square_shape_line'
     prout_da = 'print_out_data_square_shape_line'
     prout_sol = 'print_out_solution_square_shape_line'
-    rmsh = 'mesh.read.square_shape_line'
+    rmsh = 'mesh.read.2d.square.shape_line.square_shape_line'
     sh = 'shape_square_shape_line'
     vp = 'variational_problem_bc_square_shape_line_a'
 
