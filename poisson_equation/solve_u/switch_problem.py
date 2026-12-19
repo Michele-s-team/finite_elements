@@ -67,7 +67,7 @@ elif rarg.args.problem == 'square_no_circle_mirror':
     prout_bc = 'print_out_bc_square_no_circle_mirror'
 
 elif rarg.args.problem == 'two_squares_no_circle':
-    rmsh = 'mesh.read.two_squares_no_circle'
+    rmsh = 'mesh.read.2d.square_no_circle.two_squares_no_circle.two_squares_no_circle'
     vp = 'variational_problem_bc_two_squares_no_circle'
     prout_bc = 'print_out_bc_two_squares_no_circle'
 

@@ -45,7 +45,7 @@ elif rarg.args.problem == 'square_ellipse_circle_a':
 elif rarg.args.problem == 'two_squares_no_circle_a':
 
     fsp = 'function_spaces_one_mesh'
-    rmsh = 'mesh.read.two_squares_no_circle'
+    rmsh = 'mesh.read.2d.square_no_circle.two_squares_no_circle.two_squares_no_circle'
     vp = 'variational_problem_bc_two_squares_no_circle_a'
     prout_sol = 'print_out_solution_two_squares_no_circle'
     prout_bc = 'print_out_bc_two_squares_no_circle_a'
@@ -53,7 +53,7 @@ elif rarg.args.problem == 'two_squares_no_circle_a':
 elif rarg.args.problem == 'two_squares_no_circle_b':
 
     fsp = 'function_spaces_one_mesh'
-    rmsh = 'mesh.read.two_squares_no_circle'
+    rmsh = 'mesh.read.2d.square_no_circle.two_squares_no_circle.two_squares_no_circle'
     vp = 'variational_problem_bc_two_squares_no_circle_b'
     prout_sol = 'print_out_solution_two_squares_no_circle'
     prout_bc = 'print_out_bc_two_squares_no_circle_b'
