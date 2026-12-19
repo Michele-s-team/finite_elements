@@ -15,6 +15,6 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-rmsh = importlib.import_module('mesh.read.square_polygon')
+rmsh = importlib.import_module('mesh.read.2d.square.polygon.square_polygon')
 
 import mesh.check_tags.square_polygon

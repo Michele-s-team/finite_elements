@@ -102,7 +102,7 @@ elif rarg.args.problem == 'square_ellipse_circle':
     prout_bc = 'print_out_bc_square_ellipse_circle'
 
 elif rarg.args.problem == 'square_polygon':
-    rmsh = 'mesh.read.square_polygon'
+    rmsh = 'mesh.read.2d.square.polygon.square_polygon'
     vp = 'variational_problem_bc_square_polygon'
     prout_bc = 'print_out_bc_square_polygon'
 

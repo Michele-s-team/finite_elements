@@ -9,7 +9,7 @@ import mesh.utils as msh
 import mesh.test_function as tf
 import runtime_arguments as rarg
 
-rmsh = importlib.import_module('mesh.read.square_polygon')
+rmsh = importlib.import_module('mesh.read.2d.square.polygon.square_polygon')
 
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
