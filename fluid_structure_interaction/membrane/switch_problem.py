@@ -4,7 +4,7 @@ import runtime_arguments as rarg
 
 if rarg.args.problem == 'square_no_circle_line_a':
     fi = 'files_square_no_circle_line_a'
-    rmsh = 'mesh.read.square_no_circle_line'
+    rmsh = 'mesh.read.2d.square_no_circle.line.square_no_circle_line'
     vp_membrane = 'variational_problem_membrane_bc_square_no_circle_line_a'
     vp_mesh = 'variational_problem_mesh_bc_square_no_circle_line_a'
     vp_fluid = 'variational_problem_fluid_bc_square_no_circle_line_a'
