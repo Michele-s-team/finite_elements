@@ -8,7 +8,7 @@ if rarg.args.problem == 'line':
     prout_bc =  'print_out_bc_line'
 
 elif rarg.args.problem == 'square_no_circle':
-    rmsh = 'mesh.read.2d.square_no_circle'
+    rmsh = 'mesh.read.2d.square_no_circle.square_no_circle'
     vp = 'variational_problem_bc_square_no_circle'
     prout_bc =  'print_out_bc_square_no_circle'
 

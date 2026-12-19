@@ -5,7 +5,7 @@ from command import utils as cmd
 import function_spaces as fsp
 import differential_geometry.manifold.geometry as geo
 import physics.utils as phys
-rmsh = importlib.import_module('mesh.read.2d.square_no_circle')
+rmsh = importlib.import_module('mesh.read.2d.square_no_circle.square_no_circle')
 import parameters.read.solution as rpam
 import switch_problem as swi
 
