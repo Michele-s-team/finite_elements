@@ -9,7 +9,7 @@ if rarg.args.problem == 'ring':
     prout_bc = 'print_out_bc_ring'
 
 elif rarg.args.problem == 'square_no_circle_a':
-    rmsh = 'mesh.read.square_no_circle'
+    rmsh = 'mesh.read.2d.square_no_circle'
     vp = 'variational_problem_bc_square_no_circle_a'
     prout_bc = 'print_out_bc_square_no_circle_a'
 

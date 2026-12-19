@@ -18,7 +18,7 @@ sys.path.append(module_path)
 
 import mesh.load as lmsh
 import mesh.utils as msh
-rmsh = importlib.import_module('mesh.read.square_no_circle')
+rmsh = importlib.import_module('mesh.read.2d.square_no_circle')
 
 import mesh.check_tags.square_no_circle
 msh.check_mesh_symmetry(lmsh.mesh, [rmsh.lmsh.parameters["L"]/2, rmsh.lmsh.parameters["h"]/2])

@@ -5,7 +5,7 @@ import runtime_arguments as rarg
 if rarg.args.problem == 'square_no_circle':
 
     fsp = 'function_spaces_bc_square_no_circle'
-    rmsh = 'mesh.read.square_no_circle'
+    rmsh = 'mesh.read.2d.square_no_circle'
     vp = 'variational_problem_bc_square_no_circle'
     prout_bc = 'print_out_bc_square_no_circle'
 
