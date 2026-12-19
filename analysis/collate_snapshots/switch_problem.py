@@ -12,6 +12,6 @@ elif rarg.args.problem == 'square_ellipse_circle':
     rmsh = 'mesh.read.square_ellipse_circle'
 
 elif rarg.args.problem == 'box_ball':
-    rmsh = 'mesh.read.box_ball'
+    rmsh = 'mesh.read.3d.box.ball.box_ball'
 
 print(f'{col.Fore.CYAN}Loaded {rarg.args.problem} problem{col.Style.RESET_ALL}')

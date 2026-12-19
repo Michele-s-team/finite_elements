@@ -8,7 +8,7 @@ import mesh.test_function as tf
 import mesh.utils as msh
 import runtime_arguments as rarg
 
-rmsh = importlib.import_module('mesh.read.box_ball')
+rmsh = importlib.import_module('mesh.read.3d.box.ball.box_ball')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
