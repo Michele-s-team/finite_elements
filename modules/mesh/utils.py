@@ -1680,8 +1680,6 @@ def generate_mesh_ring_slice(r, R, c_r, c_R, theta, resolution, output_file):
     geometry = pygmsh.geo.Geometry()
     model = geometry.__enter__()
 
-    print(f'r = {r}\nr = {R}\nc_r = {c_r}\nc_R = {c_R}\nresolution = {resolution}\noutput directory = {output_file}')
-
     # center points, used to define the arcs
     p_c_r = model.add_point((c_r[0], c_r[1], 0))
     p_c_R = model.add_point((c_R[0], c_R[1], 0))
