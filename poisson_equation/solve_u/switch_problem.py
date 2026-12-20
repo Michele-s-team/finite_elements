@@ -107,7 +107,7 @@ elif rarg.args.problem == 'square_polygon':
     prout_bc = 'print_out_bc_square_polygon'
 
 elif rarg.args.problem == 'ball':
-    rmsh = 'mesh.read.3d.ball'
+    rmsh = 'mesh.read.3d.ball.read'
     vp = 'variational_problem_bc_ball'
     prout_bc = 'print_out_bc_ball'
 
