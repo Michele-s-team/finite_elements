@@ -10,7 +10,7 @@ import mesh.test_function as tf
 import mesh.utils as msh
 import runtime_arguments as rarg
 
-rmsh = importlib.import_module('mesh.read.box_surface')
+rmsh = importlib.import_module('mesh.read.3d.box.surface.read')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 

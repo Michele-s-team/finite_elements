@@ -3,12 +3,12 @@ import colorama as col
 import runtime_arguments as rarg
 
 if rarg.args.problem == 'line_vertex':
-    rmsh = 'mesh.read.line_vertex'
+    rmsh = 'mesh.read.1d.line.vertex.read'
     vp = 'variational_problem_bc_line_vertex'
     prout_bc = 'print_out_bc_line_vertex'
 
 elif rarg.args.problem == 'ring':
-    rmsh = 'mesh.read.ring'
+    rmsh = 'mesh.read.2d.ring.read'
     vp = 'variational_problem_bc_ring'
     prout_bc = 'print_out_bc_ring'
 

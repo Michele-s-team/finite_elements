@@ -6,6 +6,8 @@ import switch_problem as swi
 
 rmsh = importlib.import_module(swi.rmsh)
 
+print(f'****rmsh = {rmsh}')
+
 function_space_degree = 4
 
 Q, V, T = [], [], []

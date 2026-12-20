@@ -7,7 +7,7 @@ if rarg.args.problem == 'box_surface':
 
     fi = 'files_box_surface'
     fsp = 'function_spaces_box_surface'
-    rmsh = 'mesh.read.box_surface'
+    rmsh = 'mesh.read.3d.box.surface.read'
     vp = 'variational_problem_bc_box_surface'
     prout_bc = 'print_out_bc_box_surface'
     prout_ic = 'print_out_ic_box_surface'

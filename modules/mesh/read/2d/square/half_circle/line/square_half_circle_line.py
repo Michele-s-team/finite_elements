@@ -1,0 +1,43 @@
+from fenics import *
+import importlib
+
+from input_output import utils as io
+import mesh.load as lmsh
+import mesh.utils as msh
+import runtime_arguments as rarg
+
+
+# read the triangles
+vf = msh.read_mesh_components(lmsh.mesh, 2, rarg.args.input_directory + "/triangle_mesh.xdmf")
+# read the lines
+cf = msh.read_mesh_components(lmsh.mesh, 1, rarg.args.input_directory + "/line_mesh.xdmf")
+# read the vertices
+sf = msh.read_mesh_components(lmsh.mesh, 0, rarg.args.input_directory + "/vertex_mesh.xdmf")
+
+# radius of the smallest cell in the mesh
+r_mesh = lmsh.mesh.hmin()
+
+
+
+c_r = [0, 0]
+c_1 = [lmsh.parameters["r"], 0]
+c_2 = [-lmsh.parameters["r"], 0]
+
+
+dx = Measure("dx", domain=lmsh.mesh, subdomain_data=vf, subdomain_id=lmsh.parameters["surface_id"])
+ds_line = Measure("ds", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=lmsh.parameters["line_12_id"])
+dS_line_in = Measure("dS", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=lmsh.parameters["line_34_id"])
+dS = Measure("dS", domain=lmsh.mesh)
+ds_arc = Measure("ds", domain=lmsh.mesh, subdomain_data=cf, subdomain_id=lmsh.parameters["arc_21_id"])
+dP_line_in_start = Measure("dP", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=lmsh.parameters["p_1_id"])
+dP_line_in_end = Measure("dP", domain=lmsh.mesh, subdomain_data=sf, subdomain_id=lmsh.parameters["p_2_id"])
+
+ds = ds_line + ds_arc
+
+check_mesh_module = importlib.import_module('mesh.check_tags.half_circle_with_line')
+
+print(f'Module {__file__} called {check_mesh_module.__file__}', flush=True)
+
+boundary = 'on_boundary'
+boundary_line  = 'near(x[1], 0.0)'
+boundary_arc = f'on_boundary && ((x[1] < 0.0) || (near(x[0], {c_1[0]}) || near(x[0], {c_2[0]})))'

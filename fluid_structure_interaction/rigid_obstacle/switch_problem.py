@@ -9,7 +9,7 @@ if rarg.args.problem == 'square_polygon':
     prout_da = 'print_out_data_square_polygon'
     prout_sol = 'print_out_solution_square_polygon'
     prout_forces_on_boundaries = 'print_out_force_on_boundaries_bc_square_polygon'
-    rmsh = 'mesh.read.square_polygon'
+    rmsh = 'mesh.read.2d.square.polygon.read'
     vp_fluid = 'variational_problem_fluid_bc_square_polygon'
     vp_mesh = 'variational_problem_mesh_bc_square_polygon'
     vp_pp = 'variational_problem_pp_square_polygon'
