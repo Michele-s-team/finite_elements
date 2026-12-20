@@ -3,7 +3,7 @@ import colorama as col
 import runtime_arguments as rarg
 
 if rarg.args.problem == 'disk_a':
-    rmsh = 'mesh.read.2d.disk.disk'
+    rmsh = 'mesh.read.2d.disk.read'
     vp = 'variational_problem_bc_disk_a'
     prout_bc = 'print_out_bc_disk_a'
 

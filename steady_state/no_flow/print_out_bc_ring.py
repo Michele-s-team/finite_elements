@@ -9,7 +9,7 @@ import differential_geometry.manifold.geometry as geo
 from input_output import utils as io
 import mesh.utils as msh
 import print_out_solution as prout
-rmsh = importlib.import_module('mesh.read.2d.ring.ring')
+rmsh = importlib.import_module('mesh.read.2d.ring.read')
 import parameters.read.solution as rpam
 import variational_problem_bc_ring as vp
 

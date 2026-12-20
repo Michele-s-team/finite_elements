@@ -8,12 +8,12 @@ if rarg.args.problem == 'line':
     prout_bc = 'print_out_bc_line'
 
 elif rarg.args.problem == 'disk':
-    rmsh = 'mesh.read.2d.disk.disk'
+    rmsh = 'mesh.read.2d.disk.read'
     vp = 'variational_problem_bc_disk'
     prout_bc = 'print_out_bc_disk'
 
 elif rarg.args.problem == 'disk_robin':
-    rmsh = 'mesh.read.2d.disk.disk'
+    rmsh = 'mesh.read.2d.disk.read'
     vp = 'variational_problem_bc_disk_robin'
     prout_bc = 'print_out_bc_disk_robin'
 

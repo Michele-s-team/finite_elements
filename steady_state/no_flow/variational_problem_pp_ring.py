@@ -5,7 +5,7 @@ from command import utils as cmd
 import function_spaces as fsp
 import differential_geometry.manifold.geometry as geo
 import physics.utils as phys
-rmsh = importlib.import_module('mesh.read.2d.ring.ring')
+rmsh = importlib.import_module('mesh.read.2d.ring.read')
 import parameters.read.solution as rpam
 import switch_problem as swi
 
