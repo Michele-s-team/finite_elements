@@ -13,7 +13,7 @@ elif rarg.args.problem == 'disk_vertices_a':
     prout_bc = 'print_out_bc_disk_vertices_a'
 
 elif rarg.args.problem == 'square_a':
-    rmsh = 'mesh.read.2d.square.square'
+    rmsh = 'mesh.read.2d.square.read'
     vp = 'variational_problem_bc_square_a'
     prout_bc = 'print_out_bc_square_a'
 

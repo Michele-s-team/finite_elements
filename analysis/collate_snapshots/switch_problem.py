@@ -3,7 +3,7 @@ import colorama as col
 import runtime_arguments as rarg
 
 if rarg.args.problem == 'square':
-    rmsh = 'mesh.read.2d.square.square'
+    rmsh = 'mesh.read.2d.square.read'
 
 elif rarg.args.problem == 'square_ellipse':
     rmsh = 'mesh.read.2d.square.ellipse.square_ellipse'
