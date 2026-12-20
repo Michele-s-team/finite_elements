@@ -460,7 +460,7 @@ for n in range(rpam.parameters['num_steps']):
 
         #4.4.1.2.1 set u_input
 
-        msh.interpolate_dg(fsp.y, fu.identity_expression())
+        msh.interpolate_dg(fsp.y, fu.identity_expression(rmsh.lmsh.mesh[0].topology().dim(), element=fsp.y.ufl_element()))
 
 
         '''

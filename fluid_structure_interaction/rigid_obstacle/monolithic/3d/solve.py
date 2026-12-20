@@ -370,7 +370,7 @@ for n in range(rpam.parameters['num_steps']):
 
         fsp.assigner.assign(fsp.psi, [fsp.theta_0, fsp.omega_0, fsp.v_0, fsp.sigma_0, fsp.u_0, fsp.u_dot_0])
 
-        msh.interpolate_dg(fsp.y, fu.identity_expression_3d())
+        msh.interpolate_dg(fsp.y, fu.identity_expression(rmsh.lmsh.mesh.topology().dim(), element=fsp.y.ufl_element()))
 
         #5.4.3 clean up
 

@@ -566,29 +566,20 @@ Return values:
 '''
 
 class identity_expression(UserExpression):
+
+    def __init__(self, dim, **kwargs):
+
+        # set `self.dim` equal to `dim`
+        self.dim = dim
+
+        # call constructor of the parent class `UserExpression`
+        super().__init__(**kwargs)
+
     def eval(self, values, x):
 
-        values[0] = x[0] 
-        values[1] = x[1] 
+        for i in range(self.dim):
+            values[i] = x[i] 
         
     def value_shape(self):
-        return (2,)
+        return (self.dim,)
 
-
-'''
-class defining the identity function expression in three dimensions
-Input values:
-    - 'x': [x_0, x_1, x_2] the input coordinates
-Return values: 
-    - 'x'
-'''
-
-class identity_expression_3d(UserExpression):
-    def eval(self, values, x):
-
-        values[0] = x[0] 
-        values[1] = x[1] 
-        values[2] = x[2] 
-        
-    def value_shape(self):
-        return (3,)

@@ -147,7 +147,7 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
 
 
 problem_name = 'ring_slice'
-generate_mesh_path = root_path + 'generate_mesh/2d/ring/ring_slice/'
+generate_mesh_path = root_path + 'generate_mesh/2d/ring/slice/'
 checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(commit_a, commit_b,
                                                                      root_path,
                                                                      generate_mesh_path, root_path + case_name,
@@ -155,8 +155,8 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
                                                                      mesh_solution_path_a, problem_solution_path_a, mesh_solution_path_b, problem_solution_path_b,
                                                                      'generate_mesh', 'generate_mesh', generate_mesh_path, generate_mesh_path, problem_name, problem_name, success)
 
-problem_name = 'half_circle_with_line'
-generate_mesh_path = root_path + 'generate_mesh/2d/half_circle_with_line/'
+problem_name = 'half_circle_line'
+generate_mesh_path = root_path + 'generate_mesh/2d/half_circle_line/'
 checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(commit_a, commit_b,
                                                                      root_path,
                                                                      generate_mesh_path, root_path + case_name,
@@ -182,8 +182,8 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
                                                                      mesh_solution_path_a, problem_solution_path_a, mesh_solution_path_b, problem_solution_path_b,
                                                                      'generate_mesh', 'generate_mesh',  generate_mesh_path, generate_mesh_path, problem_name, problem_name, success)
 
-problem_name = 'ring_with_circle'
-generate_mesh_path = root_path + 'generate_mesh/2d/ring/ring_with_circle/'
+problem_name = 'ring_circle'
+generate_mesh_path = root_path + 'generate_mesh/2d/ring/circle/'
 checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(commit_a, commit_b,
                                                                      root_path,
                                                                      generate_mesh_path, root_path + case_name,
@@ -311,7 +311,7 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
                                                                      'generate_mesh', 'generate_mesh', generate_mesh_path, generate_mesh_path, problem_name, problem_name, success)
 
 problem_name = 'box_ball'
-generate_mesh_path = root_path + 'generate_mesh/3d/box_ball/'
+generate_mesh_path = root_path + 'generate_mesh/3d/box/ball/'
 checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(commit_a, commit_b,
                                                                      root_path,
                                                                      generate_mesh_path, root_path + case_name,
@@ -978,7 +978,7 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
                                                                      'generate_mesh', 'generate_mesh', generate_mesh_path, generate_mesh_path, problem_name, problem_name, success)
 
 problem_name = 'box_ball'
-generate_mesh_path =root_path + 'generate_mesh/3d/box_ball'
+generate_mesh_path =root_path + 'generate_mesh/3d/box/ball'
 checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(commit_a, commit_b,
                                                                      root_path,
                                                                      generate_mesh_path, root_path + case_name,

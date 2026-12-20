@@ -109,7 +109,7 @@ class v_tobofrba_expression(UserExpression):
 
 msh.interpolate_dg(fsp.v_le, v_le_expression())
 msh.interpolate_dg(fsp.v_tobofrba, v_tobofrba_expression())
-msh.interpolate_dg(fsp.y, fu.identity_expression_3d())
+msh.interpolate_dg(fsp.y, fu.identity_expression(rmsh.lmsh.mesh.topology().dim(), element=fsp.y.ufl_element()))
 
 
 bcs = []

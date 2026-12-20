@@ -26,7 +26,7 @@ C[i][j] = {C_{ij}}_{Decomposition of deformation field}
 chi = \chi_{Decomposition of deformation field}
 '''
 
-msh.interpolate_dg(fsp.y, fu.identity_expression())
+msh.interpolate_dg(fsp.y, fu.identity_expression(rmsh.lmsh.mesh[0].topology().dim(), element=fsp.y.ufl_element()))
 
 # 1. compute c
 c = [msh.average_wrt_measure(fsp.y[i], rmsh.dx_mesh[0]['dx_shape']) for i in range(2)]
