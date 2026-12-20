@@ -9,7 +9,7 @@ import mesh.test_function as tf
 import mesh.utils as msh
 import runtime_arguments as rarg
 
-rmsh = importlib.import_module('mesh.read.2d.ring.circle.ring_circle')
+rmsh = importlib.import_module('mesh.read.2d.ring.circle.read')
 
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 

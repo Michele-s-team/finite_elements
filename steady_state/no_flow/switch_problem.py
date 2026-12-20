@@ -4,22 +4,22 @@ import runtime_arguments as rarg
 
 if rarg.args.problem == 'ring':
 
-    rmsh = 'mesh.read.2d.ring.ring'
+    rmsh = 'mesh.read.2d.ring.read'
     vp = 'variational_problem_bc_ring'
     prout_bc = 'print_out_bc_ring'
 
 elif rarg.args.problem == 'square_no_circle_a':
-    rmsh = 'mesh.read.2d.square_no_circle.square_no_circle'
+    rmsh = 'mesh.read.2d.square_no_circle.read'
     vp = 'variational_problem_bc_square_no_circle_a'
     prout_bc = 'print_out_bc_square_no_circle_a'
 
 elif rarg.args.problem == 'square_a':
-    rmsh = 'mesh.read.2d.square.square'
+    rmsh = 'mesh.read.2d.square.read'
     vp = 'variational_problem_bc_square_a'
     prout_bc =  'print_out_bc_square_a'
 
 elif rarg.args.problem == 'square_b':
-    rmsh = 'mesh.read.2d.square.square'
+    rmsh = 'mesh.read.2d.square.read'
     vp = 'variational_problem_bc_square_b'
     prout_bc =  'print_out_bc_square_b'
 

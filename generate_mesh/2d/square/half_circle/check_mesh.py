@@ -16,7 +16,7 @@ sys.path.append(module_path)
 
 import mesh.load as lmsh
 import mesh.utils as msh
-rmsh = importlib.import_module('mesh.read.2d.square.half_circle.square_half_circle')
+rmsh = importlib.import_module('mesh.read.2d.square.half_circle.read')
 
 import mesh.check_tags.square_half_circle
 
