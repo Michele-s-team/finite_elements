@@ -8,7 +8,7 @@ if rarg.args.problem == 'line':
     prout_bc = 'print_out_bc_line'
     
 elif rarg.args.problem == 'line_vertex':
-    rmsh = 'mesh.read.1d.line.vertex.line_vertex'
+    rmsh = 'mesh.read.1d.line.vertex.read'
     vp = 'variational_problem_bc_line_vertex'
     prout_bc = 'print_out_bc_line_vertex'
 
@@ -18,17 +18,17 @@ elif rarg.args.problem == 'disk':
     prout_bc = 'print_out_bc_disk'
 
 elif rarg.args.problem == 'disk_vertices':
-    rmsh = 'mesh.read.2d.disk.vertices.disk_vertices'
+    rmsh = 'mesh.read.2d.disk.vertices.read'
     vp = 'variational_problem_bc_disk_vertices'
     prout_bc = 'print_out_bc_disk_vertices'
 
 elif rarg.args.problem == 'disk_vertices_tangent':
-    rmsh = 'mesh.read.2d.disk.vertices.disk_vertices'
+    rmsh = 'mesh.read.2d.disk.vertices.read'
     vp = 'variational_problem_bc_disk_vertices_tangent'
     prout_bc = 'print_out_bc_disk_vertices_tangent'
 
 elif rarg.args.problem == 'ring_slice':
-    rmsh = 'mesh.read.2d.ring.slice.ring_slice'
+    rmsh = 'mesh.read.2d.ring.slice.read'
     vp = 'variational_problem_bc_ring_slice'
     prout_bc = 'print_out_bc_ring_slice'
 
@@ -52,7 +52,7 @@ elif rarg.args.problem == 'ring_symmetric':
 
 elif rarg.args.problem == 'ring_circle':
 
-    rmsh = 'mesh.read.2d.ring.circle.ring_circle'
+    rmsh = 'mesh.read.2d.ring.circle.read'
     vp = 'variational_problem_bc_ring_circle'
     prout_bc = 'print_out_bc_ring_circle'
 
@@ -67,7 +67,7 @@ elif rarg.args.problem == 'square_no_circle_mirror':
     prout_bc = 'print_out_bc_square_no_circle_mirror'
 
 elif rarg.args.problem == 'two_squares_no_circle':
-    rmsh = 'mesh.read.2d.square_no_circle.two_squares_no_circle.two_squares_no_circle'
+    rmsh = 'mesh.read.2d.square_no_circle.two_squares_no_circle.read'
     vp = 'variational_problem_bc_two_squares_no_circle'
     prout_bc = 'print_out_bc_two_squares_no_circle'
 
@@ -87,12 +87,12 @@ elif rarg.args.problem == 'square_symmetric_left_right_top_bottom':
     prout_bc = 'print_out_bc_square_symmetric_left_right_top_bottom'
     
 elif rarg.args.problem == 'square_half_circle':
-    rmsh = 'mesh.read.2d.square.half_circle.square_half_circle'
+    rmsh = 'mesh.read.2d.square.half_circle.read'
     vp = 'variational_problem_bc_square_half_circle'
     prout_bc = 'print_out_bc_square_half_circle'
 
 elif rarg.args.problem == 'square_ellipse':
-    rmsh = 'mesh.read.2d.square.ellipse.square_ellipse'
+    rmsh = 'mesh.read.2d.square.ellipse.read'
     vp = 'variational_problem_bc_square_ellipse'
     prout_bc = 'print_out_bc_square_ellipse'
 
@@ -102,7 +102,7 @@ elif rarg.args.problem == 'square_ellipse_circle':
     prout_bc = 'print_out_bc_square_ellipse_circle'
 
 elif rarg.args.problem == 'square_polygon':
-    rmsh = 'mesh.read.2d.square.polygon.square_polygon'
+    rmsh = 'mesh.read.2d.square.polygon.read'
     vp = 'variational_problem_bc_square_polygon'
     prout_bc = 'print_out_bc_square_polygon'
 
@@ -117,12 +117,12 @@ elif rarg.args.problem == 'box':
     prout_bc = 'print_out_bc_box'
 
 elif rarg.args.problem == 'box_ball':
-    rmsh = 'mesh.read.3d.box.ball.box_ball'
+    rmsh = 'mesh.read.3d.box.ball.read'
     vp = 'variational_problem_bc_box_ball'
     prout_bc = 'print_out_bc_box_ball'
     
 elif rarg.args.problem == 'box_surface':
-    rmsh = 'mesh.read.3d.box.surface.box_surface'
+    rmsh = 'mesh.read.3d.box.surface.read'
     vp = 'variational_problem_bc_box_surface'
     prout_bc = 'print_out_bc_box_surface'
 

@@ -13,7 +13,7 @@ import sys
 module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
-rmsh = importlib.import_module('mesh.read.2d.square.read.square_square')
+rmsh = importlib.import_module('mesh.read.2d.square.read.read')
 
 import mesh.check_tags.square_square
 

@@ -16,7 +16,7 @@ import mesh.test_function as tf
 import mesh.utils as msh
 import runtime_arguments as rarg
 
-rmsh = importlib.import_module('mesh.read.2d.square.shape_line.square_shape_line')
+rmsh = importlib.import_module('mesh.read.2d.square.shape_line.read
 print(f'Module {__file__} called {rmsh.__file__}', flush=True)
 
 integral_exact = [''] * lmsh.parameters['n_meshes']
