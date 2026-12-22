@@ -1,2 +1,2 @@
-T,rho,mu,num_steps
-1e-3,1.0,1e-4,10
+T,rho,mu,num_steps,print_out_stride
+1e-3,1.0,1e-4,10,1
