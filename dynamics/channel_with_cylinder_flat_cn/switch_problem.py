@@ -27,4 +27,13 @@ elif rarg.args.problem == 'square_half_circle':
     prout_da = 'print_out_data_square_half_circle'
     prout_forces_on_boundaries = 'print_out_force_on_boundaries_bc_square_half_circle'
 
+
+elif rarg.args.problem == 'box_ball':
+    rmsh = 'mesh.read.3d.box.ball.read'
+    vp = 'variational_problem_bc_box_ball'
+    vp_pp = 'variational_problem_pp_box_ball'
+    prout_bc = 'print_out_bc_box_ball'
+    prout_da = 'print_out_data_box_ball'
+    prout_forces_on_boundaries = 'print_out_force_on_boundaries_bc_box_ball'
+
 print(f'{col.Fore.CYAN}Loaded {rarg.args.problem} problem{col.Style.RESET_ALL}')
