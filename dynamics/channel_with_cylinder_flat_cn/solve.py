@@ -24,7 +24,6 @@ sys.path.append(module_path)
 
 import function_spaces as fsp
 import parameters.read.solution as rpam
-import runtime_arguments as rarg
 import switch_problem as swi
 import variational_problem.utils as var_pr
 import print_out_solution as pr_sol
