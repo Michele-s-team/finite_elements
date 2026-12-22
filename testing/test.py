@@ -965,8 +965,8 @@ checks[case_name + '_' + problem_name] = utest.test_generate_mesh_and_solve(comm
 
 
 
-# Test dynamics/channel_with_cylinder_flat_icps
-case_name = 'dynamics/channel_with_cylinder_flat_icps'
+# Test dynamics/channel_with_cylinder_flat_ipcs
+case_name = 'dynamics/channel_with_cylinder_flat_ipcs'
 
 problem_name = 'square'
 generate_mesh_path = root_path + 'generate_mesh/2d/square/'
