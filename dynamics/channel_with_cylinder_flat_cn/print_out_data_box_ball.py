@@ -18,15 +18,12 @@ vp = importlib.import_module(swi.vp)
 i, j, k, l = ufl.indices( 4 )
 
 # create the path for the csv file if it does not exist
-filename_data = rarg.args.output_directory + '/data.csv'
+filename_data = os.path.join(rarg.args.output_directory, 'data.csv')
 os.makedirs(os.path.dirname(filename_data), exist_ok=True)
 
 csvfile = open(filename_data, 'a', newline='' )
 fieldnames = [ \
-    'step',
-    'dTdt_L',
-    'dTdt_R',
-    '(dTdt_L - dTdt_R)/|(dTdt_L + dTdt_R)/2.0|'
+    'step'
     ]
 writer = csv.DictWriter( csvfile, fieldnames=fieldnames )
 writer.writeheader()
@@ -35,29 +32,9 @@ writer.writeheader()
 # this function prints out some useful data
 def print_data(step):
 
-    # I estimate sigma_n from sigma_n_12 by adding the estimated increment across dt/2
-    sigma_n = fsp.sigma_n_12 + (fsp.sigma_n_12 - fsp.sigma_n_32)/2.0
-
-
-    dTdt_L = assemble( ( \
-                rpam.parameters['rho']/2.0 * (fsp.v_n[i] * fsp.v_n[i] - fsp.v_n_1[i] * fsp.v_n_1[i])/vp.dt \
-                + fsp.v_n[i] * ( rpam.parameters['rho']/2.0 * fsp.v_n[j] * fsp.v_n[j] ).dx(i)
-            ) * rmsh.dx)
-
-    dTdt_R = (assemble( ( \
-                            bgeo.facet_normal[i] * fsp.v_n[j] * flu.sigma(fsp.v_n, sigma_n, rpam.parameters['mu'])[i, j]
-                        ) * rmsh.ds) \
-                        - assemble( ( rpam.parameters['mu']/2.0 * (fsp.v_n[i].dx(j) + fsp.v_n[j].dx(i)) * (fsp.v_n[j].dx(i) + fsp.v_n[i].dx(j)) ) * rmsh.dx))
-    
     writer.writerows( [{ \
         fieldnames[0]: \
-            step,\
-        fieldnames[1]: \
-            dTdt_L,\
-        fieldnames[2]: \
-            dTdt_R,\
-        fieldnames[3]: \
-            (dTdt_L - dTdt_R)/abs((dTdt_L + dTdt_R)/2.0),\
+            step
         }] )
 
     csvfile.flush()
