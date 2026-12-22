@@ -12,7 +12,6 @@ Examples:
 
 """
 
-import colorama as col
 import dolfin
 from fenics import *
 import importlib

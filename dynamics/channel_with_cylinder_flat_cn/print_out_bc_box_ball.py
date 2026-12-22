@@ -38,12 +38,16 @@ def print_bcs():
     writer.writerows( [{ \
         fieldnames[0]: \
             (sqrt( assemble( (fsp.v_[i] - vp.v__profile_le[i])  * (fsp.v_[i] - vp.v__profile_le[i]) * rmsh.ds_le ) + assemble( fsp.v_[i] * fsp.v_[i] * (rmsh.ds_tobo + rmsh.ds_frba + rmsh.ds_sphere) ) ) / \
-             assemble( Constant( 1.0 ) * (rmsh.ds_le + rmsh.ds_tobo + rmsh.ds_frba + rmsh.ds_sphere) )), \
+            (assemble( Constant( 1.0 ) * rmsh.ds_le ) \
+            + assemble( Constant( 1.0 ) * (rmsh.ds_tobo + rmsh.ds_frba) ) \
+            + assemble( Constant( 1.0 ) * rmsh.ds_sphere ) ) ), \
         fieldnames[1]: \
             sqrt( (assemble( (bgeo.facet_normal[i] * (fsp.phi.dx( i ))) ** 2 * rmsh.ds_le ) \
             + assemble( (bgeo.facet_normal[i] * (fsp.phi.dx( i ))) ** 2 * (rmsh.ds_tobo + rmsh.ds_frba) ) \
             + assemble( (bgeo.facet_normal[i] * (fsp.phi.dx( i ))) ** 2 * rmsh.ds_sphere )) \
-            / assemble( Constant( 1.0 ) * (rmsh.ds_le + rmsh.ds_tobo + rmsh.ds_frba + rmsh.ds_sphere) ) ), \
+            / (assemble( Constant( 1.0 ) * rmsh.ds_le ) \
+                        + assemble( Constant( 1.0 ) * (rmsh.ds_tobo + rmsh.ds_frba) ) \
+                        + assemble( Constant( 1.0 ) * rmsh.ds_sphere ) ) ), \
         fieldnames[2]: \
             msh.average_wrt_measure(sqrt(fsp.phi**2), rmsh.ds_ri) \
         }] )
