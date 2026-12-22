@@ -11,11 +11,7 @@ rmsh = importlib.import_module(swi.rmsh)
 
 i, j, k, l = ufl.indices(4)
 
-# rpam.parameters['T'] = 1e-2  # final time
-# num_steps = 10 # number of time steps
-dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
-# rpam.parameters['mu'] = 0.001  # dynamic viscosity
-# rpam.parameters['rho'] = 1  # density
+dt = rpam.parameters['T'] / rpam.parameters['num_steps']
 
 f = Constant((0, 0))
 
