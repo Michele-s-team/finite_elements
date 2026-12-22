@@ -21,7 +21,6 @@ For box_ball problem one gets turbulent behavior with
 """
 
 import colorama as col
-import dolfin
 from fenics import *
 import importlib
 import sys
