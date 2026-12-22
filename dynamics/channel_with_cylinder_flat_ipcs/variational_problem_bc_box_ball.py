@@ -5,24 +5,21 @@ import ufl as ufl
 
 import differential_geometry.boundary.geometry as bgeo
 import function_spaces as fsp
+import parameters.read.solution as rpam
 import switch_problem as swi
 
 rmsh = importlib.import_module(swi.rmsh)
 
 i, j, k, l = ufl.indices(4)
 
-T = 1e-3 # final time
-num_steps = 10  # number of time steps
-dt = T / num_steps  # time step size
-mu = 1e-4  # dynamic viscosity
-rho = 1  # density
+# rpam.parameters['T'] = 1e-3 # final time
+# rpam.parameters['num_steps'] = 10  # number of time steps
+dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
+# rpam.parameters['mu'] = 1e-4  # dynamic viscosity
+# rpam.parameters['rho'] = 1  # density
 
 f = Constant((0, 0, 0))
 
-print("L = ", rmsh.lmsh.parameters["L"])
-print("mu = ", mu)
-print("T = ", T)
-print("N = ", num_steps)
 
 # Define inflow profile
 u_bar_le_profile = Expression((f'4.0*1.5*x[1]*({rmsh.lmsh.parameters["L"][1]} - x[1]) / pow({rmsh.lmsh.parameters["L"][1]}, 2) * 4.0*1.5*x[2]*({rmsh.lmsh.parameters["L"][2]} - x[2]) / pow({rmsh.lmsh.parameters["L"][2]}, 2)', '0', '0'), degree=2)
@@ -44,14 +41,14 @@ def epsilon(u):
 
 # Define stress tensor
 def sigma(u, p):
-    return 2 * mu * epsilon(u) - p * Identity(len(u))
+    return 2 * rpam.parameters['mu'] * epsilon(u) - p * Identity(len(u))
 
 
 # Define variational problem for step 1
-F1 = rho * dot((fsp.u - fsp.u_n) / dt, fsp.v) * rmsh.dx \
-     + rho * dot(dot(fsp.u_n, nabla_grad(fsp.u_n)), fsp.v) * rmsh.dx \
+F1 = rpam.parameters['rho'] * dot((fsp.u - fsp.u_n) / dt, fsp.v) * rmsh.dx \
+     + rpam.parameters['rho'] * dot(dot(fsp.u_n, nabla_grad(fsp.u_n)), fsp.v) * rmsh.dx \
      + inner(sigma(fsp.U, fsp.p_n), epsilon(fsp.v)) * rmsh.dx \
-     + dot(fsp.p_n * bgeo.facet_normal, fsp.v) * rmsh.ds - dot(mu * nabla_grad(fsp.U) * bgeo.facet_normal, fsp.v) * rmsh.ds \
+     + dot(fsp.p_n * bgeo.facet_normal, fsp.v) * rmsh.ds - dot(rpam.parameters['mu'] * nabla_grad(fsp.U) * bgeo.facet_normal, fsp.v) * rmsh.ds \
      - dot(f, fsp.v) * rmsh.dx
 a1 = lhs(F1)
 L1 = rhs(F1)
