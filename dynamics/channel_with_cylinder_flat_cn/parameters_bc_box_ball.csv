@@ -1,2 +1,2 @@
-T,num_steps,mu,rho,v__l_const,print_out_stride,quadrature_degree
-0.1,10,0.001,1.0,1.0,1,4
+T,num_steps,mu,rho,v__l_const,print_out_stride,quadrature_degree,code,problem
+10,100000,1e-3,1.0,1.0,100,4,~/Documents/finite_elements/dynamics/channel_with_cylinder_flat_cn/solve.py,box_ball
