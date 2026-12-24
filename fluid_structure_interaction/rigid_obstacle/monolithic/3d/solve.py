@@ -23,6 +23,7 @@ import numpy as np
 import os
 import pymeshlab
 import sys
+import time
 import trimesh
 from trimesh import transformations as tr
 
@@ -221,7 +222,12 @@ do_remesh = False
 os.system(f'mkdir -p {solpath.snapshots_mesh_path}')
 os.system(f'cp -r {rarg.args.input_directory} {os.path.join(solpath.snapshots_mesh_path, f"mesh_n_{step}")}')
 
+solver = var_pr.build_vp(vp.F, fsp.psi, vp.bcs, fsp.J_psi, parameters=params)
+
 for n in range(rpam.parameters['num_steps']):
+
+    start_time = time.time()
+
 
     #4.1 Update current time
 
@@ -234,18 +240,18 @@ for n in range(rpam.parameters['num_steps']):
 
     if step <= rpam.parameters['n_hold']:
         
-        cont.pressure_scale = Constant(0.0)
+        cont.pressure_scale.assign(Constant(0.0))
     
     elif step <= rpam.parameters['n_hold'] + rpam.parameters['n_ramp']:
     
-        cont.pressure_scale = Constant((step - rpam.parameters['n_hold']) / rpam.parameters['n_ramp'])
+        cont.pressure_scale.assign( Constant((step - rpam.parameters['n_hold']) / rpam.parameters['n_ramp']))
     
     else:
-        cont.pressure_scale = Constant(1.0)
+        cont.pressure_scale.assign(Constant(1.0))
         
-    vp = importlib.reload(importlib.import_module(swi.vp))  
+    # vp = importlib.reload(importlib.import_module(swi.vp))  
 
-    var_pr.solve_vp(vp.F, fsp.psi, vp.bcs, fsp.J_psi, parameters=params)
+    solver.solve()
 
     print('... done.', flush=True)
 
@@ -349,6 +355,9 @@ for n in range(rpam.parameters['num_steps']):
         pr_da = importlib.reload(pr_da)
         pr_sol = importlib.reload(pr_sol)
 
+        vp = importlib.reload(importlib.import_module(swi.vp)) 
+        solver = var_pr.build_vp(vp.F, fsp.psi, vp.bcs, fsp.J_psi, parameters=params)
+
         #5.4 transfer the values stored in the _old fields to the fields defined on the new mesh
 
 
@@ -408,6 +417,10 @@ for n in range(rpam.parameters['num_steps']):
         pr_sol.print_solution(t, step)
 
     print("\t%.2f %%" % (100.0 * (t / rpam.parameters['T'])), flush=True)
+
+    stop_time = time.time()
+
+    print(f'time = {stop_time - start_time}')
     
 
 print("... done.", flush=True)
