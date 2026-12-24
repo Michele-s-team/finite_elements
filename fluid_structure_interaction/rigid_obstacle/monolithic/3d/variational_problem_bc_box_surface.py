@@ -172,7 +172,7 @@ F_sigma_n = msh.ufl_conditional_form(
                                     )  * rmsh.dx \
     + rpam.parameters['alpha']/rmsh.r_mesh * (\
         msh.jump(fsp.sigma_n, bgeo.facet_normal)[i] * msh.jump(fsp.nu_sigma_n, bgeo.facet_normal)[i] * rmsh.dS_I_box + \
-        fsp.sigma_n * fsp.nu_sigma_n * rmsh.ds_leri \
+        fsp.sigma_n * fsp.nu_sigma_n * rmsh.ds_ri \
     )
 
 
