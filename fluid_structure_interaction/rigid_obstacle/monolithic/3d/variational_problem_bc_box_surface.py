@@ -140,7 +140,8 @@ F_v_n = msh.ufl_conditional_form(
             msh.jump(fsp.nu_v_n[i], bgeo.facet_normal)[k] * msh.average( ela.detF(fsp.u_n) * ela.G(fsp.u_n)[k, j] * flu.sigma_ale(fsp.v_n, fsp.sigma_n, fsp.u_n, rpam.parameters['mu'])[i, j] ) \
         ) * rmsh.dS_I_box \
         - ( \
-                bgeo.facet_normal[l] * ela.G(fsp.u_n)[l, j] * flu.sigma_ale(fsp.v_n, fsp.sigma_n, fsp.u_n, rpam.parameters['mu'])[i, j] * fsp.nu_v_n[i] * ela.detF(fsp.u_n) * rmsh.ds_le + \
+                bgeo.facet_normal[l] * ela.G(fsp.u_n)[l, 1] * flu.sigma_ale(fsp.v_n, fsp.sigma_n, fsp.u_n, rpam.parameters['mu'])[i, 1] * fsp.nu_v_n[i] * ela.detF(fsp.u_n) * rmsh.ds_le + \
+                bgeo.facet_normal[l] * ela.G(fsp.u_n)[l, 2] * flu.sigma_ale(fsp.v_n, fsp.sigma_n, fsp.u_n, rpam.parameters['mu'])[i, 2] * fsp.nu_v_n[i] * ela.detF(fsp.u_n) * rmsh.ds_le + \
                 bgeo.facet_normal[l] * ela.G(fsp.u_n)[l, j] * flu.sigma_ale(fsp.v_n, fsp.sigma_n, fsp.u_n, rpam.parameters['mu'])[i, j] * fsp.nu_v_n[i] * ela.detF(fsp.u_n) * rmsh.ds_tobofrba + \
                 bgeo.facet_normal[l] * ela.G(fsp.u_n)[l, 1] * flu.sigma_ale(fsp.v_n, fsp.sigma_n, fsp.u_n, rpam.parameters['mu'])[i, 1] * fsp.nu_v_n[i] * ela.detF(fsp.u_n) * rmsh.ds_ri + \
                 bgeo.facet_normal[l] * ela.G(fsp.u_n)[l, 2] * flu.sigma_ale(fsp.v_n, fsp.sigma_n, fsp.u_n, rpam.parameters['mu'])[i, 2] * fsp.nu_v_n[i] * ela.detF(fsp.u_n) * rmsh.ds_ri + \
@@ -148,7 +149,7 @@ F_v_n = msh.ufl_conditional_form(
            ) \
         + rpam.parameters['alpha']/rmsh.r_mesh * ( \
             msh.jump(fsp.v_n[i], bgeo.facet_normal)[j] * msh.jump(fsp.nu_v_n[i], bgeo.facet_normal)[j] * rmsh.dS_I_box \
-            + (fsp.v_n[i] - fsp.v_le[i]) * fsp.nu_v_n[i] * rmsh.ds_le \
+            # + (fsp.v_n[i] - fsp.v_le[i]) * fsp.nu_v_n[i] * rmsh.ds_le \
             + (fsp.v_n[i] - fsp.v_tobofrba[i]) * fsp.nu_v_n[i] * rmsh.ds_tobofrba \
         ) \
         + rpam.parameters['alpha_surface']/rmsh.r_mesh * (\
@@ -171,7 +172,7 @@ F_sigma_n = msh.ufl_conditional_form(
                                     )  * rmsh.dx \
     + rpam.parameters['alpha']/rmsh.r_mesh * (\
         msh.jump(fsp.sigma_n, bgeo.facet_normal)[i] * msh.jump(fsp.nu_sigma_n, bgeo.facet_normal)[i] * rmsh.dS_I_box + \
-        fsp.sigma_n * fsp.nu_sigma_n * rmsh.ds_ri \
+        fsp.sigma_n * fsp.nu_sigma_n * rmsh.ds_leri \
     )
 
 

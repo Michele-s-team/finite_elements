@@ -126,9 +126,9 @@ params = {
 }
 
 PETScOptions.clear()
-PETScOptions.set('snes_lag_jacobian', 5)                  # refactorize every 5 Newton iterations...
+PETScOptions.set('snes_lag_jacobian', 10**8)                  # refactorize every 5 Newton iterations...
 PETScOptions.set('snes_lag_jacobian_persists', True)      # ...counted across time steps
-PETScOptions.set('snes_lag_preconditioner', 5)
+PETScOptions.set('snes_lag_preconditioner', 1)
 PETScOptions.set('snes_lag_preconditioner_persists', True)
 PETScOptions.set('snes_monitor')
 
