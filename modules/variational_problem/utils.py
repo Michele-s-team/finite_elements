@@ -23,6 +23,10 @@ Input values:
 
 def solve_vp(F, u, bcs, J, parameters=None):
 
+    build_vp(F, u, bcs, J, parameters).solve()
+
+def build_vp(F, u, bcs, J, parameters=None):
+
     J_der = derivative(F, u, J)
     variational_problem = NonlinearVariationalProblem(F, u, bcs, J_der)
     solver = NonlinearVariationalSolver(variational_problem)
@@ -30,4 +34,6 @@ def solve_vp(F, u, bcs, J, parameters=None):
     if parameters != None:
         solver.parameters.update(parameters)
 
-    solver.solve()
+    return solver
+
+
