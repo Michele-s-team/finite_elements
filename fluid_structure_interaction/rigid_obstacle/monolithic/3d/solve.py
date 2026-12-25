@@ -120,14 +120,14 @@ params = {
         'linear_solver': 'mumps',
         'line_search': 'bt',
         'absolute_tolerance': 1e-6,
-        'relative_tolerance': 1e-6,
+        'relative_tolerance': 1e-10,
         'maximum_iterations': 50,
         'report': True,
     }
 }
 
 PETScOptions.clear()
-PETScOptions.set('snes_lag_jacobian', 10**8)                  # refactorize every 5 Newton iterations...
+PETScOptions.set('snes_lag_jacobian', rpam.parameters['lag_jacobian'])                  # refactorize every 5 Newton iterations...
 PETScOptions.set('snes_lag_jacobian_persists', True)      # ...counted across time steps
 PETScOptions.set('snes_lag_preconditioner', 1)
 PETScOptions.set('snes_lag_preconditioner_persists', True)
