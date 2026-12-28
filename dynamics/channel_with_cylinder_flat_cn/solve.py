@@ -15,6 +15,7 @@ Examples:
 import dolfin
 from fenics import *
 import importlib
+import os
 import sys
 
 # add the path where to find the shared modules
@@ -22,7 +23,9 @@ module_path = '/home/fenics/shared/modules'
 sys.path.append(module_path)
 
 import function_spaces as fsp
+import input_output.utils as io
 import parameters.read.solution as rpam
+import runtime_arguments as rarg
 import switch_problem as swi
 import variational_problem.utils as var_pr
 import print_out_solution as pr_sol
@@ -35,6 +38,9 @@ pr_da = importlib.import_module(swi.prout_da)
 
 dolfin.parameters["form_compiler"]["quadrature_degree"] = rpam.parameters['quadrature_degree']
 
+# write solution metadata
+solution_metadata = rpam.parameters.copy()
+io.write_parameters_to_csv_file(os.path.join(rarg.args.output_directory, 'solution_metadata.csv'), solution_metadata)
 
 
 # set the initial profiles
