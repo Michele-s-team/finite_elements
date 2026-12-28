@@ -15,7 +15,7 @@ echo "Problem: $4"
 
 #clean up 
 # move $2 to trash and then launch clean_up which will delete trash
-ssh $OUT "mv "$2" trash/'$2'_"$(date +%d_%m_%Y_%H_%M_%S)"; cd clean_up/; sbatch clean_up.slurm"
+ssh $OUT "mv "$2" trash/'$2'_"$(date +%d_%m_%Y_%H_%M_%S)"; cd sbatch clean_up.slurm"
 
 #create brand-new folder
 ssh $OUT "mkdir -p "$2"/mesh"
