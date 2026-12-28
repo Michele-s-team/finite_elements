@@ -32,8 +32,6 @@ rsync -av /Users/michelecastellana/Documents/finite_elements/script_slurm_abacus
 rsync -av \
   --exclude 'mesh.msh' \
   --exclude '.DS_Store' \
-  --include 'mesh_metadata.csv' \
-  --exclude '*.csv' \
   "$3" "$OUT:$2/mesh"
 rsync -av  $1/parameters*.csv $OUT:$2
 rsync -av $3/../*.csv $3/../mesh.obj "$OUT:$2/mesh"
