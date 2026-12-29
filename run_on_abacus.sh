@@ -15,7 +15,7 @@ echo "Problem: $4"
 
 #clean up 
 # move $2 to trash and then launch clean_up which will delete trash
-ssh $OUT "mv "$2" trash/'$2'_"$(date +%d_%m_%Y_%H_%M_%S)"; cd clean_up/; sbatch clean_up.slurm"
+ssh $OUT "mv "$2" trash/'$2'_"$(date +%d_%m_%Y_%H_%M_%S)"; cd sbatch clean_up.slurm"
 
 #create brand-new folder
 ssh $OUT "mkdir -p "$2"/mesh"
@@ -32,11 +32,9 @@ rsync -av /Users/michelecastellana/Documents/finite_elements/script_slurm_abacus
 rsync -av \
   --exclude 'mesh.msh' \
   --exclude '.DS_Store' \
-  --include 'mesh_metadata.csv' \
-  --exclude '*.csv' \
   "$3" "$OUT:$2/mesh"
 rsync -av  $1/parameters*.csv $OUT:$2
-rsync -av $3/../mesh_parameters.csv $3/../mesh.obj "$OUT:$2/mesh"
+rsync -av $3/../*.csv $3/../mesh.obj "$OUT:$2/mesh"
 
 # submit the job
 ssh $OUT "cd "$2"; sbatch script_slurm_abacus.slurm"
