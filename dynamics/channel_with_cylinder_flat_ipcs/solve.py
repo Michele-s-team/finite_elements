@@ -8,9 +8,9 @@ Scheme (IPCS).
 Run with
     python solve.py [problem name] [path where to read the mesh] [path where to store the solution]
 
-Example:
-    MESH_PATH="/home/fenics/shared/generate_mesh/2d/square/solution"; SOLUTION_PATH="/home/fenics/shared/dynamics/channel_with_cylinder_flat_icps/solution"; rm -rf $SOLUTION_PATH; python3 solve.py square $MESH_PATH $SOLUTION_PATH
-    MESH_PATH="/home/fenics/shared/generate_mesh/3d/box/ball/solution"; SOLUTION_PATH="/home/fenics/shared/dynamics/channel_with_cylinder_flat_icps/solution"; rm -rf $SOLUTION_PATH; python3 solve.py box_ball $MESH_PATH $SOLUTION_PATH
+Examples:
+    MESH_PATH="/home/fenics/shared/generate_mesh/2d/square/solution"; SOLUTION_PATH="/home/fenics/shared/dynamics/channel_with_cylinder_flat_ipcs/solution"; rm -rf $SOLUTION_PATH; python3 solve.py square $MESH_PATH $SOLUTION_PATH
+    MESH_PATH="/home/fenics/shared/generate_mesh/3d/box/ball/solution"; SOLUTION_PATH="/home/fenics/shared/dynamics/channel_with_cylinder_flat_ipcs/solution"; rm -rf $SOLUTION_PATH; python3 solve.py box_ball $MESH_PATH $SOLUTION_PATH
 
 For box_ball problem one gets turbulent behavior with
     res = 0.05
@@ -18,12 +18,9 @@ For box_ball problem one gets turbulent behavior with
     mu =  0.0001
     T =  1
     N =  10000
-    /home/fenics/shared/generate_mesh/3d/box/ball#     SOLUTION_PATH="solution"; rm -rf $SOLUTION_PATH; mkdir $SOLUTION_PATH; python3 generate_mesh.py 0.05 $SOLUTION_PATH
-    /home/fenics/shared/dynamics/channel_with_cylinder_flat_icps#     MESH_PATH="/home/fenics/shared/generate_mesh/3d/box/ball/solution"; SOLUTION_PATH="/home/fenics/shared/dynamics/channel_with_cylinder_flat_icps/solution"; rm -rf $SOLUTION_PATH; python3 solve.py box_ball $MESH_PATH $SOLUTION_PATH
 """
 
 import colorama as col
-import dolfin
 from fenics import *
 import importlib
 import sys
@@ -34,6 +31,7 @@ sys.path.append(module_path)
 
 import files as fi
 import function_spaces as fsp
+import parameters.read.solution as rpam
 import runtime_arguments as rarg
 import switch_problem as swi
 import print_out_solution as pr_sol
@@ -50,7 +48,8 @@ print(f"Radius of mesh cell = {col.Fore.BLUE}{rmsh.r_mesh}{col.Style.RESET_ALL}"
 t = 0
 step = 0
 
-for n in range(vp.num_steps):
+for n in range(rpam.parameters['num_steps']):
+
     # Update current time
     t += vp.dt
     step += 1
@@ -74,9 +73,11 @@ for n in range(vp.num_steps):
     # Update previous solution
     fsp.p_n.assign(fsp.p_)
 
-    pr_sol.print_solution(t, step, vp.dt)
+    if (step % rpam.parameters['print_out_stride']) == 0:
 
-    print("\t%.2f %%" % (100.0 * (t / vp.T)), flush=True)
+        pr_sol.print_solution(t, step, vp.dt)
+
+    print("\t%.2f %%" % (100.0 * (t / rpam.parameters['T'])), flush=True)
 
 fi.xdmffile_u_bar.close()
 fi.xdmffile_u_n.close()

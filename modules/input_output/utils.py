@@ -634,8 +634,8 @@ Ouput values:
 - the number of files matching that path
 
 Example of usage:
-To count all files  /home/fenics/shared/dynamics/channel_with_cylinder_flat_icps/solution/snapshots/csv/nodal_values/u_n_*.csv do
-    count_files('/home/fenics/shared/dynamics/channel_with_cylinder_flat_icps/solution/snapshots/csv/nodal_values/u_n_', '.csv')
+To count all files  /home/fenics/shared/dynamics/channel_with_cylinder_flat_ipcs/solution/snapshots/csv/nodal_values/u_n_*.csv do
+    count_files('/home/fenics/shared/dynamics/channel_with_cylinder_flat_ipcs/solution/snapshots/csv/nodal_values/u_n_', '.csv')
 '''
 
 

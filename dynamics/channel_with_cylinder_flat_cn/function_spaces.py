@@ -5,7 +5,7 @@ import mesh.load as lmsh
 
 # Define function spaces
 # the '2' in ''P', 2)' is the order of the polynomials used to describe these spaces: if they are low, then derivatives high enough of the functions projected on thee spaces will be set to zero !
-Q_v = VectorFunctionSpace(lmsh.mesh, 'P', 2, dim=2)
+Q_v = VectorFunctionSpace(lmsh.mesh, 'P', 2)
 Q = FunctionSpace(lmsh.mesh, 'P', 1)
 
 # Define functions for solutions at previous and current time steps
