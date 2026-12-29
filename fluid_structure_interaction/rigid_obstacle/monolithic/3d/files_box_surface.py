@@ -71,7 +71,9 @@ fieldnames_data = [ \
     'pressure_scale',
     'mesh_quality',
     # total force exerted by the fluid on the body
-    'F_body'
+    'F_body',
+    # mean fluid velocity in `box_volume_id`
+    '<v>_{box_volume}'
     ]
 writer_data = csv.DictWriter(csvfile_data, fieldnames=fieldnames_data)
 writer_data.writeheader()
