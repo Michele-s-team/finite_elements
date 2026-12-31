@@ -4452,7 +4452,7 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
 
         center = input_surface_copy.vertices.mean(axis=0).tolist()
 
-        print(f'center = {center}')
+        # print(f'center = {center}')
 
         for _, vertex in data_additional_vertices.iterrows():
 
@@ -4462,7 +4462,7 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
 
                 gmsh.model.geo.addPoint(*p)
 
-                print(f'* added vertex: {p}')
+                # print(f'* added vertex: {p}')
 
         gmsh.model.geo.synchronize()
 
