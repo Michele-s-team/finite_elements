@@ -21,6 +21,7 @@ import gc
 import importlib
 import numpy as np
 import os
+import pandas as pd
 import pymeshlab
 import sys
 import time
@@ -92,6 +93,10 @@ msh.generate_box_surface_mesh(surface_0, os.path.join(rarg.args.input_directory,
                               additional_metadata={'phi': rpam.parameters["theta_0"]},
                               T=T,
                               R=R)
+
+# mesh vertices of initial mesh
+data_vertices_0 = pd.read_csv(os.path.join(rarg.args.input_directory, "vertices.csv")).set_index('id')
+print(f'data vertices 0 = {data_vertices_0}')
 
 print(f'... done.')
 
