@@ -139,14 +139,13 @@ PETScOptions.set('snes_monitor')
 # first load of modules
 import differential_geometry.manifold.geometry as geo
 import differential_geometry.boundary.geometry as bgeo
+rmsh = importlib.import_module(swi.rmsh)
 fsp = importlib.import_module(swi.fsp)
+vp = importlib.import_module(swi.vp)
 pr_bc = importlib.import_module(swi.prout_bc)
 pr_ic = importlib.import_module(swi.prout_ic)
 pr_da = importlib.import_module(swi.prout_da)
 pr_sol = importlib.import_module(swi.prout_sol)
-rmsh = importlib.import_module(swi.rmsh)
-vp = importlib.import_module(swi.vp)
-
 
 dolfin.parameters["form_compiler"]["quadrature_degree"] = rpam.parameters['quadrature_degree']
 
@@ -221,6 +220,10 @@ do_remesh = False
 os.system(f'mkdir -p {solpath.snapshots_mesh_path}')
 os.system(f'cp -r {rarg.args.input_directory} {os.path.join(solpath.snapshots_mesh_path, f"mesh_n_{step}")}')
 
+# build the variational problem the first time
+solver = var_pr.build_vp(vp.F, fsp.psi, vp.bcs, fsp.J_psi, parameters=params)
+
+
 for n in range(rpam.parameters['num_steps']):
 
     #4.1 Update current time
@@ -243,9 +246,7 @@ for n in range(rpam.parameters['num_steps']):
     else:
         cont.pressure_scale.assign(Constant(1.0))
         
-    vp = importlib.reload(importlib.import_module(swi.vp))  
-
-    var_pr.solve_vp(vp.F, fsp.psi, vp.bcs, fsp.J_psi, parameters=params)
+    solver.solve()
 
     print('... done.', flush=True)
 
@@ -342,12 +343,16 @@ for n in range(rpam.parameters['num_steps']):
         importlib.reload(geo)
         importlib.reload(rmsh.lmsh)
         importlib.reload(bgeo)
-        fsp = importlib.reload(fsp)
         rmsh = importlib.reload(rmsh)
+        fsp = importlib.reload(fsp)
+        vp = importlib.reload(importlib.import_module(swi.vp))  
         pr_bc = importlib.reload(pr_bc)
         pr_ic = importlib.reload(pr_ic)
         pr_da = importlib.reload(pr_da)
         pr_sol = importlib.reload(pr_sol)
+
+        #5.3.1 re-build the variational problem
+        solver = var_pr.build_vp(vp.F, fsp.psi, vp.bcs, fsp.J_psi, parameters=params)
 
         #5.4 transfer the values stored in the _old fields to the fields defined on the new mesh
 
