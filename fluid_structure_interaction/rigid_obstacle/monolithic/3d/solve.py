@@ -23,6 +23,7 @@ import numpy as np
 import os
 import pymeshlab
 import sys
+import time
 import trimesh
 from trimesh import transformations as tr
 
@@ -226,6 +227,8 @@ solver = var_pr.build_vp(vp.F, fsp.psi, vp.bcs, fsp.J_psi, parameters=params)
 
 for n in range(rpam.parameters['num_steps']):
 
+    time_start = time.time()
+
     #4.1 Update current time
 
     t += dt
@@ -412,7 +415,9 @@ for n in range(rpam.parameters['num_steps']):
         
         pr_sol.print_solution(t, step)
 
-    print("\t%.2f %%" % (100.0 * (t / rpam.parameters['T'])), flush=True)
+    time_end = time.time()
+
+    print(f"\t{(100.0 * (t / rpam.parameters['T']))} in {time_end - time_start} s", flush=True)
     
 
 print("... done.", flush=True)
