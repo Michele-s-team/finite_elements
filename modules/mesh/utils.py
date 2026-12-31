@@ -4345,11 +4345,15 @@ Input values:
         - 'additional_metadata' (None): some additional data that will be written appended to mesh_metadata.csv. It is None by default. 
         - 'T' <class 'numpy.ndarray'>: translation to be applied to `surface_0`, if `T=None`, no translation is applied
         - 'R' <class 'numpy.ndarray'>: rotation to be applied to `surface_0`, if `R=None`, no translation is applied
+        - 'data_additional_vertices' (None): a pandas dataframe containing the coordinates of additional vertices to be added to the mesh beyond a given distance from the center of mass of `input_surface`. If `data_additional_vertices` and `r_vertices` are not `None`, additional vertices are inserted in the mesh. 
+        - 'r_vertices' (None): the distance from the center of mass of `input_surface` related to the additional vertices
 
 '''
 def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_directory,
                               T=None,
                               R=None,
+                              data_additional_vertices=None,
+                              r_vertices=None,
                               additional_metadata=None):
 
     geometry = pygmsh.occ.Geometry()
@@ -4442,6 +4446,31 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
     p_7 = gmsh.model.geo.addPoint(r[0] + L[0], r[1] + L[1], r[2] + L[2])
     p_8 = gmsh.model.geo.addPoint(r[0], r[1] + L[1], r[2] + L[2])
     gmsh.model.geo.synchronize()
+
+    # 2.1.1 add additional_vertices
+    if (data_additional_vertices is not None) and (r_vertices is not None):
+
+        center = input_surface_copy.vertices.mean(axis=0).tolist()
+
+        print(f'center = {center}')
+
+        for _, vertex in data_additional_vertices.iterrows():
+
+            p = [vertex[":0"], vertex[":1"], vertex[":2"]]
+
+            if np.linalg.norm(np.subtract(p, center)) > r_vertices:
+
+                gmsh.model.geo.addPoint(*p)
+
+                print(f'* added vertex: {p}')
+
+        gmsh.model.geo.synchronize()
+
+
+
+
+
+
 
     # 2.2 add lines which represent the edges of the box
     box_line_1 = gmsh.model.geo.addLine(p_1, p_2)

@@ -101,6 +101,22 @@ print(f'data vertices 0 = {data_vertices_0}')
 print(f'... done.')
 
 
+'''
+R_0 = tr.rotation_matrix(2.0, mesh_parameters['surface_rotation_axis'],
+                       point=mesh_parameters['c'])
+
+msh.generate_box_surface_mesh(surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory, 
+                              additional_metadata={'phi': rpam.parameters["theta_0"]},
+                              T=T,
+                              R=R_0,
+                              data_additional_vertices=data_vertices_0,
+                              r_vertices=rpam.parameters['r_vertices'])
+# sys.exit(1)
+
+'''
+
+
+
 dt = rpam.parameters['T'] / rpam.parameters['num_steps']  # time step size
 
 '''
@@ -338,7 +354,9 @@ for n in range(rpam.parameters['num_steps']):
             surface_0, os.path.join(rarg.args.input_directory, '../'), rarg.args.input_directory,
             additional_metadata={'phi': theta_ref},
             T=T,
-            R=R
+            R=R,
+            data_additional_vertices=data_vertices_0,
+            r_vertices=rpam.parameters['r_vertices']
             )
 
         # 5.2.4 save the full mesh data
