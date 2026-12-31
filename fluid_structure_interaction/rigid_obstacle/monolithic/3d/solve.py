@@ -102,6 +102,7 @@ print(f'... done.')
 
 
 '''
+# sys.exit(1)
 R_0 = tr.rotation_matrix(2.0, mesh_parameters['surface_rotation_axis'],
                        point=mesh_parameters['c'])
 
@@ -111,7 +112,7 @@ msh.generate_box_surface_mesh(surface_0, os.path.join(rarg.args.input_directory,
                               R=R_0,
                               data_additional_vertices=data_vertices_0,
                               r_vertices=rpam.parameters['r_vertices'])
-# sys.exit(1)
+sys.exit(1)
 
 '''
 

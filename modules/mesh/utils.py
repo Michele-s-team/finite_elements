@@ -4366,7 +4366,7 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
 
     gmsh.option.setNumber("Mesh.Algorithm3D", 1)
     gmsh.option.setNumber("Mesh.Optimize", 1)
-    gmsh.option.setNumber("Mesh.OptimizeNetgen", 1)          # prevent gmsh from looking at the mesh already on the shape and from  spreading those element sizes into the bulk
+    gmsh.option.setNumber("Mesh.OptimizeNetgen", 0 if (data_additional_vertices is not None) else 1)    
     gmsh.option.setNumber("Mesh.MeshSizeExtendFromBoundary", 1) 
  
 
@@ -4448,6 +4448,9 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
     gmsh.model.geo.synchronize()
 
     # 2.1.1 add additional_vertices
+
+    additional_vertices_ids = []
+
     if (data_additional_vertices is not None) and (r_vertices is not None):
 
         center = input_surface_copy.vertices.mean(axis=0).tolist()
@@ -4458,11 +4461,24 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
 
             p = [vertex[":0"], vertex[":1"], vertex[":2"]]
 
-            if np.linalg.norm(np.subtract(p, center)) > r_vertices:
+            '''
+            `vertex_in_box` = True if `vertex` lies in the interior of the box, and False otherwise
+            '''
+            vertex_in_box = True
+            for i in range(3):
+                if np.isclose(p[i], r[i]) or np.isclose(p[i], r[i]+L[i]):
+                    vertex_in_box = False
+                    break
 
-                gmsh.model.geo.addPoint(*p)
+            if vertex_in_box and (np.linalg.norm(np.subtract(p, center)) > r_vertices):
+                '''
+                `vertex` lies in the interior of the box and at a distance > `r_vertices` from the center of mass of `input_surface` -> add it to the mesh
+                '''
 
-                # print(f'* added vertex: {p}')
+                added_vertex = gmsh.model.geo.addPoint(*p)
+                additional_vertices_ids.append(added_vertex)
+
+                print(f'* added vertex: {p}')
 
         gmsh.model.geo.synchronize()
 
@@ -4519,6 +4535,9 @@ def generate_box_surface_mesh(input_surface, mesh_parameters_directory, output_d
 
     gmsh.model.mesh.embed(2, surface_surface_ids, 3, box_minus_surface_volume)
     gmsh.model.geo.synchronize()
+
+    if len(additional_vertices_ids) > 0:
+        gmsh.model.mesh.embed(0, additional_vertices_ids, 3, box_minus_surface_volume)
 
 
     # 4. tag objects
