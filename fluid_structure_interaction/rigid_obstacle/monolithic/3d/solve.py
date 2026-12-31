@@ -417,7 +417,7 @@ for n in range(rpam.parameters['num_steps']):
 
     time_end = time.time()
 
-    print(f"\t{(100.0 * (t / rpam.parameters['T']))} in {time_end - time_start} s", flush=True)
+    print(f"\t{(100.0 * (t / rpam.parameters['T']))} % in {time_end - time_start} s", flush=True)
     
 
 print("... done.", flush=True)
